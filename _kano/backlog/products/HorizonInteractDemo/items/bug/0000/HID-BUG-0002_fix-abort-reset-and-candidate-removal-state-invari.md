@@ -3,7 +3,7 @@ id: HID-BUG-0002
 uid: 019fe4dd-b4be-7003-8fdb-e7c83a8eed60
 type: Bug
 title: Fix abort reset and candidate removal state invariants
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -85,3 +85,5 @@ Changing active out-of-range handling may affect gameplay that relied on continu
 2026-08-09 15:44 [agent=codex] Do Not Compliance - Task completion: OK - all acceptance transitions and subsequent-start behavior are covered. Parent alignment: OK - standalone product Bug with no parent conflict. Non-Goals checked: OK - selector scoring, multi-controller concurrency policy, network authorization/RPC, trigger initialization, and public Blueprint signatures are unchanged. Intent amendments resolved: OK - no drift; legacy callback order/current visibility and silent Reset behavior are preserved. Validation evidence: UE 5.8 editor build, 7/7 focused automation, Win64 BuildPlugin Shipping. Limitations and follow-ups: controller-mediated interactor abort delegates and RPC were not exercised by the transient suite; stale invalid multi-controller weak entries and broader concurrency semantics remain deferred to HID-ISS-0001.
 2026-08-09 15:44 [agent=codex] State: InProgress -> Review: Implementation and required validation complete; moving to Review before repository convergence.
 2026-08-09 15:45 [agent=codex] Branch convergence: target=release_5.8.0; implementation_commit=55c78e95cec693c8d45d59f10ad7581c6fd130e9; reachable_from_target=true; remote_publication=origin/release_5.8.0.
+2026-08-09 15:47 [agent=codex] Nested convergence: target=main; parent_commit=6f357b44c93a8b8844821e06a97e118e98eabef2; nested_gitlink=Plugins/HorizonInteract@55c78e95cec693c8d45d59f10ad7581c6fd130e9; reachable_from_target=true; remote_publication=origin/main.
+2026-08-09 15:47 [agent=codex] State: Review -> Done: Acceptance criteria, Do Not compliance, validation, plugin publication, and parent gitlink convergence are complete.

@@ -12,4 +12,5 @@ Agent: codex
 ### Bug
 
 - [HID-BUG-0001 Fix trigger initialization and delegate rebinding [State: Done | Intent: implementation]](../items/bug/0000/HID-BUG-0001_fix-trigger-initialization-and-delegate-rebinding.md)
+- [HID-BUG-0002 Fix abort reset and candidate removal state invariants [State: Done | Intent: implementation]](../items/bug/0000/HID-BUG-0002_fix-abort-reset-and-candidate-removal-state-invari.md)
 
