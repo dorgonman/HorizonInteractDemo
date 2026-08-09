@@ -3,7 +3,7 @@ id: HID-BUG-0003
 uid: 019fe4dd-fcef-7001-87c4-686ffe684bda
 type: Bug
 title: Correct direction-aware selector ranking
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -81,3 +81,6 @@ Existing projects may have unknowingly adapted to the inverted ordering. Floatin
 2026-08-09 16:12 [agent=codex] Do Not Compliance - Task completion: OK - direction-first selection, distance secondary ordering, stable ties, behind policy, zero-offset policy, and invalid/all-invalid handling are implemented and covered. Parent alignment: OK - standalone HorizonInteractDemo Bug with no parent conflict. Non-Goals checked: OK - default selector class, public selector names/signatures, candidate registration/lifecycle, candidate membership, PreferNearest, UnderCursor, 3D forward semantics, and network behavior are unchanged. Intent amendments resolved: OK - no drift; nearest-only same-direction was isolated by removing only its redundant parent call and its distinct-distance nearest-front contract is covered. Validation evidence: UE 5.8 Editor build, 12/12 focused automation, and Win64 Shipping BuildPlugin. Limitations and follow-ups: PreferNearestOnlySameDirection retains its legacy invalid-owner dereference risk and unspecified equal-distance tie behavior; custom subclasses that intentionally call this parent inherit the corrected ranking; tolerance-based near-ties are intentionally not introduced because they would violate strict comparator ordering.
 2026-08-09 16:12 [agent=codex] State: InProgress -> Review: Implementation and required validation complete; moving to Review before repository convergence.
 2026-08-09 16:15 [agent=codex] Branch convergence: target=release_5.8.0; implementation_commit=498c59c3a4285f3ef3bdfcb2d556e00a4b4a012d; reachable_from_target=true; remote_publication=origin/release_5.8.0.
+2026-08-09 16:18 [agent=codex] Nested repository convergence: product_commit=07337ebc885d1192492f7e56e10ec390724a236a; product_target=main; reachable_from_target=true; remote_publication=origin/main; recorded gitlink=498c59c3a4285f3ef3bdfcb2d556e00a4b4a012d. The outer D:/_work/_Horizon aggregate gitlink remains intentionally untouched because that root contains unrelated dirty/diverged product state.
+2026-08-09 16:18 [agent=codex] State: Review -> Done: Review evidence and nested repository convergence verified; all acceptance criteria are satisfied.
+2026-08-09 16:18 [agent=codex] Branch convergence: target=main; implementation_commit=07337ebc885d1192492f7e56e10ec390724a236a; reachable_from_target=true; remote_publication=origin/main; nested_gitlink=HorizonInteractDemo@07337ebc885d1192492f7e56e10ec390724a236a:Plugins/HorizonInteract@498c59c3a4285f3ef3bdfcb2d556e00a4b4a012d; child_target=release_5.8.0; child_remote_publication=origin/release_5.8.0.
