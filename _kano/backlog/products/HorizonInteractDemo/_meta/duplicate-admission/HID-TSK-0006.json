@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-TSK-0006",
+  "item_uid": "019fe4e3-426f-7009-a303-0753967c1f83",
+  "recorded_at": "2026-08-09T04:58:46Z",
+  "search_query": "HorizonInteract .kano metadata marketplace artifact rebuild",
+  "search_scope": "HorizonInteractDemo and horizon-unreal-pipeline",
+  "candidates": ["HUP-BUG-0017"],
+  "candidates_read": ["HUP-BUG-0017"],
+  "decision": "create",
+  "override_requested": true,
+  "rationale": "HUP-BUG-0017 owns the shared packager fix; this distinct product task owns plugin metadata cleanup, gitlink rollout, and consumer artifact proof."
+}

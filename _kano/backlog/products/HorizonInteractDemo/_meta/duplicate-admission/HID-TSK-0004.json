@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-TSK-0004",
+  "item_uid": "019fe4de-a977-700a-af5e-950783b86a5e",
+  "recorded_at": "2026-08-09T04:53:45Z",
+  "search_query": "MaxDuration bValidatePlugins UE 5.8 automation CI validation contracts",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No product-owned implementation item exists; the stale public-surface audit does not cover CI wiring."
+}

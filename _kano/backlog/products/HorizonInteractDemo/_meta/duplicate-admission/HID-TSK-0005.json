@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-TSK-0005",
+  "item_uid": "019fe4de-e0ce-7001-856f-230f60354047",
+  "recorded_at": "2026-08-09T04:53:59Z",
+  "search_query": "Build Base 27 commits UE 5.8 automation delta gitlink",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": ["HUP-TSK-0008"],
+  "candidates_read": ["HUP-TSK-0008"],
+  "decision": "create",
+  "override_requested": true,
+  "rationale": "HUP-TSK-0008 owns shared pipeline metadata; this product task owns reviewing and adopting the exact consumer gitlink with local validation."
+}

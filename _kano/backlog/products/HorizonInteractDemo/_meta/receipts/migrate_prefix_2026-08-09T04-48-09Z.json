@@ -1,0 +1,16 @@
+{
+  "duplicate_admissions_renamed" : [],
+  "from_prefix" : "HR",
+  "product" : "HorizonInteractDemo",
+  "renamed_items" :
+  [
+    "HR-TSK-0002 -> HID-TSK-0002"
+  ],
+  "timestamp" : "2026-08-09T04:48:09Z",
+  "to_prefix" : "HID",
+  "updated_files" :
+  [
+    "D:/_work/_Horizon/HorizonInteractDemo/.kano/backlog_config.toml",
+    "D:/_work/_Horizon/HorizonInteractDemo/_kano/backlog/products/HorizonInteractDemo/items/task/0000/HID-TSK-0002_test-initialization.md"
+  ]
+}

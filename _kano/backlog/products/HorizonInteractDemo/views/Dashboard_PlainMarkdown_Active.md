@@ -1,21 +1,15 @@
-# InProgress Work
-
-<!-- kano:build
-vcs.provider: git
-vcs.branch: main
-vcs.revno: 53
-vcs.hash: f6c577d7c27e2c9a897a96a51eaaf82d6c470855
-vcs.dirty: true
--->
+# Active Work
 
 Source: items
-Agent: kiro
+Agent: codex
 
-## New
+## Active
 
-_No items._
+### Task
 
-## InProgress
+- [HID-TSK-0003 Formalize the independent HorizonInteractDemo backlog product [State: Review | Intent: implementation]](../items/task/0000/HID-TSK-0003_formalize-the-independent-horizoninteractdemo-back.md)
 
-_No items._
+### Bug
+
+- [HID-BUG-0001 Fix trigger initialization and delegate rebinding [State: Review | Intent: implementation]](../items/bug/0000/HID-BUG-0001_fix-trigger-initialization-and-delegate-rebinding.md)
 

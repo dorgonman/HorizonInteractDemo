@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-TSK-0003",
+  "item_uid": "019fe4dc-21fc-700e-b740-a953cd5d5ee5",
+  "recorded_at": "2026-08-09T04:50:59Z",
+  "search_query": "independent HorizonInteractDemo backlog product identity prefix migration",
+  "search_scope": "HorizonInteractDemo",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching repo-local item exists; this records the human decision and the product identity migration."
+}

@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-BUG-0003",
+  "item_uid": "019fe4dd-fcef-7001-87c4-686ffe684bda",
+  "recorded_at": "2026-08-09T04:53:01Z",
+  "search_query": "PreferNearestWithSameDirection direction-aware selector ranking",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching implementation item exists; KOA-TSK-0208 only documents the selector publicly."
+}

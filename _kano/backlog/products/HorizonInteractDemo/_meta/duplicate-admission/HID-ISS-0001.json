@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-ISS-0001",
+  "item_uid": "019fe4de-1c79-700e-bb98-4fafbd6b68f3",
+  "recorded_at": "2026-08-09T04:53:09Z",
+  "search_query": "multi-controller multiple controller delayed interaction shared timer release semantics",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching item exists and the intended concurrency contract requires pre-triage before implementation."
+}

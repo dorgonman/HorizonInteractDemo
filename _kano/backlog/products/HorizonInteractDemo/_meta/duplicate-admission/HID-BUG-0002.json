@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-BUG-0002",
+  "item_uid": "019fe4dd-b4be-7003-8fdb-e7c83a8eed60",
+  "recorded_at": "2026-08-09T04:52:42Z",
+  "search_query": "OnInteractAborted ResetState bInteractStarted candidate removal state invariants",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching implementation item exists; the defect cluster shares one interaction-state acceptance boundary."
+}

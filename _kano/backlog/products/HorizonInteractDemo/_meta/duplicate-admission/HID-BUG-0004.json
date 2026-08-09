@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-BUG-0004",
+  "item_uid": "019fe4de-5bea-700f-b2d1-4b7c92494792",
+  "recorded_at": "2026-08-09T04:53:25Z",
+  "search_query": "tag_release_5.8.0 44 Version 40 release provenance",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": ["HUP-TSK-0006"],
+  "candidates_read": ["HUP-TSK-0006"],
+  "decision": "create",
+  "override_requested": true,
+  "rationale": "HUP-TSK-0006 records pipeline fanout evidence, but the product-owned tag points to Version 40 and requires a distinct immutable provenance correction."
+}

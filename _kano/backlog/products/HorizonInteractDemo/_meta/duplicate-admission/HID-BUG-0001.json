@@ -1,0 +1,12 @@
+{
+  "item_id": "HID-BUG-0001",
+  "item_uid": "019fe4dd-6bb0-700b-a05d-7d73aa7da9da",
+  "recorded_at": "2026-08-09T04:52:24Z",
+  "search_query": "ClearTrigger TriggerComponentWeakPtr trigger initialization delegate rebinding",
+  "search_scope": "HorizonInteractDemo and shared backlog exact search",
+  "candidates": [],
+  "candidates_read": [],
+  "decision": "create",
+  "override_requested": false,
+  "rationale": "No matching implementation item exists; KOA-TSK-0208 is public-surface audit only."
+}
