@@ -3,7 +3,7 @@ id: HID-BUG-0001
 uid: 019fe4dd-6bb0-700b-a05d-7d73aa7da9da
 type: Bug
 title: Fix trigger initialization and delegate rebinding
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -79,3 +79,6 @@ Dynamic multicast delegate inspection must distinguish this component handlers f
 2026-08-09 14:09 [agent=codex] State: InProgress -> Review: Implementation and required editor, focused automation, and Win64 Shipping package validations pass; awaiting commit and remote convergence evidence.
 2026-08-09 14:10 [agent=codex] Do Not Compliance Report: PASS. Widget lifecycle, abort/reset behavior, controller semantics, reflected properties, Blueprint signatures, public API, EndPlay cleanup, RemoveAll behavior, and release content were not changed. The plugin diff is limited to the accepted object component implementation and focused automation spec.
 2026-08-09 14:11 [agent=codex] Branch convergence: target=release_5.8.0; implementation_commit=18c538b7fae651de1590743a20e51b6b13e31214; reachable_from_target=true; remote_publication=origin/release_5.8.0 at the same SHA. HorizonInteractDemo main gitlink convergence remains pending.
+2026-08-09 14:15 [agent=codex] Parent convergence: HorizonInteractDemo target=main; parent_commit=70e265e102c6ff68e7d7a54315e45413f80570e0 pins HorizonInteract implementation_commit=18c538b7fae651de1590743a20e51b6b13e31214; reachable_from_target=true; remote_publication=origin/main and origin/release_5.8.0 verified at those SHAs. All acceptance criteria are satisfied.
+2026-08-09 14:15 [agent=codex] State: Review -> Done: Trigger retention and delegate replacement are fixed; focused automation and canonical Win64 Shipping packaging pass; nested and parent commits are published and converged.
+2026-08-09 14:15 [agent=codex] nested_gitlink=HorizonInteractDemo@70e265e102c6ff68e7d7a54315e45413f80570e0:Plugins/HorizonInteract->18c538b7fae651de1590743a20e51b6b13e31214; parent branch origin/main and nested branch origin/release_5.8.0 both verified.

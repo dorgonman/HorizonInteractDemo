@@ -3,7 +3,7 @@ id: HID-TSK-0003
 uid: 019fe4dc-21fc-700e-b740-a953cd5d5ee5
 type: Task
 title: Formalize the independent HorizonInteractDemo backlog product
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -77,3 +77,5 @@ KOB 0.0.5 prefix apply is not fully atomic and its rollback hint is unsafe; insp
 2026-08-09 14:09 [agent=codex] Implementation complete: migrated HorizonInteractDemo from the colliding HR prefix to unused HID, preserved the existing item UID, recorded the migration receipt, synchronized sequences, validated config and UUIDs, refreshed dashboards, and ignored the derived repo-local backlog cache. Exact search found no remaining legacy HR item references. Moving to Review pending commit and remote convergence evidence.
 2026-08-09 14:09 [agent=codex] State: InProgress -> Review: Independent product authority, HID prefix migration, validation, and backlog inventory are complete; awaiting commit and remote convergence evidence.
 2026-08-09 14:10 [agent=codex] Do Not Compliance Report: PASS. No other Horizon product was migrated or edited, the backlog remains repo-local, and this task did not alter runtime source or release artifacts. Pre-existing zip and CI-script directories were preserved.
+2026-08-09 14:15 [agent=codex] Branch convergence: target=main; implementation_commit=8d5b807c17894ef07dfdf044c914291879f0b326; reachable_from_target=true through 70e265e102c6ff68e7d7a54315e45413f80570e0; remote_publication=origin/main verified. All acceptance criteria are satisfied.
+2026-08-09 14:15 [agent=codex] State: Review -> Done: Independent HID product authority, prefix migration, inventory, validation, receipt, and cache hygiene are complete and published.
