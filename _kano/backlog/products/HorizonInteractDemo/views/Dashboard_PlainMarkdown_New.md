@@ -14,7 +14,6 @@ Agent: codex
 
 ### Bug
 
-- [HID-BUG-0002 Fix abort reset and candidate removal state invariants [State: Ready | Intent: implementation]](../items/bug/0000/HID-BUG-0002_fix-abort-reset-and-candidate-removal-state-invari.md)
 - [HID-BUG-0003 Correct direction-aware selector ranking [State: Ready | Intent: implementation]](../items/bug/0000/HID-BUG-0003_correct-direction-aware-selector-ranking.md)
 - [HID-BUG-0004 Correct UE 5.8 build 44 release provenance [State: Ready | Intent: implementation]](../items/bug/0000/HID-BUG-0004_correct-ue-58-build-44-release-provenance.md)
 
