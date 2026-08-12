@@ -3,7 +3,7 @@ id: HID-TSK-0004
 uid: 019fe4de-a977-700a-af5e-950783b86a5e
 type: Task
 title: Align UE 5.8 automation and CI validation contracts
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -79,3 +79,5 @@ Jenkins shared-library parameter names may have changed and require current cont
 2026-08-12 18:18 [agent=codex] Validation: python -B Build/Script/contracts/validate_ci_contract.py passed; the same contract passed through the pinned Build/Base Pixi environment; injected disabled and duplicate bValidatePlugins settings were both rejected; the UE 5.8 installed-build Gauntlet automation project compiled with 0 warnings and 0 errors; the shared consumer audit reported 0 FAIL and one pre-existing CFGW002 bootstrap-label recommendation; the configured Jenkins declarative-linter validated .jenkins/Jenkinsfile; git diff --check passed. No full Gauntlet execution or live Jenkins build was run because runtime rollout proof is outside this local-contract task.
 2026-08-12 18:18 [agent=codex] Do Not Compliance: Task completion OK; self-contained task intent satisfied. Parent alignment WARN because no parent chain is defined, with no conflicting intent found. Build/Base rollout OK: the checkout was updated only to the product's already-pinned revision and the gitlink is unchanged. Shared Jenkins library OK: no library files changed. Live Jenkins mutation/trigger OK: none performed; only read-only job evidence and declarative syntax validation were queried. Intent amendments OK: none. Known limitation: no full Gauntlet run or live Jenkins build was executed.
 2026-08-12 18:18 [agent=codex] State: InProgress -> Review: Implementation and local validation complete; moving to Review with full-runtime and live-build proof explicitly out of scope.
+2026-08-12 18:20 [agent=codex] Branch convergence: target=main; implementation_commit=a39bf7f98ff873bb9565dbf836972360d33a5a79; reachable_from_target=true; remote_publication=origin/main; nested_gitlink=HorizonInteractDemo@a39bf7f98ff873bb9565dbf836972360d33a5a79. Independent read-only ls-remote and ancestry checks confirmed local HEAD, origin/main, and remote main at the implementation commit. The dirty/diverged outer D:/_work/_Horizon aggregate gitlink remains intentionally untouched under the independent-product boundary.
+2026-08-12 18:21 [agent=codex] State: Review -> Done: Acceptance criteria, local contracts, compile evidence, review, publication, and branch convergence are complete; no live build or Build/Base rollout was part of scope.
