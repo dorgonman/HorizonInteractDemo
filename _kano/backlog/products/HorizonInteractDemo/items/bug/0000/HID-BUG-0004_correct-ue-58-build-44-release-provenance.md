@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-12
 external:
   {}
 links:
@@ -74,3 +74,4 @@ Remote tag state was not fetched during the audit and must be refreshed before m
 2026-08-09 12:53 [agent=codex] Created item; Duplicate admission: query=tag_release_5.8.0 44 Version 40 release provenance; scope=HorizonInteractDemo and shared backlog exact search; candidates=HUP-TSK-0006; read=HUP-TSK-0006; decision=create; override=true; rationale=HUP-TSK-0006 records pipeline fanout evidence, but the product-owned tag points to Version 40 and requires a distinct immutable provenance correction.
 2026-08-09 13:30 [agent=codex] Updated Ready fields: Context, Goal, Non-Goals / Do Not, Approach, Acceptance Criteria, Risks / Dependencies
 2026-08-09 13:30 [agent=codex] State: Proposed -> Ready: Ready but not started; remote tag refresh and release-owner policy confirmation are explicit preconditions.
+2026-08-12 18:00 [agent=codex] Provenance refresh: remote tag tag_release_5.8.0/44 remains at plugin 16e71eaa (descriptor Version 40). Jenkins Release/Publish #14 SUCCESS checked out product 2ddf20c8, which pins plugin a2903a5a (descriptor Version 44); marketplace manifest SHA-256 b5ab1e928960233d2a90543183f8e40b63079daf029dfb14b7d6a55937f15085 records a 60,471-byte package whose SHA-256 41b4af42e6630b2349c434ea192b37058f4d4bc73c3f62dfc603f479aed4cd63 matches the archived ZIP. The artifact includes two .kano files, and no authoritative replacement-tag naming policy exists. Correction remains decision-blocked pending release-owner approval of the exact immutable identity and historical-versus-clean artifact intent; no tag, ref, rebuild, upload, or publication action was taken.
