@@ -3,7 +3,7 @@ id: HID-TSK-0006
 uid: 019fe4e3-426f-7009-a303-0753967c1f83
 type: Task
 title: Remove product tool metadata and rebuild the marketplace artifact
-state: Review
+state: Done
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -94,3 +94,5 @@ HUP-BUG-0019 is delivered at Build/Base 0ca2a1b. The pre-existing invalid artifa
 2026-08-12 19:42 [agent=codex] Artifact verification: package=Intermediate/Release/Marketplace/HorizonInteract/HorizonInteract-main-5.8.0-44-Marketplace.zip; sha256=f98e3da3b13c9087a20ea8d5921b90858179613bc11c1b4f4ea934c120b9a93d; bytes=59917; includedFileCount=23; forbidden .kano path count=0. Archive entries exactly equal manifest includedFiles, are unique, and match includedFileCount. Manifest hash and byte size match the artifact. Staged descriptor differs from source only by Installed=false to true and preserves Version=44, VersionName=5.8.0, EngineVersion=5.8.0. Attached manifest SHA-256=16730ef48a7fe8dca1e6bc53e20a20f2d02222b7770a097b194245ad021c5777.
 2026-08-12 19:42 [agent=codex] Do Not Compliance: the legacy untracked artifact remains present and byte-identical at sha256=e8bb0ace3cb7083957a59767c7d2c3154110bf14d8b97140de951462735f1883; the new artifact used a previously absent ignored Intermediate path; no artifact publication, release tag mutation, shared packager implementation, recursive metadata cleanup, or outer aggregate gitlink mutation was performed. HID-TSK-0005 remains open for its broader Build/Base consumer validation scope and is not claimed complete here.
 2026-08-12 19:42 [agent=codex] State: InProgress -> Review: Plugin cleanup, shared fix rollout, focused contract, independent review, and artifact/manifest/hash verification passed; ready for parent implementation commit.
+2026-08-12 19:44 [agent=codex] Branch convergence: target=main; implementation_commit=b6acd80c587d70e914e1ab6a196f008b9a49a70a; reachable_from_target=true; remote_publication=origin/main; nested_gitlink=Build/Base@0ca2a1b129bad18067407dcc118807b3ca93337a,Plugins/HorizonInteract@3b872b6aa0dde0b6de3cdd433458c600d770c641. The independent outer Horizon aggregate remains intentionally untouched.
+2026-08-12 19:44 [agent=codex] State: Review -> Done: Acceptance criteria satisfied: tracked plugin .kano metadata is removed and ignored, the canonical shared fix and plugin cleanup are pinned, the new non-overwriting artifact and attached manifest pass path/descriptor/hash parity checks, and the legacy artifact is preserved.

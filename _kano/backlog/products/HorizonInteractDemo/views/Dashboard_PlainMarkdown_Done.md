@@ -9,6 +9,7 @@ Agent: codex
 
 - [HID-TSK-0003 Formalize the independent HorizonInteractDemo backlog product [State: Done | Intent: implementation]](../items/task/0000/HID-TSK-0003_formalize-the-independent-horizoninteractdemo-back.md)
 - [HID-TSK-0004 Align UE 5.8 automation and CI validation contracts [State: Done | Intent: implementation]](../items/task/0000/HID-TSK-0004_align-ue-58-automation-and-ci-validation-contracts.md)
+- [HID-TSK-0006 Remove product tool metadata and rebuild the marketplace artifact [State: Done | Intent: implementation]](../items/task/0000/HID-TSK-0006_remove-product-tool-metadata-and-rebuild-the-marke.md)
 
 ### Bug
 
