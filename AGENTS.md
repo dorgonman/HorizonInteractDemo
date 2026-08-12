@@ -1,13 +1,12 @@
 # AGENTS.md — HorizonInteractDemo
 
-Unreal Engine 5.7 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.8 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 
-From repo root (Git Bash on Windows):
+From repo root, initialize the exact submodule revisions pinned by this project:
 ```sh
-./git_submodule_update.sh
-./git_checkout_main.sh
+git submodule update --init --recursive
 ```
 
 ## Build Commands
@@ -16,12 +15,12 @@ Run from Git Bash on Windows unless noted otherwise.
 
 **Plugin (Shipping):**
 ```sh
-./Build/Script/win64/plugin/shipping.sh
+pixi run --manifest-path Build/Base/pixi.toml build-win64-plugin-shipping
 ```
 
 **Standalone (Development):**
 ```sh
-./Build/Base/Script/win64/standalone/development.sh
+pixi run --manifest-path Build/Base/pixi.toml build-win64-standalone-development
 ```
 
 ## Test Commands
@@ -36,6 +35,13 @@ Run from Git Bash on Windows unless noted otherwise.
 export EXTRA_PARAMETERS='-ExecCmds="Automation RunTests Plugin.HorizonInteract; Quit"'
 AUTOMATION_TEST_FILTER='Plugin.HorizonInteract' ./Build/Script/win64/editor/test.sh
 ```
+
+**Validate local automation and Jenkins contracts:**
+```sh
+python ./Build/Script/contracts/validate_ci_contract.py
+```
+
+This static validation does not trigger or reconfigure Jenkins.
 
 Available tests (from `Plugins/HorizonInteract/Source/HorizonInteract/Private/Test/`):
 - `Plugin.HorizonInteract`

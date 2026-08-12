@@ -33,10 +33,17 @@ Global settings are managed in `.jenkins/config.groovy`. Key parameters include:
 - `projectRoot`: The path to the project root, currently `.` so the shared library can relocate the workspace safely.
 - `unrealHordeServer`: Default Horde URL for UGS-related publishing, default `http://unrealhorde.local/`.
 - `bBuildStandalone<Platform>` / `bBuildServer<Platform>`: Target-specific build toggles for the build matrix.
+- `bValidatePlugins`: Master opt-in for BuildPlugin validation. Plugin target toggles are ignored when it is false.
 - `bRunTestWin64Standalone`: Runs the Win64 standalone test job.
 - QA rerun parameters: `bConsumeUpstreamStandaloneTar` copies/unpacks the upstream Build artifact tar; `bRunTestWin64Standalone` selects the currently implemented rerun platform.
 - Coverage is derived internally by the shared library. It is no longer a user-facing Jenkins parameter.
 - Consumer Jenkinsfiles should call `unrealPipelineFromProjectConfig(...)` and only pass job-specific overrides. Do not call top-level `load '.jenkins/config.groovy'` from project Jenkinsfiles.
+
+Validate the product-owned automation and Jenkins contract locally before any reviewed live rollout:
+
+```sh
+python ./Build/Script/contracts/validate_ci_contract.py
+```
 
 ## Adding a New Platform
 

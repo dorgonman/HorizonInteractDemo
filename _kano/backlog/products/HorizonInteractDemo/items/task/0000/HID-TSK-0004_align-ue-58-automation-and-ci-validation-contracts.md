@@ -3,11 +3,11 @@ id: HID-TSK-0004
 uid: 019fe4de-a977-700a-af5e-950783b86a5e
 type: Task
 title: Align UE 5.8 automation and CI validation contracts
-state: Ready
+state: Review
 priority: P2
 parent: ~
 duplicate_of: ~
-owner: ~
+owner: codex
 area: general
 iteration: backlog
 work_intent: implementation
@@ -29,7 +29,7 @@ intent.conflicts_with:
 intent.supersedes:
   []
 created: 2026-08-09
-updated: 2026-08-09
+updated: 2026-08-12
 external:
   {}
 links:
@@ -74,3 +74,8 @@ Jenkins shared-library parameter names may have changed and require current cont
 2026-08-09 12:53 [agent=codex] Created item; Duplicate admission: query=MaxDuration bValidatePlugins UE 5.8 automation CI validation contracts; scope=HorizonInteractDemo and shared backlog exact search; candidates=none; read=none; decision=create; override=false; rationale=No product-owned implementation item exists; the stale public-surface audit does not cover CI wiring.
 2026-08-09 13:30 [agent=codex] Updated Ready fields: Context, Goal, Non-Goals / Do Not, Approach, Acceptance Criteria, Risks / Dependencies
 2026-08-09 13:30 [agent=codex] State: Proposed -> Ready: Ready and queued; local contract validation precedes any live Jenkins action.
+2026-08-12 18:00 [agent=codex] Reactivation preflight: no drift. Fast-forwarded the clean tracked baseline to origin/main and updated Build/Base only to the already-pinned submodule revision; no Build/Base change is in task scope. The five-minute timeout mismatch, contradictory bValidatePlugins=false product setting, missing primary-entrypoint gate forwarding, UE 5.7 documentation, and unsafe checkout/pull guidance all remain. Current shared-library contract still defines bValidatePlugins as the master plugin-validation opt-in. Proceeding with product-owned local contract changes only; no live Jenkins mutation or build trigger.
+2026-08-12 18:00 [agent=codex] State: Ready -> InProgress: Implementation started after Ready, intent-stack, work-order admission, current shared-library contract, and no-drift reactivation checks passed. [Ready gate validated]
+2026-08-12 18:18 [agent=codex] Validation: python -B Build/Script/contracts/validate_ci_contract.py passed; the same contract passed through the pinned Build/Base Pixi environment; injected disabled and duplicate bValidatePlugins settings were both rejected; the UE 5.8 installed-build Gauntlet automation project compiled with 0 warnings and 0 errors; the shared consumer audit reported 0 FAIL and one pre-existing CFGW002 bootstrap-label recommendation; the configured Jenkins declarative-linter validated .jenkins/Jenkinsfile; git diff --check passed. No full Gauntlet execution or live Jenkins build was run because runtime rollout proof is outside this local-contract task.
+2026-08-12 18:18 [agent=codex] Do Not Compliance: Task completion OK; self-contained task intent satisfied. Parent alignment WARN because no parent chain is defined, with no conflicting intent found. Build/Base rollout OK: the checkout was updated only to the product's already-pinned revision and the gitlink is unchanged. Shared Jenkins library OK: no library files changed. Live Jenkins mutation/trigger OK: none performed; only read-only job evidence and declarative syntax validation were queried. Intent amendments OK: none. Known limitation: no full Gauntlet run or live Jenkins build was executed.
+2026-08-12 18:18 [agent=codex] State: InProgress -> Review: Implementation and local validation complete; moving to Review with full-runtime and live-build proof explicitly out of scope.

@@ -117,7 +117,7 @@ def projectConfig() {
 
         // === Plugin Validation ===
         // Plugin validation is opt-in in the shared library. This PluginDemo project enables it explicitly.
-        bValidatePlugins:   false,
+        bValidatePlugins:   true,
         pluginName:         'HorizonInteract',
         pluginValidationPaths: [
             'Plugins/HorizonInteract/HorizonInteract.uplugin',

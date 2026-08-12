@@ -50,7 +50,7 @@ namespace UnrealGame
 		{
 			// just need a single client
 			HorizonInteractDemoTestConfig Config = base.GetConfiguration();
-			Config.MaxDuration = 5 * 600;		// 5min should be plenty
+			Config.MaxDuration = 5 * 60;		// 5 minutes should be plenty
 			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
 			bool WithServer = Context.TestParams.ParseParam("server");
 
