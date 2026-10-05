@@ -1,0 +1,102 @@
+{
+  "accepted_implementation": "191edc240e2058181e46248ec3ba95413f9eb77d",
+  "plugin_gitlink": "ea47eb6c49badeec5567ff413522eb7e77b8897c",
+  "base_gitlink": "0c5a0a9f4ac232e21ec6d0caa2d1983845a22b50",
+  "runtime_input_trees": {
+    "Source": "e407cdf0b7b887863b1f9fa10895da06c38438b9",
+    "Content": "6a534cb9088131fb3b07ba6d68eb368121e72623",
+    "Config": "86d5183658226249c017a0cb186983fa7f05e59f",
+    "Build/Script": "6d04b3b0ceabfa5ad153bc801c4062ef7375ba80",
+    ".kano/kano_cpp_test_config.toml": "fb3cc4563b4dff41028702d0104439e032085921"
+  },
+  "test_count": 18,
+  "test_names": [
+    "Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range",
+    "Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters",
+    "Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start",
+    "Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again",
+    "Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry",
+    "Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates",
+    "Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated",
+    "Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters",
+    "Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically",
+    "Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking",
+    "Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment",
+    "Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress",
+    "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold"
+  ],
+  "coverage_run": {
+    "outputs": {
+      "cobertura.xml": "77c9bd775961c7428879a450de6f24177fda5df94e01643f6bcf464625709599",
+      "coverage-usability.txt": "84f4f583f0832b890776bcb04c38e19c07cf4e2fd3b9346f2d42b212479eee1f",
+      "report-html/index.html": "fd2f6aceebd9af31a44d4fa88d3bf78152aff49867a91238bba3951229223433",
+      "summary.txt": "cab658e9877a81254c47989acd9739bc95f68a2bab2a443e4c555b5e565808a1"
+    },
+    "product": "HorizonInteractDemo",
+    "reason": "expected-coverage-present",
+    "revision": "191:191edc2",
+    "run_id": "f9649a11a76942209777a03c317fd917",
+    "schema": "kanobuild.coverage-run.v1",
+    "started_ns": 1791185158560620900,
+    "status": "usable"
+  },
+  "plugin_lines": {
+    "covered": 1165,
+    "valid": 1367
+  },
+  "report_hashes": {
+    "index.json": "ecce6726a324e91c2205a691abb7d2c8f8a7e80475dc9701b8551e8ac814cf4d",
+    "required-test-evidence.json": "a53ff579f3a61954b5dfebac126098a6efca5538452145207cc49c0653e0b051",
+    "GauntletBuildResolution.txt": "36e8ddea58326498ad26a8aafad8dc8a1fbba5e62d38db60dc2fcfa3ba7c8716"
+  },
+  "binary_inputs": [
+    {
+      "path": "Binaries/Win64/UnrealEditor-HorizonInteractDemo.dll",
+      "length": 65024,
+      "sha256": "72bd97d644abcb87788a245b8f3d0f1384b5960999648e2355d9bfbaa1815ff3"
+    },
+    {
+      "path": "Binaries/Win64/UnrealEditor-HorizonInteractDemo.pdb",
+      "length": 60887040,
+      "sha256": "df1f833f48458a47e3fea781c895646e5a2e00d9797a077fac37b76dbcb9f76b"
+    },
+    {
+      "path": "Binaries/Win64/UnrealEditor.modules",
+      "length": 116,
+      "sha256": "e12d3588094fd8bfcb753a95cd6f6288cb68933b8517ba0a96b5ffec42dad405"
+    },
+    {
+      "path": "Binaries/Win64/HorizonInteractDemoEditor.target",
+      "length": 1070268,
+      "sha256": "d3ca11264ac732ff02a00fc3e2c2674e6523666ba1c17b29915af6fbe0a5e03a"
+    },
+    {
+      "path": "Plugins/HorizonInteract/Binaries/Win64/UnrealEditor-HorizonInteract.dll",
+      "length": 573440,
+      "sha256": "3495b1c0a34f3f777e9519f9696739dca1ed42f7be65034ec2441b5173c5982a"
+    },
+    {
+      "path": "Plugins/HorizonInteract/Binaries/Win64/UnrealEditor-HorizonInteract.pdb",
+      "length": 25628672,
+      "sha256": "aac2c7629ede0b49ce47f8f90d8cfb5ca2ea8e9687564c1d82cb86de4303d143"
+    },
+    {
+      "path": "Plugins/HorizonInteract/Binaries/Win64/UnrealEditor.modules",
+      "length": 108,
+      "sha256": "c954077f8e3bef5956f5fb3c3e19b34ab5949cd71e655b02e8dcb2836b319d68"
+    }
+  ],
+  "packaged_source_files_verified": 21,
+  "validation_logs": {
+    "editor-accepted.log": "1b69a9c2174df232a7da5e9c231259b7c981af8373fc690f9bfac84147b3c873",
+    "automation-accepted.log": "632305a2602fd99e8e2b7fc284876b600574494dfe91b7c7f6f3a881179886a8",
+    "shipping.log": "7ae3d33c452a14b165dd86dd35db8ca464bf1570f759a4432b0b21a7513ba71f",
+    "coverage-contract.log": "a5d8eeab70aaa95ca8d59a1d4170ad515f91bc9078b36af5ac73cef05aeafab5"
+  },
+  "publication": "pending explicit user approval after automatic review rejection"
+}

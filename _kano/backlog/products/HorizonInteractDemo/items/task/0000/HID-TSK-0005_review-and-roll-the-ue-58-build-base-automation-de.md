@@ -3,7 +3,7 @@ id: HID-TSK-0005
 uid: 019fe4de-e0ce-7001-856f-230f60354047
 type: Task
 title: Review and roll the UE 5.8 Build Base automation delta
-state: InProgress
+state: Review
 priority: P2
 parent: ~
 duplicate_of: ~
@@ -87,6 +87,39 @@ The selected Build/Base is the verified shared-main revision containing current-
 
 Fresh isolated compilation may require installed UE 5.8 toolchain and short certified report/coverage paths. UAT/UBT/provider occupancy must be checked and operations serialized. The 7034ca25 report cannot validate the new main integration. HUP-BUG-0024 central exact-ID/UID tracking remains unresolved; original UID=01a01e01-61a4-7006-9324-24b862daf2dc is preserved from its historical record, and source ancestor 2cbad4b establishes the implemented routing. Do not create a duplicate or treat lookup failure as a missing fix. Original product Git metadata is unavailable, so preserve that checkout and use authoritative remote inputs. Current-run provenance records invocation revision/identity; final evidence must separately record compiled binary identities. Backlog links may remain unresolved across the product-local HID registry and shared HUP registry.
 
+# Final Acceptance — 2026-10-05
+
+Accepted implementation: `191edc240e2058181e46248ec3ba95413f9eb77d`.
+Plugin: `ea47eb6c49badeec5567ff413522eb7e77b8897c`; Build/Base: `0c5a0a9f4ac232e21ec6d0caa2d1983845a22b50`.
+The current shared main already contains the reviewed fixes; no replay or pin change was made.
+
+| Gate | Command / evidence | Result |
+| --- | --- | --- |
+| Product contract | `python Build/Script/contracts/validate_ci_contract.py` | PASS |
+| Shared routing | `pixi run --manifest-path Build/Base/pixi.toml gauntlet-test-routing-contract` | PASS |
+| Native coverage | `pixi run --manifest-path Build/Base/pixi.toml native-coverage-usability-contract` | PASS |
+| Installed staging | `pixi run --manifest-path Build/Base/pixi.toml installed-build-project-staging-root-contract` | PASS |
+| Current-run coverage | `bash Build/Base/Script/contracts/coverage_repeated_run_contract_test.sh <BaseRoot> <FreshEvidenceRoot>` | 149/149 PASS |
+| Editor | `BUILD_GRAPH_TARGET=CompileEditorOnly bash Build/Base/Script/platform/win64/editor/build_development.sh` | UBT reached; UAT 0; metadata `191:191edc2` |
+| Automation | `KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE='-NullRHI -NoSound' ./Build/Script/win64/editor/test.sh` | `HorizonInteractDemoTest -> Plugin.HorizonInteract`; 18/18 PASS; no warnings, failures or not-run cases |
+| Coverage | Run `f9649a11a76942209777a03c317fd917`, revision `191:191edc2` | usable; exact plugin DLL/source; plugin 1165/1367 lines; all four output hashes verified |
+| Shipping | `bash Build/Base/Script/platform/win64/plugin/build_shipping.sh` | Win64 Shipping UBT and BuildPlugin PASS; UAT 0; metadata `191:191edc2` |
+| Inputs | Pinned source refs, seven unchanged binary/module/target hashes, 21 packaged source hashes | PASS |
+| Publication/readback | Authorized target under review: product `main` | PENDING explicit approval after automatic review rejection |
+
+Durable receipt: [2026-10-05-acceptance.json](../../../evidence/HID-TSK-0005/2026-10-05-acceptance.json).
+Local full artifacts: `D:\_work\_Horizon\_integration\hid5-evidence-20261005`.
+
+Coverage Cobertura SHA-256: `77c9bd775961c7428879a450de6f24177fda5df94e01643f6bcf464625709599`.
+Accepted plugin DLL SHA-256: `3495b1c0a34f3f777e9519f9696739dca1ed42f7be65034ec2441b5173c5982a`.
+
+Acceptance is headless and measures line coverage; branch coverage is unmeasured (0/0).
+The initial rendered run at `278399a` exhausted the 300-second budget during startup and is preserved as failed evidence. It is not used for acceptance.
+KOB's native write lock remains unavailable; file-first updates preserve the original UID, and native Ready/UID checks pass.
+HUP-BUG-0024 exact-ID/UID tracking remains unresolved; its original identity is preserved and source routing is verified separately.
+Original checkout Git metadata remains missing; its files and untracked artifacts were left untouched.
+This receipt and review transition change backlog documentation only. Their later commit does not replace the execution revision; recorded runtime source trees and gitlinks must remain identical to the accepted implementation.
+
 # Worklog
 
 2026-08-09 12:53 [agent=codex] Created item; Duplicate admission: query=Build Base 27 commits UE 5.8 automation delta gitlink; scope=HorizonInteractDemo and shared backlog exact search; candidates=HUP-TSK-0008; read=HUP-TSK-0008; decision=create; override=true; rationale=HUP-TSK-0008 owns shared pipeline metadata; this product task owns reviewing and adopting the exact consumer gitlink with local validation.
@@ -108,3 +141,5 @@ Fresh isolated compilation may require installed UE 5.8 toolchain and short cert
 2026-10-05 15:10 [agent=codex] Reactivation review: rewrite and continue. Refreshed the original item after reviewing current product main, published continuation, live shared main, and the October 3 evidence. The original HUP-BUG-0024 ID/UID remains a tracking limitation, not a source blocker. KOB intent-amend failed before item write with canonical_write_revision_parent_create_failed, then canonical_write_revision_lock_failed after precreating the product cache; direct native and escalated invocations also failed. Used the file-first fallback to preserve the original UID and append the intent correction; KOB read-only Ready validation remains available.
 2026-10-05 15:10 [agent=codex] State: Blocked -> InProgress: final product integration and acceptance authorized by the October 5 user request. Shared fixes are present on current main; preserve the current Build/Base pin and import only the published product policy, test foundation pin, and historical dedicated-branch records. Validation and target-main publication/readback are required before Done.
 2026-10-05 15:22 [agent=codex] Initial acceptance at implementation commit 278399a: CompileEditorOnly reached UBT and built the product/plugin successfully; focused routing and native usability contracts passed, repeated-run coverage contract passed 149/149. The default rendered automation run 3189c66a8af34b1f9addee2f826c9cc7 timed out at 300 seconds before test execution; it is failed evidence, not accepted coverage. Keep the same 18 cases and five-minute budget; retry through the unchanged product wrapper with supported -NullRHI -NoSound options and fresh coverage. Named Base Pixi tasks select Base cwd for VCS metadata; update product guidance to invoke the identical canonical wrappers from product cwd, retaining their existing Pixi activation. No shared source change or metadata override is used. Final acceptance must bind the next committed documentation/contract correction.
+
+2026-10-05 15:34 [agent=codex] State: InProgress -> Review: all final build/test/coverage gates passed on committed implementation 191edc240e2058181e46248ec3ba95413f9eb77d. Independent artifact audit confirmed all 18 existing cases, exact source/module coverage, current-run hashes, and unchanged editor binaries; Shipping passed and all 21 packaged source files match the pinned plugin. Automatic approval review rejected the native KOG push to main because trusted user context did not explicitly approve this exact publication. No push occurred; publication/readback and Done remain pending user approval. Added a durable hash-bound receipt and refreshed related derived views through the documented file-first fallback.
