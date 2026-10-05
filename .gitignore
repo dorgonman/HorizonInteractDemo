@@ -25,5 +25,8 @@ Releases
 /.vsconfig
 /.kano/cache
 /_kano/backlog/.cache/
+/_kano/backlog/products/*/.cache/
 /_kano/backlog/_shared/logs/agent_tools/tool_invocations.jsonl
-.kano/
+/.kano/*
+!/.kano/backlog_config.toml
+!/.kano/kano_cpp_test_config.toml

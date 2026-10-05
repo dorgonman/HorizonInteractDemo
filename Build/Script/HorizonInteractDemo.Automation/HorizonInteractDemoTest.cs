@@ -22,8 +22,6 @@ namespace UnrealGame
 		[AutoParam]
 		public string AdditionalCommandLine = "";
 		
-		[AutoParam]
-		public string ExecCmds = "automation RunTests StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests;Quit";
         
 
         /// <summary>
@@ -34,8 +32,8 @@ namespace UnrealGame
 		{
 			base.ApplyToConfig(AppConfig, ConfigRole, OtherRoles);
 
-			AppConfig.CommandLine += " -ExecCmds=\"" + ExecCmds + "\" -FORCELOGFLUSH";
-			AppConfig.CommandLine += AdditionalCommandLine;
+			AppConfig.CommandLine += " -FORCELOGFLUSH";
+			AppConfig.CommandLine += " " + AdditionalCommandLine;
 			
 	
 		}
@@ -54,10 +52,6 @@ namespace UnrealGame
 			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
 			bool WithServer = Context.TestParams.ParseParam("server");
 
-			// Set ExecCmds BEFORE RequireRole — RequireRole internally calls ApplyToConfig()
-			// which builds the client command line. If we set ExecCmds first, the value
-			// is already present when the command line is constructed.
-			Config.ExecCmds = "automation RunTests StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests;Quit";
 
 			if (ClientCount > 0)
 			{

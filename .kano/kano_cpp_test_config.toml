@@ -1,0 +1,13 @@
+coverage.provider = "opencppcoverage"
+coverage.modules = ["*HorizonInteract*.dll"]
+coverage.required.sources = ["Plugins/HorizonInteract/Source/HorizonInteract"]
+coverage.required.modules = ["*/UnrealEditor-HorizonInteract.dll"]
+
+[test.suites]
+full = "Plugin.HorizonInteract"
+
+[test.required]
+full = "HorizonInteract runtime regressions are required."
+
+[test.timeout_seconds]
+full = 300

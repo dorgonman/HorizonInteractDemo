@@ -13,6 +13,11 @@ git submodule update --init --recursive
 
 Run from Git Bash on Windows unless noted otherwise.
 
+**Editor (Development, compile only):**
+```sh
+BUILD_GRAPH_TARGET=CompileEditorOnly pixi run --manifest-path Build/Base/pixi.toml build-win64-editor-development
+```
+
 **Plugin (Shipping):**
 ```sh
 pixi run --manifest-path Build/Base/pixi.toml build-win64-plugin-shipping
@@ -30,11 +35,12 @@ pixi run --manifest-path Build/Base/pixi.toml build-win64-standalone-development
 ./Build/Script/win64/editor/test.sh
 ```
 
-**Run single automation test:**
+**Select the named full suite explicitly:**
 ```sh
-export EXTRA_PARAMETERS='-ExecCmds="Automation RunTests Plugin.HorizonInteract; Quit"'
-AUTOMATION_TEST_FILTER='Plugin.HorizonInteract' ./Build/Script/win64/editor/test.sh
+KANOBUILD_GAUNTLET_TEST_SUITE=full ./Build/Script/win64/editor/test.sh
 ```
+
+`full` is the default suite. The wrapper does not accept positional routing arguments. Define named suite filters and required or skipped policy in `.kano/kano_cpp_test_config.toml`; the shared Build/Base router owns the final Automation command.
 
 **Validate local automation and Jenkins contracts:**
 ```sh
