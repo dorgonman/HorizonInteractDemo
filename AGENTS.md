@@ -15,13 +15,17 @@ Run from Git Bash on Windows unless noted otherwise.
 
 **Editor (Development, compile only):**
 ```sh
-BUILD_GRAPH_TARGET=CompileEditorOnly pixi run --manifest-path Build/Base/pixi.toml build-win64-editor-development
+BUILD_GRAPH_TARGET=CompileEditorOnly bash Build/Base/Script/platform/win64/editor/build_development.sh
 ```
+
+The canonical wrappers activate the existing Build/Base Pixi environment. Run them from the product root for product revision metadata; named tasks in the Base manifest use the Base working directory.
 
 **Plugin (Shipping):**
 ```sh
-pixi run --manifest-path Build/Base/pixi.toml build-win64-plugin-shipping
+bash Build/Base/Script/platform/win64/plugin/build_shipping.sh
 ```
+
+The corresponding named task is `pixi run --manifest-path Build/Base/pixi.toml build-win64-plugin-shipping`.
 
 **Standalone (Development):**
 ```sh
@@ -38,6 +42,11 @@ pixi run --manifest-path Build/Base/pixi.toml build-win64-standalone-development
 **Select the named full suite explicitly:**
 ```sh
 KANOBUILD_GAUNTLET_TEST_SUITE=full ./Build/Script/win64/editor/test.sh
+```
+
+**Headless full-suite acceptance (same cases and 300-second budget):**
+```sh
+KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE='-NullRHI -NoSound' ./Build/Script/win64/editor/test.sh
 ```
 
 `full` is the default suite. The wrapper does not accept positional routing arguments. Define named suite filters and required or skipped policy in `.kano/kano_cpp_test_config.toml`; the shared Build/Base router owns the final Automation command.

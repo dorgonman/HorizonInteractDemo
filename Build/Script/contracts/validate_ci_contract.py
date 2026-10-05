@@ -147,7 +147,6 @@ full = 300
             raise AssertionError(f"AGENTS.md must not document legacy test routing: {legacy_token}")
 
     required_tasks = (
-        "build-win64-editor-development",
         "build-win64-plugin-shipping",
         "build-win64-standalone-development",
     )
@@ -163,9 +162,14 @@ full = 300
         )
 
     require(
-        r"^BUILD_GRAPH_TARGET=CompileEditorOnly\s+pixi run --manifest-path Build/Base/pixi.toml build-win64-editor-development\s*$",
+        r"^BUILD_GRAPH_TARGET=CompileEditorOnly\s+bash Build/Base/Script/platform/win64/editor/build_development.sh\s*$",
         agents,
         "AGENTS.md must select CompileEditorOnly for canonical editor acceptance",
+    )
+    require(
+        r"^bash Build/Base/Script/platform/win64/plugin/build_shipping.sh\s*$",
+        agents,
+        "AGENTS.md must run canonical Shipping acceptance from the product root",
     )
 
     forbidden_guidance = (
