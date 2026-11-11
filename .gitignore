@@ -9,6 +9,7 @@ Saved
 *.opendb
 *.sdf
 *.sln
+*.slnx
 *.suo
 *.xcodeproj
 *.xcworkspace
@@ -21,6 +22,7 @@ Releases
 /Build/WindowsNoEditor/FileOpenOrder/EditorOpenOrder.log
 /Build/Windows/FileOpenOrder/CookerOpenOrder.log
 /Build/Windows/FileOpenOrder/EditorOpenOrder.log
+/Build/Windows/ChunkLayerInfo/
 /Build/Script/HorizonInteractDemo.Automation/*.props
 /.vsconfig
 /.kano/cache

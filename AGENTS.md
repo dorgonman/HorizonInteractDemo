@@ -1,6 +1,6 @@
 # AGENTS.md — HorizonInteractDemo
 
-Unreal Engine 5.8 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.9 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 

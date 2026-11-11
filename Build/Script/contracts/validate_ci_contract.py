@@ -26,9 +26,9 @@ def require(pattern: str, text: str, message: str) -> None:
 def validate() -> None:
     automation = read_text("Build/Script/HorizonInteractDemo.Automation/HorizonInteractDemoTest.cs")
     require(
-        r"Config\.MaxDuration\s*=\s*5\s*\*\s*60\s*;\s*//\s*5 minutes\b",
+        r'Config\.MaxDuration\s*=\s*Context\.TestParams\.ParseValue\("MaxDuration",\s*300\)\s*;',
         automation,
-        "Gauntlet MaxDuration must match the documented five-minute limit",
+        "Gauntlet MaxDuration must honor the routed timeout with a five-minute default",
     )
 
     require(
@@ -136,7 +136,7 @@ full = 300
     )
 
     agents = read_text("AGENTS.md")
-    require(r"\bUnreal Engine 5\.8\b", agents, "AGENTS.md must identify Unreal Engine 5.8")
+    require(r"\bUnreal Engine 5\.9\b", agents, "AGENTS.md must identify Unreal Engine 5.9")
     require(
         r"^KANOBUILD_GAUNTLET_TEST_SUITE=full\s+\./Build/Script/win64/editor/test\.sh\s*$",
         agents,
