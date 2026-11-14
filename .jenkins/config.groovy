@@ -101,6 +101,7 @@ def projectConfig() {
         bRunTestWin64Standalone: true,
         gauntletTestSuite:   'full',
         coverageFormat:     ['xml', 'html'],
+        coverageProvider:   'opencppcoverage',
         buildConfiguration: 'Development',
         bDeploySentrySymbols: false,
         bDeploySentryForeignUnrealEngineSymbols: false,
