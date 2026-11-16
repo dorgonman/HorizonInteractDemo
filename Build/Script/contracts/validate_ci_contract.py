@@ -53,7 +53,7 @@ def validate() -> None:
     expected_test_policy = """coverage.provider = "opencppcoverage"
 coverage.modules = ["*HorizonInteract*.dll"]
 coverage.required.sources = ["Plugins/HorizonInteract/Source/HorizonInteract"]
-coverage.required.modules = ["*/UnrealEditor-HorizonInteract.dll"]
+coverage.required.modules = ["*HorizonInteract*"]
 
 [test.suites]
 full = "Plugin.HorizonInteract"
