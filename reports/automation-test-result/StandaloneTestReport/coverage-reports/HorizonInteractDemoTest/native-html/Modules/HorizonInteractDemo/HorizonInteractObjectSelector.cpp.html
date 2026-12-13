@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractObjectSelector.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2021/01/09
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+
+#include "Selector/HorizonInteractObjectSelector.h"
+#include "HorizonInteractPrivate.h"
+#include "Component/HorizonInteractObjectComponent.h"
+#include "Component/HorizonInteractorComponent.h"
+#include "HorizonInteractLibrary.h"
+
+#include "Algo/StableSort.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonInteractObjectSelector)
+
+UHorizonInteractObjectComponent* UHorizonInteractObjectSelector::GetInteractObject_Implementation(UHorizonInteractorComponent* InInteractorComponent,
+	TArray&lt;UHorizonInteractObjectComponent*&gt;&amp; InInteractObjectComponents)
+<span style = "background-color:#fdd">{</span>
+	UHorizonInteractObjectComponent* pResult = nullptr;
+
+<span style = "background-color:#fdd">	if (InInteractObjectComponents.Num() &gt; 0)</span>
+	{
+<span style = "background-color:#fdd">		pResult = InInteractObjectComponents[0];</span>
+	}
+
+<span style = "background-color:#fdd">	return pResult;
+}</span>
+
+
+UHorizonInteractObjectComponent* UHorizonInteractObjectSelector_PreferNearest::GetInteractObject_Implementation(UHorizonInteractorComponent* InInteractorComponent, TArray&lt;UHorizonInteractObjectComponent*&gt;&amp; InInteractObjectComponents)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectSelector_PreferNearest, GetInteractObject_Implementation)
+	if (IsValid(InInteractorComponent))</span>
+	{
+		auto pInteractor = InInteractorComponent-&gt;GetOwner();
+<span style = "background-color:#dfd">		if (pInteractor)</span>
+		{
+<span style = "background-color:#dfd">		const auto interactorLocation = pInteractor-&gt;GetActorLocation();
+		InInteractObjectComponents.Sort(</span>
+			[&amp;interactorLocation](const UHorizonInteractObjectComponent&amp; InA, const UHorizonInteractObjectComponent&amp; InB)
+<span style = "background-color:#fdd">			{
+				auto distA = FVector::DistSquared(interactorLocation, InA.GetOwner()-&gt;GetActorLocation());
+				auto distB = FVector::DistSquared(interactorLocation, InB.GetOwner()-&gt;GetActorLocation());
+				return distA &lt; distB;</span>
+				
+<span style = "background-color:#fdd">			});</span>
+		}
+	}
+<span style = "background-color:#dfd">	return Super::GetInteractObject_Implementation(InInteractorComponent, InInteractObjectComponents);
+}</span>
+
+
+UHorizonInteractObjectComponent* UHorizonInteractObjectSelector_PreferNearestWithSameDirection::GetInteractObject_Implementation(UHorizonInteractorComponent* InInteractorComponent, TArray&lt;UHorizonInteractObjectComponent*&gt;&amp; InInteractObjectComponents)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectSelector_PreferNearestWithSameDirection, GetInteractObject_Implementation)
+	if (IsValid(InInteractorComponent))</span>
+	{
+		auto pInteractor = InInteractorComponent-&gt;GetOwner();
+<span style = "background-color:#dfd">		if (pInteractor)</span>
+		{
+<span style = "background-color:#dfd">			const auto interactorLocation = pInteractor-&gt;GetActorLocation();
+			const auto interactorForward = pInteractor-&gt;GetActorForwardVector();</span>
+			struct FCandidateRank
+			{
+				bool bRankable = false;
+				double Alignment = 0.0;
+				double DistanceSquared = 0.0;
+			};
+
+			const auto BuildRank =
+				[&amp;interactorLocation, &amp;interactorForward](const UHorizonInteractObjectComponent* Candidate)
+<span style = "background-color:#dfd">				{</span>
+					FCandidateRank Rank;
+					if (!IsValid(Candidate) || !IsValid(Candidate-&gt;GetOwner()) ||
+<span style = "background-color:#dfd">						interactorLocation.ContainsNaN() || interactorForward.ContainsNaN())</span>
+					{
+<span style = "background-color:#dfd">						return Rank;</span>
+					}
+
+<span style = "background-color:#dfd">					const FVector Offset = Candidate-&gt;GetOwner()-&gt;GetActorLocation() - interactorLocation;
+					if (Offset.ContainsNaN())</span>
+					{
+						return Rank;
+					}
+
+<span style = "background-color:#dfd">					Rank.DistanceSquared = Offset.SizeSquared();
+					if (!FMath::IsFinite(Rank.DistanceSquared))</span>
+					{
+						return FCandidateRank{};
+					}
+
+<span style = "background-color:#dfd">					if (Rank.DistanceSquared &gt; 0.0)</span>
+					{
+<span style = "background-color:#dfd">						Rank.Alignment = FVector::DotProduct(</span>
+							Offset / FMath::Sqrt(Rank.DistanceSquared),
+							interactorForward);
+<span style = "background-color:#dfd">						if (!FMath::IsFinite(Rank.Alignment))</span>
+						{
+							return FCandidateRank{};
+						}
+					}
+
+					Rank.bRankable = true;
+<span style = "background-color:#dfd">					return Rank;
+				};</span>
+
+<span style = "background-color:#dfd">			Algo::StableSort(</span>
+				InInteractObjectComponents,
+				[&amp;BuildRank](
+					const UHorizonInteractObjectComponent* InA,
+					const UHorizonInteractObjectComponent* InB)
+<span style = "background-color:#dfd">				{
+					const FCandidateRank RankA = BuildRank(InA);
+					const FCandidateRank RankB = BuildRank(InB);
+					if (RankA.bRankable != RankB.bRankable)</span>
+					{
+						return RankA.bRankable;
+					}
+<span style = "background-color:#dfd">					if (!RankA.bRankable)</span>
+					{
+						return false;
+					}
+<span style = "background-color:#dfd">					if (RankA.Alignment != RankB.Alignment)</span>
+					{
+<span style = "background-color:#dfd">						return RankA.Alignment &gt; RankB.Alignment;</span>
+					}
+<span style = "background-color:#dfd">					return RankA.DistanceSquared &lt; RankB.DistanceSquared;
+				});</span>
+
+<span style = "background-color:#dfd">			for (UHorizonInteractObjectComponent* Candidate : InInteractObjectComponents)</span>
+			{
+<span style = "background-color:#dfd">				if (BuildRank(Candidate).bRankable)</span>
+				{
+					return Candidate;
+				}
+			}
+
+<span style = "background-color:#dfd">			return nullptr;</span>
+		}
+	}
+<span style = "background-color:#fdd">	return Super::GetInteractObject_Implementation(InInteractorComponent, InInteractObjectComponents);</span>
+<span style = "background-color:#dfd">}</span>
+
+UHorizonInteractObjectComponent* UHorizonInteractObjectSelector_PreferNearestOnlySameDirection::GetInteractObject_Implementation(
+	UHorizonInteractorComponent* InInteractorComponent, TArray&lt;UHorizonInteractObjectComponent*&gt;&amp; InInteractObjectComponents)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectSelector_PreferNearestOnlySameDirection, GetInteractObject_Implementation)
+	UHorizonInteractObjectComponent* pResult = nullptr;
+	if (IsValid(InInteractorComponent))</span>
+	{
+	
+		auto pInteractor = InInteractorComponent-&gt;GetOwner();
+<span style = "background-color:#dfd">		if (pInteractor)</span>
+		{
+<span style = "background-color:#dfd">			const auto interactorLocation = pInteractor-&gt;GetActorLocation();
+			const auto interactorForward = pInteractor-&gt;GetActorForwardVector();</span>
+
+<span style = "background-color:#dfd">		InInteractObjectComponents.Sort(</span>
+			[&amp;interactorLocation](const UHorizonInteractObjectComponent&amp; InA, const UHorizonInteractObjectComponent&amp; InB)
+<span style = "background-color:#dfd">		{
+			auto distA = FVector::DistSquared(interactorLocation, InA.GetOwner()-&gt;GetActorLocation());
+			auto distB = FVector::DistSquared(interactorLocation, InB.GetOwner()-&gt;GetActorLocation());
+			return distA &lt; distB;</span>
+
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		for (auto&amp; it : InInteractObjectComponents)</span>
+		{
+<span style = "background-color:#dfd">			auto pActor = it-&gt;GetOwner();
+			auto dir = (pActor-&gt;GetActorLocation() - interactorLocation);
+			dir.Normalize();
+			auto dotProduct = FVector::DotProduct(dir, interactorForward);
+			if (dotProduct &gt;= 0)</span>
+			{
+<span style = "background-color:#dfd">				pResult = it;</span>
+				break;
+			}
+		}
+		}
+	}
+<span style = "background-color:#dfd">	return pResult;
+}</span>
+
+UHorizonInteractObjectComponent* UHorizonInteractObjectSelector_UnderCursor::GetInteractObject_Implementation(UHorizonInteractorComponent* InInteractorComponent, TArray&lt;UHorizonInteractObjectComponent*&gt;&amp; InInteractObjectComponents)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectSelector_UnderCursor, GetInteractObject_Implementation)
+	UHorizonInteractObjectComponent* pResult = nullptr;
+	if (IsValid(InInteractorComponent))</span>
+	{
+<span style = "background-color:#dfd">		APlayerController* pPlayerController = Cast&lt;APlayerController&gt;(InInteractorComponent-&gt;GetOwningController());
+		if (pPlayerController)</span>
+		{
+<span style = "background-color:#dfd">			FHitResult hitResult;
+			bool bHitResult = GetHitResult(InInteractorComponent, pPlayerController, hitResult);
+			auto pHitActor = hitResult.GetActor();
+			if (bHitResult &amp;&amp; pHitActor)</span>
+			{
+<span style = "background-color:#fdd">				auto pHitInteractObjectComponent = pHitActor-&gt;FindComponentByClass&lt;UHorizonInteractObjectComponent&gt;();
+				if (InInteractObjectComponents.Contains(pHitInteractObjectComponent))</span>
+				{
+<span style = "background-color:#fdd">					pResult = pHitInteractObjectComponent;</span>
+				}
+			}
+<span style = "background-color:#fdd">		}</span>
+		else
+		{
+<span style = "background-color:#fdd">			pResult = Super::GetInteractObject_Implementation(InInteractorComponent, InInteractObjectComponents);</span>
+		}
+	}
+
+<span style = "background-color:#dfd">	return pResult;
+}</span>
+
+
+bool UHorizonInteractObjectSelector_UnderCursor::GetHitResult_Implementation(UHorizonInteractorComponent* InInteractorComponent, 
+	APlayerController* InPlayerController, FHitResult&amp; OutHitResult) const
+<span style = "background-color:#fdd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectSelector_UnderCursor, GetHitResult_Implementation)
+	bool bResult = false;
+	if (InInteractorComponent)</span>
+	{
+<span style = "background-color:#fdd">		TArray&lt;TEnumAsByte&lt;EObjectTypeQuery&gt; &gt; objectTypes;
+		objectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_InteractObject));
+		bResult = UHorizonInteractLibrary::GetHitResultUnderCursorForObjects(InInteractorComponent, objectTypes, false, OutHitResult);</span>
+
+<span style = "background-color:#fdd">	}</span>
+
+<span style = "background-color:#fdd">	return bResult;
+}</span>
+
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

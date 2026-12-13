@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractorComponent.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2021/01/09
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+
+#include "Component/HorizonInteractorComponent.h"
+#include "HorizonInteractPrivate.h"
+#include "HorizonInteractEnum.h"
+#include "Component/HorizonInteractObjectComponent.h"
+#include "Selector/HorizonInteractObjectSelector.h"
+#include "HorizonInteractLibrary.h"
+#include "HorizonInteractDelegates.h"
+
+#include "Misc/ScopeExit.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonInteractorComponent)
+
+// Sets default values for this component's properties
+UHorizonInteractorComponent::UHorizonInteractorComponent()
+<span style = "background-color:#dfd">{</span>
+	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
+	// off to improve performance if you don't need them.
+<span style = "background-color:#dfd">	PrimaryComponentTick.bCanEverTick = true;
+	SelectorClass = UHorizonInteractObjectSelector_PreferNearest::StaticClass();
+}</span>
+
+
+
+
+void UHorizonInteractorComponent::BeginPlay()
+<span style = "background-color:#dfd">{
+	Super::BeginPlay();</span>
+	
+	//if (UGameInstance* GameInstance = GetWorld()-&gt;GetGameInstance())
+	//{
+	//	GameInstance-&gt;GetOnPawnControllerChanged().AddDynamic(this, &amp;ThisClass::OnPawnControllerChanged);
+	//}
+}
+
+void UHorizonInteractorComponent::TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, TickComponent)
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);</span>
+
+	//ensureMsgf(!bInteractStarted, TEXT("oops! something error"));
+
+<span style = "background-color:#dfd">	if (GetOwningController())</span>
+	{
+<span style = "background-color:#dfd">		if (!bInteractPressed &amp;&amp; !bInteractStarted)</span>
+		{
+<span style = "background-color:#dfd">			auto pInteractObject = GetInteractObject();
+			if (pInteractObject != CurrentInteractObjectWeakPtr.Get())</span>
+			{
+<span style = "background-color:#dfd">				auto pPreviousInteractObject = CurrentInteractObjectWeakPtr.Get();
+				CurrentInteractObjectWeakPtr = pInteractObject;
+				if (pPreviousInteractObject)</span>
+				{
+<span style = "background-color:#fdd">					pPreviousInteractObject-&gt;SetHintWidgetVisibility(GetOwningController(), false);</span>
+				}
+<span style = "background-color:#dfd">				if (CurrentInteractObjectWeakPtr.IsValid())</span>
+				{
+<span style = "background-color:#dfd">					CurrentInteractObjectWeakPtr-&gt;SetHintWidgetVisibility(GetOwningController(), true);</span>
+				}
+				
+<span style = "background-color:#dfd">				OnInteractObjectChangedEvent.Broadcast(pPreviousInteractObject, CurrentInteractObjectWeakPtr.Get());
+				OnInteractObjectChangedEventNative.Broadcast(pPreviousInteractObject, CurrentInteractObjectWeakPtr.Get());
+				FHorizonInteractDelegates::OnInteractObjectChangedEventNative.Broadcast(this, pPreviousInteractObject, CurrentInteractObjectWeakPtr.Get());</span>
+
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractorComponent::InteractPressed()
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, InteractPressed)</span>
+	
+<span style = "background-color:#dfd">	AActor* Owner = GetOwner();
+	if (!Owner)</span>
+	{
+<span style = "background-color:#fdd">		UE_HORIZONINTERACT_WARNING("InteractPressed: GetOwner() returned nullptr");</span>
+		return;
+	}
+	
+<span style = "background-color:#dfd">	if (Owner-&gt;GetLocalRole() &lt; ROLE_Authority) {</span>
+<span style = "background-color:#fdd">		ServerInteractPressed();
+		if (!bUseNetworkLocalPredition)</span>
+		{
+			return;
+		}
+	}
+<span style = "background-color:#dfd">	if (!bInteractPressed &amp;&amp; !bInteractStarted)</span>
+	{
+<span style = "background-color:#dfd">		if (CurrentInteractObjectWeakPtr.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			bInteractPressed = true;
+			CurrentInteractObjectWeakPtr-&gt;OnInteractPressed(GetOwningController());</span>
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractorComponent::ServerInteractPressed_Implementation()
+<span style = "background-color:#fdd">{
+	InteractPressed();</span>
+}
+
+bool UHorizonInteractorComponent::ServerInteractPressed_Validate()
+<span style = "background-color:#fdd">{
+	return true;
+}</span>
+
+void UHorizonInteractorComponent::InteractReleased()
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, InteractReleased)</span>
+	
+<span style = "background-color:#dfd">	AActor* Owner = GetOwner();
+	if (!Owner)</span>
+	{
+<span style = "background-color:#fdd">		UE_HORIZONINTERACT_WARNING("InteractReleased: GetOwner() returned nullptr");</span>
+		return;
+	}
+	
+<span style = "background-color:#dfd">	if (Owner-&gt;GetLocalRole() &lt; ROLE_Authority) {</span>
+<span style = "background-color:#fdd">		ServerInteractReleased();
+		if (!bUseNetworkLocalPredition)</span>
+		{
+			return;
+		}
+	}
+<span style = "background-color:#dfd">	if (bInteractPressed)</span>
+	{
+<span style = "background-color:#dfd">		bInteractPressed = false;
+		if (!bInteractStarted)</span>
+		{
+<span style = "background-color:#dfd">			if (CurrentInteractObjectWeakPtr.IsValid())</span>
+			{
+<span style = "background-color:#dfd">				CurrentInteractObjectWeakPtr-&gt;OnInteractReleased(GetOwningController());</span>
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonInteractorComponent::ServerInteractReleased_Implementation()
+<span style = "background-color:#fdd">{
+	InteractReleased();</span>
+}
+
+bool UHorizonInteractorComponent::ServerInteractReleased_Validate()
+<span style = "background-color:#fdd">{
+	return true;
+}</span>
+
+void UHorizonInteractorComponent::StartInteract(bool bSendServerRPC)
+<span style = "background-color:#dfd">{
+	if(bSendServerRPC)</span>
+	{ 
+<span style = "background-color:#fdd">		AActor* Owner = GetOwner();
+		if (!Owner)</span>
+		{
+<span style = "background-color:#fdd">			UE_HORIZONINTERACT_WARNING("StartInteract: GetOwner() returned nullptr");</span>
+			return;
+		}
+		
+<span style = "background-color:#fdd">		if (Owner-&gt;GetLocalRole() &lt; ROLE_Authority) </span>
+		{
+<span style = "background-color:#fdd">			ServerStartInteract();
+			if (!bUseNetworkLocalPredition)</span>
+			{
+				return;
+			}
+		}
+	}
+<span style = "background-color:#dfd">	if (!bInteractStarted)</span>
+	{
+<span style = "background-color:#dfd">		if (CurrentInteractObjectWeakPtr.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			CurrentInteractObjectWeakPtr-&gt;OnInteractStarted(GetOwningController());</span>
+
+	
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+void UHorizonInteractorComponent::ServerStartInteract_Implementation()
+<span style = "background-color:#fdd">{
+	StartInteract();</span>
+}
+
+bool UHorizonInteractorComponent::ServerStartInteract_Validate()
+<span style = "background-color:#fdd">{
+	return true;
+}</span>
+
+void UHorizonInteractorComponent::FinishInteract(bool bSendServerRPC)
+<span style = "background-color:#dfd">{
+	if (bSendServerRPC)</span>
+	{
+<span style = "background-color:#fdd">		AActor* Owner = GetOwner();
+		if (!Owner)</span>
+		{
+<span style = "background-color:#fdd">			UE_HORIZONINTERACT_WARNING("FinishInteract: GetOwner() returned nullptr");</span>
+			return;
+		}
+		
+<span style = "background-color:#fdd">		if (Owner-&gt;GetLocalRole() &lt; ROLE_Authority) </span>
+		{
+<span style = "background-color:#fdd">			ServerFinishInteract();
+			if (!bUseNetworkLocalPredition)</span>
+			{
+				return;
+			}
+		}
+	}
+
+<span style = "background-color:#dfd">	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, FinishInteract)
+	if (bInteractStarted)</span>
+	{
+		bInteractStarted = false;
+<span style = "background-color:#dfd">		SetComponentTickEnabled(true);
+		if (CurrentInteractObjectWeakPtr.IsValid())</span>
+		{
+<span style = "background-color:#dfd">			CurrentInteractObjectWeakPtr-&gt;OnInteractFinished(GetOwningController());</span>
+
+			// Re-check validity after callback (HR-BUG-0004 fix)
+<span style = "background-color:#dfd">			if (CurrentInteractObjectWeakPtr.IsValid())</span>
+			{
+<span style = "background-color:#dfd">				if (!CurrentInteractObjectWeakPtr-&gt;bResetInteractStateOnFinished)</span>
+				{
+<span style = "background-color:#fdd">					InteractObjectComponents.Remove(CurrentInteractObjectWeakPtr.Get());
+					InteractObjectActors.Remove(CurrentInteractObjectWeakPtr-&gt;GetOwner());</span>
+				}
+			}
+
+		}
+<span style = "background-color:#dfd">		InteractReleased();
+		CurrentInteractObjectWeakPtr.Reset();</span>
+	}
+
+
+<span style = "background-color:#dfd">}</span>
+
+
+void UHorizonInteractorComponent::ServerFinishInteract_Implementation()
+<span style = "background-color:#fdd">{
+	FinishInteract();</span>
+}
+
+bool UHorizonInteractorComponent::ServerFinishInteract_Validate()
+<span style = "background-color:#fdd">{
+	return true;
+}</span>
+
+
+void UHorizonInteractorComponent::Reset()
+<span style = "background-color:#dfd">{
+	InteractObjectComponents.Empty();
+	InteractObjectActors.Empty();
+	CurrentInteractObjectWeakPtr.Reset();
+	bInteractPressed = false;</span>
+	bInteractStarted = false;
+<span style = "background-color:#dfd">	SetComponentTickEnabled(true);
+}</span>
+
+void UHorizonInteractorComponent::AbortInteract(AActor* InAbortedBy)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, AbortInteract)
+	if (bAbortInteractInProgress)</span>
+	{
+		return;
+	}
+
+<span style = "background-color:#dfd">	TGuardValue&lt;bool&gt; AbortGuard(bAbortInteractInProgress, true);
+	UHorizonInteractObjectComponent* InteractObjectComponent = CurrentInteractObjectWeakPtr.Get();</span>
+	bInteractStarted = false;
+	bInteractPressed = false;
+<span style = "background-color:#dfd">	SetComponentTickEnabled(true);</span>
+
+<span style = "background-color:#dfd">	if (IsValid(InteractObjectComponent))</span>
+	{
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractAborted(GetOwningController(), InAbortedBy, EHorizonInteractObjectAbortReason::Interactor);</span>
+	}
+
+<span style = "background-color:#dfd">	if (CurrentInteractObjectWeakPtr.Get() == InteractObjectComponent)</span>
+	{
+<span style = "background-color:#dfd">		CurrentInteractObjectWeakPtr.Reset();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractorComponent::RegisterInteractObjectComponent(UHorizonInteractObjectComponent* InInteractObjectComponent)
+<span style = "background-color:#dfd">{</span>
+
+<span style = "background-color:#dfd">	if (!InteractObjectComponents.Contains(InInteractObjectComponent))</span>
+	{
+<span style = "background-color:#dfd">		if (IsValid(InInteractObjectComponent))</span>
+		{
+
+<span style = "background-color:#dfd">			InteractObjectActors.AddUnique(InInteractObjectComponent-&gt;GetOwner());
+			InteractObjectComponents.AddUnique(InInteractObjectComponent);</span>
+			
+<span style = "background-color:#dfd">			OnInteractObjectRegisteredEvent.Broadcast(InInteractObjectComponent);
+			OnInteractObjectRegisteredEventNative.Broadcast(InInteractObjectComponent);
+			FHorizonInteractDelegates::OnInteractObjectRegisteredEventNative.Broadcast(this, InInteractObjectComponent);</span>
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+
+
+
+void UHorizonInteractorComponent::RegisterInteractActors(const TArray&lt;AActor*&gt;&amp; InActors)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, RegisterInteractActors)
+	for (auto&amp; it : InActors)</span>
+	{
+<span style = "background-color:#dfd">		if (IsValid(it))</span>
+		{
+<span style = "background-color:#dfd">			if (bShouldIgnoreSelfActor)</span>
+			{
+<span style = "background-color:#dfd">				if (GetOwner() == it)</span>
+				{
+					continue;
+				}
+			}
+<span style = "background-color:#dfd">			auto pInteractObjectComponent = it-&gt;FindComponentByClass&lt;UHorizonInteractObjectComponent&gt;();
+			if (pInteractObjectComponent)</span>
+			{
+<span style = "background-color:#dfd">				RegisterInteractObjectComponent(pInteractObjectComponent);</span>
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractorComponent::UnregisterInteractObjectComponent(UHorizonInteractObjectComponent* InInteractObjectComponent)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, UnregisterInteractObjectComponent)
+	if (InteractObjectComponents.Contains(InInteractObjectComponent))</span>
+	{
+<span style = "background-color:#dfd">		const FObjectKey InteractObjectKey(InInteractObjectComponent);
+		if (UnregisteringInteractObjects.Contains(InteractObjectKey))</span>
+		{
+			return;
+		}
+
+<span style = "background-color:#dfd">		UnregisteringInteractObjects.Add(InteractObjectKey);</span>
+		ON_SCOPE_EXIT
+		{
+			UnregisteringInteractObjects.Remove(InteractObjectKey);
+		};
+
+<span style = "background-color:#dfd">		const bool bIsCurrentInteractObject = CurrentInteractObjectWeakPtr.Get() == InInteractObjectComponent;
+		if (IsValid(InInteractObjectComponent))</span>
+		{
+<span style = "background-color:#dfd">			if (bIsCurrentInteractObject)</span>
+			{
+<span style = "background-color:#dfd">				InInteractObjectComponent-&gt;SetHintWidgetVisibility(GetOwningController(), false);</span>
+			}
+			if (bIsCurrentInteractObject)
+			{
+<span style = "background-color:#dfd">				AbortInteract(GetOwner());</span>
+			}
+<span style = "background-color:#dfd">			InteractObjectActors.Remove(InInteractObjectComponent-&gt;GetOwner());</span>
+		}
+<span style = "background-color:#dfd">		InteractObjectComponents.Remove(InInteractObjectComponent);</span>
+		
+<span style = "background-color:#dfd">		OnInteractObjectUnregisteredEvent.Broadcast(InInteractObjectComponent);
+		OnInteractObjectUnregisteredEventNative.Broadcast(InInteractObjectComponent);
+		FHorizonInteractDelegates::OnInteractObjectUnregisteredEventNative.Broadcast(this, InInteractObjectComponent);
+	}
+}</span>
+
+void UHorizonInteractorComponent::UnregisterInteractActors(const TArray&lt;AActor*&gt;&amp; InActors)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, UnregisterInteractActors)
+	for (auto&amp; it : InActors)</span>
+	{
+<span style = "background-color:#dfd">		if (IsValid(it))</span>
+		{
+<span style = "background-color:#fdd">			auto pInteractObjectComponent = it-&gt;FindComponentByClass&lt;UHorizonInteractObjectComponent&gt;();
+			if (pInteractObjectComponent)</span>
+			{
+<span style = "background-color:#fdd">				UnregisterInteractObjectComponent(pInteractObjectComponent);</span>
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+UHorizonInteractObjectComponent* UHorizonInteractorComponent::GetCurrentInteractObject()
+<span style = "background-color:#dfd">{
+	return CurrentInteractObjectWeakPtr.Get();</span>
+}
+
+UHorizonInteractObjectComponent* UHorizonInteractorComponent::GetInteractObject()
+<span style = "background-color:#dfd">{</span>
+	UHorizonInteractObjectComponent* pResult = nullptr;;
+
+<span style = "background-color:#dfd">	if (SelectorClass)</span>
+	{
+<span style = "background-color:#dfd">		auto pSelector = SelectorClass-&gt;GetDefaultObject&lt;UHorizonInteractObjectSelector&gt;();</span>
+		if (pSelector)
+		{
+<span style = "background-color:#dfd">			pResult = pSelector-&gt;GetInteractObject(this, InteractObjectComponents);</span>
+		}
+	}
+	return pResult;
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonInteractorComponent::SetComponentTickEnabled(bool bEnabled)
+<span style = "background-color:#dfd">{
+	Super::SetComponentTickEnabled(bEnabled);</span>
+}
+
+void UHorizonInteractorComponent::OnInteractStarted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractStarted)
+	SetComponentTickEnabled(false);</span>
+	bInteractStarted = true;
+
+<span style = "background-color:#dfd">	OnInteractObjectStartedEvent.Broadcast(InInteractorController, InInteractObjectComponent);
+	OnInteractObjectStartedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);
+	FHorizonInteractDelegates::OnInteractObjectStartedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);
+}</span>
+
+void UHorizonInteractorComponent::OnInteractFinished(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractFinished)
+	SetComponentTickEnabled(true);
+	OnInteractObjectFinishedEvent.Broadcast(InInteractorController, InInteractObjectComponent);
+	OnInteractObjectFinishedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);
+	FHorizonInteractDelegates::OnInteractObjectFinishedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);
+}</span>
+
+void UHorizonInteractorComponent::OnInteractAborted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractAborted)
+	bInteractStarted = false;</span>
+	bInteractPressed = false;
+<span style = "background-color:#dfd">	SetComponentTickEnabled(true);</span>
+
+<span style = "background-color:#dfd">	OnInteractObjectAbortedEvent.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);
+	OnInteractObjectAbortedEventNative.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);
+	FHorizonInteractDelegates::OnInteractObjectAbortedEventNative.Broadcast(this, InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);
+}</span>
+
+AController* UHorizonInteractorComponent::GetOwningController()
+<span style = "background-color:#dfd">{
+	if (bShouldCacheOwningController)</span>
+	{
+<span style = "background-color:#fdd">		if (!ControllerWeakPtr.IsValid())</span>
+		{
+<span style = "background-color:#fdd">			ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);</span>
+		}
+	}
+	else
+	{
+		ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);
+	}
+<span style = "background-color:#dfd">	return ControllerWeakPtr.Get();
+}</span>
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

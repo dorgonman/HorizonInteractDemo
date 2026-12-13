@@ -15,26 +15,281 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.06.18-00.37.06",
-	"succeeded": 1,
+	"reportCreatedOn": "2026.11.23-20.02.42",
+	"succeeded": 18,
 	"succeededWithWarnings": 0,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 0.005431599915027618,
+	"totalDuration": 0.7835156321525574,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "[redacted-path]",
 	"tests": [
 		{
-			"testDisplayName": "HelloWorld",
-			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.HelloWorld",
+			"testDisplayName": "Aborts an active current candidate that leaves range",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range",
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"2CC5B89A41439895A2F592863FF377F3"
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
 			],
-			"duration": 0.005431599915027618,
-			"dateTime": "2026.06.18-00.37.05",
+			"duration": 0.0523453988134861,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Aborts the current idle candidate exactly once when it unregisters",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.018691901117563248,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Clears each interactor reset gate and permits a later start",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.03657219931483269,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Clears object abort gates so interaction can start again",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.015234999358654022,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Keeps abort and unregister callbacks exactly once under reentry",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.034613799303770065,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Keeps invalid candidates stable after valid candidates",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.06858479976654053,
+			"dateTime": "2026.11.23-20.02.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Keeps nearest-only same-direction selection isolated",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.047256700694561005,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Keeps the current interaction when a different candidate unregisters",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.016707900911569595,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Orders front side and behind candidates lexicographically",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.0331588014960289,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Preserves exact ties and defines zero-offset ranking",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.03288419917225838,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Ranks direction before distance and distance within equal alignment",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.0334136001765728,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tracks, replaces, and clears its trigger binding",
+			"fullTestPath": "Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.023670300841331482,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Aborts release before start and honors reset versus preserve configuration",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.07562929391860962,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Cleans both sides of an authority-owned local abort exactly once",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.07078740000724792,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Finishes an authority-owned local interaction with one callback per side",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.08483059704303741,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Keeps no-target and expired-target authority calls safe and callback-silent",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.052528299391269684,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Starts once when a delayed tick crosses the boundary and clamps progress",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.04754500091075897,
+			"dateTime": "2026.11.23-20.02.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Ticks a delayed press below its start threshold",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+			],
+			"duration": 0.039060499519109726,
+			"dateTime": "2026.11.23-20.02.42",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,

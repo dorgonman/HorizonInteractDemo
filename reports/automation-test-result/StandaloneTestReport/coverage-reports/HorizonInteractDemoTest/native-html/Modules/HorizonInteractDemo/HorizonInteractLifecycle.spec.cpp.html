@@ -1,0 +1,657 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractLifecycle.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#if WITH_DEV_AUTOMATION_TESTS
+#include "HorizonInteractPrivate.h"
+
+// HorizonInteract
+#include "Component/HorizonInteractObjectComponent.h"
+#include "Component/HorizonInteractorComponent.h"
+
+// Core
+#include "Misc/AutomationTest.h"
+
+// Engine
+#include "Engine/TargetPoint.h"
+#include "GameFramework/PlayerController.h"
+#include "Tests/AutomationCommon.h"
+
+template &lt;typename ComponentType&gt;
+static ComponentType* AddLifecycleTestComponent(AActor* Owner)
+{
+	if (!IsValid(Owner))
+	{
+		return nullptr;
+	}
+
+	ComponentType* Component = NewObject&lt;ComponentType&gt;(Owner);
+	if (!IsValid(Component))
+	{
+		return nullptr;
+	}
+
+	Owner-&gt;AddInstanceComponent(Component);
+	Component-&gt;RegisterComponent();
+	return Component;
+}
+
+static void ConfigureStartDelay(
+	UHorizonInteractObjectComponent* InteractObject,
+	bool bResetOnReleased,
+	bool bResetOnAborted)
+{
+	InteractObject-&gt;EnableInteractStartDelay(true);
+	InteractObject-&gt;InteractStartDelayDuration = 1.0f;
+	InteractObject-&gt;bResetInteractStateOnReleased = bResetOnReleased;
+	InteractObject-&gt;bResetInteractStateOnAborted = bResetOnAborted;
+}
+
+static bool HasOnlyInteractor(
+	const UHorizonInteractObjectComponent* InteractObject,
+	const AController* Controller)
+<span style = "background-color:#dfd">{
+	const TArray&lt;TWeakObjectPtr&lt;AController&gt;&gt; Interactors = InteractObject-&gt;GetInteractors();
+	return Interactors.Num() == 1 &amp;&amp; Interactors[0].Get() == Controller;
+}</span>
+
+struct FHorizonInteractLifecycleTestFixture
+{
+	bool Initialize(FAutomationTestBase* AutomationTest)
+<span style = "background-color:#dfd">	{
+		if (!TestWorld.CreateTestWorld(EWorldType::Game) || !TestWorld.BeginPlayInTestWorld())</span>
+		{
+<span style = "background-color:#fdd">			TestWorld.ForwardErrorMessages(AutomationTest);
+			return false;</span>
+		}
+
+<span style = "background-color:#dfd">		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.ObjectFlags |= RF_Transient;</span>
+		SpawnParameters.SpawnCollisionHandlingOverride =
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+<span style = "background-color:#dfd">		Controller = TestWorld.GetTestWorld()-&gt;SpawnActor&lt;APlayerController&gt;(</span>
+			FVector::ZeroVector, FRotator::ZeroRotator, SpawnParameters);
+<span style = "background-color:#dfd">		Interactor = AddLifecycleTestComponent&lt;UHorizonInteractorComponent&gt;(Controller);
+		return IsValid(Controller) &amp;&amp; IsValid(Interactor);
+	}</span>
+
+	UHorizonInteractObjectComponent* AddInteractObject()
+<span style = "background-color:#dfd">	{
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.ObjectFlags |= RF_Transient;</span>
+		SpawnParameters.SpawnCollisionHandlingOverride =
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+<span style = "background-color:#dfd">		ATargetPoint* Owner = TestWorld.GetTestWorld()-&gt;SpawnActor&lt;ATargetPoint&gt;(</span>
+			FVector(100.0 * NextObjectIndex++, 0.0, 0.0),
+			FRotator::ZeroRotator,
+			SpawnParameters);
+<span style = "background-color:#dfd">		return AddLifecycleTestComponent&lt;UHorizonInteractObjectComponent&gt;(Owner);
+	}</span>
+
+	bool Select(UHorizonInteractObjectComponent* InteractObject)
+	{
+		if (!IsValid(Interactor) || !IsValid(InteractObject))
+		{
+			return false;
+		}
+
+		Interactor-&gt;RegisterInteractObjectComponent(InteractObject);
+		Interactor-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+		return Interactor-&gt;GetCurrentInteractObject() == InteractObject;
+	}
+
+	APlayerController* GetController() const
+	{
+		return Controller;
+	}
+
+	UHorizonInteractorComponent* GetInteractor() const
+	{
+		return Interactor;
+	}
+
+private:
+	FTestWorldWrapper TestWorld;
+	APlayerController* Controller = nullptr;
+	UHorizonInteractorComponent* Interactor = nullptr;
+	int32 NextObjectIndex = 1;
+};
+
+#if UE_VERSION_OLDER_THAN(5,5,0)
+BEGIN_DEFINE_SPEC(FHorizonInteractLifecycleSpec,
+	"Plugin.HorizonInteract.Lifecycle",
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)
+#else
+<span style = "background-color:#dfd">BEGIN_DEFINE_SPEC(FHorizonInteractLifecycleSpec,</span>
+	"Plugin.HorizonInteract.Lifecycle",
+<span style = "background-color:#dfd">	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</span>
+#endif
+
+<span style = "background-color:#dfd">END_DEFINE_SPEC(FHorizonInteractLifecycleSpec)</span>
+
+void FHorizonInteractLifecycleSpec::Define()
+<span style = "background-color:#dfd">{
+	Describe("Delay and lifecycle", [this]()
+	{
+		It("Ticks a delayed press below its start threshold", [this]()
+		{
+			int32 TickStartedCount = 0;
+			int32 TickCount = 0;
+			int32 StartedCount = 0;
+			float ObservedDeltaTime = 0.0f;
+			TArray&lt;FString&gt; CallbackOrder;
+			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Delayed-press test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();
+			TestNotNull(TEXT("Delayed-press object initializes"), InteractObject);</span>
+<span style = "background-color:#fdd">			if (!IsValid(InteractObject))</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			ConfigureStartDelay(InteractObject, false, true);
+			InteractObject-&gt;SetComponentTickEnabled(false);
+			InteractObject-&gt;OnInteractTickStartedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#dfd">				{
+					++TickStartedCount;
+					CallbackOrder.Add(TEXT("tick-started"));
+				});
+			InteractObject-&gt;OnInteractTickEventNative.AddLambda(</span>
+				[&amp;](AController*, float DeltaTime)
+<span style = "background-color:#dfd">				{
+					++TickCount;</span>
+					ObservedDeltaTime = DeltaTime;
+<span style = "background-color:#dfd">					CallbackOrder.Add(TEXT("tick"));
+				});
+			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#fdd">				{
+					++StartedCount;
+					CallbackOrder.Add(TEXT("started"));
+				});</span>
+
+<span style = "background-color:#dfd">			TestFalse(TEXT("Delayed object begins with ticking disabled"),</span>
+				InteractObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			InteractObject-&gt;OnInteractPressed(Fixture.GetController());</span>
+
+<span style = "background-color:#dfd">			TestTrue(TEXT("Delayed object records its press"), InteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Delayed object has not started on press"), InteractObject-&gt;IsInteractStarted());
+			TestTrue(TEXT("Delayed press enables ticking"), InteractObject-&gt;IsComponentTickEnabled());
+			TestTrue(TEXT("Delayed press records only its controller"),</span>
+				HasOnlyInteractor(InteractObject, Fixture.GetController()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Tick-start callback fires once"), TickStartedCount, 1);</span>
+
+<span style = "background-color:#dfd">			InteractObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);</span>
+
+<span style = "background-color:#dfd">			TestFalse(TEXT("Below-threshold tick does not start interaction"),</span>
+				InteractObject-&gt;IsInteractStarted());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Below-threshold interaction remains pressed"),</span>
+				InteractObject-&gt;IsInteractPressed());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Below-threshold interaction keeps ticking"),</span>
+				InteractObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Below-threshold progress is accumulated"),</span>
+				FMath::IsNearlyEqual(InteractObject-&gt;GetInteractStartDelayProgress(), 0.25f));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Below-threshold tick callback fires once"), TickCount, 1);
+			TestTrue(TEXT("Tick callback receives the supplied delta"),</span>
+				FMath::IsNearlyEqual(ObservedDeltaTime, 0.25f));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Started callback remains silent"), StartedCount, 0);
+			TestEqual(TEXT("Only tick-start and tick callbacks run"), CallbackOrder.Num(), 2);
+			if (CallbackOrder.Num() == 2)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("Tick-start callback runs first"),</span>
+					CallbackOrder[0], FString(TEXT("tick-started")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Tick callback runs second"),</span>
+					CallbackOrder[1], FString(TEXT("tick")));
+			}
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Starts once when a delayed tick crosses the boundary and clamps progress", [this]()
+		{
+			int32 TickCount = 0;
+			int32 StartedCount = 0;
+			TArray&lt;FString&gt; CallbackOrder;
+			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Boundary test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();
+			TestNotNull(TEXT("Boundary object initializes"), InteractObject);
+			if (!IsValid(InteractObject))</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			ConfigureStartDelay(InteractObject, false, true);
+			InteractObject-&gt;OnInteractTickStartedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#dfd">				{
+					CallbackOrder.Add(TEXT("tick-started"));
+				});
+			InteractObject-&gt;OnInteractTickEventNative.AddLambda(</span>
+				[&amp;](AController*, float)
+<span style = "background-color:#dfd">				{
+					++TickCount;
+					CallbackOrder.Add(TEXT("tick"));
+				});
+			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#dfd">				{
+					++StartedCount;
+					CallbackOrder.Add(TEXT("started"));
+				});</span>
+
+<span style = "background-color:#dfd">			TestEqual(TEXT("Initial delayed progress is clamped to zero"),</span>
+				InteractObject-&gt;GetCurrentInteractStartProgress(), 0.0f);
+<span style = "background-color:#dfd">			InteractObject-&gt;OnInteractPressed(Fixture.GetController());
+			InteractObject-&gt;TickComponent(1.25f, LEVELTICK_All, nullptr);</span>
+
+<span style = "background-color:#dfd">			TestTrue(TEXT("Crossing the boundary starts interaction"), InteractObject-&gt;IsInteractStarted());
+			TestTrue(TEXT("Started interaction retains its press"), InteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Started interaction disables delay ticking"),</span>
+				InteractObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestEqual(TEXT("Crossing tick callback fires once"), TickCount, 1);
+			TestEqual(TEXT("Started callback fires once"), StartedCount, 1);
+			TestEqual(TEXT("Overshoot progress is clamped to one"),</span>
+				InteractObject-&gt;GetInteractStartDelayProgress(), 1.0f);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Current overshoot progress is clamped to one"),</span>
+				InteractObject-&gt;GetCurrentInteractStartProgress(), 1.0f);
+<span style = "background-color:#dfd">			TestTrue(TEXT("Started object retains only its controller"),</span>
+				HasOnlyInteractor(InteractObject, Fixture.GetController()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Boundary callback sequence has three entries"), CallbackOrder.Num(), 3);
+			if (CallbackOrder.Num() == 3)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("Boundary sequence begins with tick-start"),</span>
+					CallbackOrder[0], FString(TEXT("tick-started")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Boundary sequence ticks before start"),</span>
+					CallbackOrder[1], FString(TEXT("tick")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Boundary sequence ends with start"),</span>
+					CallbackOrder[2], FString(TEXT("started")));
+			}
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Aborts release before start and honors reset versus preserve configuration", [this]()
+		{</span>
+			int32 ResetAbortCount = 0;
+			int32 PreserveAbortCount = 0;
+			bool bResetReasonMatches = false;
+			bool bPreserveReasonMatches = false;
+			bool bResetAbortOwnerMatches = false;
+			bool bPreserveAbortOwnerMatches = false;
+<span style = "background-color:#dfd">			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Release test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* ResetObject = Fixture.AddInteractObject();
+			UHorizonInteractObjectComponent* PreserveObject = Fixture.AddInteractObject();
+			const bool bObjectsValid = IsValid(ResetObject) &amp;&amp; IsValid(PreserveObject);</span>
+			TestTrue(TEXT("Release test objects initialize"), bObjectsValid);
+			if (!bObjectsValid)
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			ConfigureStartDelay(ResetObject, true, false);
+			ConfigureStartDelay(PreserveObject, false, false);
+			ResetObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor* AbortedBy, EHorizonInteractObjectAbortReason AbortReason)
+				{
+					++ResetAbortCount;
+					bResetReasonMatches =
+						AbortReason == EHorizonInteractObjectAbortReason::StartDelayReleaseAborted;
+					bResetAbortOwnerMatches = AbortedBy == ResetObject-&gt;GetOwner();
+				});
+<span style = "background-color:#dfd">			PreserveObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor* AbortedBy, EHorizonInteractObjectAbortReason AbortReason)
+				{
+					++PreserveAbortCount;
+					bPreserveReasonMatches =
+						AbortReason == EHorizonInteractObjectAbortReason::StartDelayReleaseAborted;
+					bPreserveAbortOwnerMatches = AbortedBy == PreserveObject-&gt;GetOwner();
+				});
+
+<span style = "background-color:#dfd">			ResetObject-&gt;OnInteractPressed(Fixture.GetController());
+			ResetObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);
+			ResetObject-&gt;OnInteractReleased(Fixture.GetController());</span>
+
+<span style = "background-color:#dfd">			PreserveObject-&gt;OnInteractPressed(Fixture.GetController());
+			PreserveObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);
+			PreserveObject-&gt;OnInteractReleased(Fixture.GetController());</span>
+
+<span style = "background-color:#dfd">			TestEqual(TEXT("Reset-configured release aborts once"), ResetAbortCount, 1);
+			TestEqual(TEXT("Preserve-configured release aborts once"), PreserveAbortCount, 1);
+			TestTrue(TEXT("Reset release uses the delay-release reason"), bResetReasonMatches);
+			TestTrue(TEXT("Preserve release uses the delay-release reason"), bPreserveReasonMatches);
+			TestTrue(TEXT("Reset release identifies its owner as aborting actor"),</span>
+				bResetAbortOwnerMatches);
+<span style = "background-color:#dfd">			TestTrue(TEXT("Preserve release identifies its owner as aborting actor"),</span>
+				bPreserveAbortOwnerMatches);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Release reset clears accumulated progress"),</span>
+				ResetObject-&gt;GetInteractStartDelayProgress(), 0.0f);
+<span style = "background-color:#dfd">			TestTrue(TEXT("Release preserve retains accumulated progress"),</span>
+				FMath::IsNearlyEqual(PreserveObject-&gt;GetInteractStartDelayProgress(), 0.25f));
+<span style = "background-color:#dfd">			TestFalse(TEXT("Reset object is no longer pressed"), ResetObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Preserve object is no longer pressed"), PreserveObject-&gt;IsInteractPressed());
+			TestTrue(TEXT("Reset object removes its controller"), ResetObject-&gt;GetInteractors().IsEmpty());
+			TestTrue(TEXT("Preserve object removes its controller"),</span>
+				PreserveObject-&gt;GetInteractors().IsEmpty());
+
+<span style = "background-color:#dfd">			ResetObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+			PreserveObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+			TestFalse(TEXT("Reset object disables ticking after release cleanup"),</span>
+				ResetObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestFalse(TEXT("Preserve object disables ticking after release cleanup"),</span>
+				PreserveObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Cleans both sides of an authority-owned local abort exactly once", [this]()
+		{
+			int32 InteractorAbortCount = 0;
+			int32 ObjectAbortCount = 0;
+			bool bAbortPayloadMatches = false;
+			TArray&lt;FString&gt; CallbackOrder;
+			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Authority abort test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();
+			const bool bSelected = Fixture.Select(InteractObject);
+			TestTrue(TEXT("Authority abort target is selected"), bSelected);
+			TestTrue(TEXT("Fixture controller owns authority"), Fixture.GetController()-&gt;HasAuthority());
+			if (!bSelected)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			ConfigureStartDelay(InteractObject, false, true);
+			Interactor-&gt;OnInteractObjectAbortedEventNative.AddLambda(</span>
+				[&amp;](AController* Controller, AActor* AbortedBy,
+					EHorizonInteractObjectAbortReason AbortReason,
+					UHorizonInteractObjectComponent* AbortedObject)
+<span style = "background-color:#dfd">				{
+					++InteractorAbortCount;
+					CallbackOrder.Add(TEXT("interactor-aborted"));
+					bAbortPayloadMatches =</span>
+						Controller == Fixture.GetController() &amp;&amp;
+						AbortedBy == Fixture.GetController() &amp;&amp;
+						AbortReason == EHorizonInteractObjectAbortReason::Interactor &amp;&amp;
+						AbortedObject == InteractObject;
+<span style = "background-color:#dfd">				});
+			InteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason)
+<span style = "background-color:#dfd">				{
+					++ObjectAbortCount;
+					CallbackOrder.Add(TEXT("object-aborted"));
+				});</span>
+
+<span style = "background-color:#dfd">			Interactor-&gt;InteractPressed();
+			InteractObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);
+			TestTrue(TEXT("Authority local press reaches the selected object"),</span>
+				InteractObject-&gt;IsInteractPressed());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Authority local press records its controller"),</span>
+				HasOnlyInteractor(InteractObject, Fixture.GetController()));
+
+<span style = "background-color:#dfd">			Interactor-&gt;AbortInteract(Fixture.GetController());</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Abort clears the current target"), Interactor-&gt;GetCurrentInteractObject());
+			TestFalse(TEXT("Abort clears interactor started state"), Interactor-&gt;IsInteractStarted());
+			TestTrue(TEXT("Abort re-enables interactor ticking"), Interactor-&gt;IsComponentTickEnabled());
+			TestFalse(TEXT("Abort clears object pressed state"), InteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Abort clears object started state"), InteractObject-&gt;IsInteractStarted());
+			TestEqual(TEXT("Abort reset clears delayed progress"),</span>
+				InteractObject-&gt;GetInteractStartDelayProgress(), 0.0f);
+<span style = "background-color:#dfd">			TestTrue(TEXT("Abort removes the object's controller"),</span>
+				InteractObject-&gt;GetInteractors().IsEmpty());
+<span style = "background-color:#dfd">			TestEqual(TEXT("Interactor abort callback fires once"), InteractorAbortCount, 1);
+			TestEqual(TEXT("Object abort callback fires once"), ObjectAbortCount, 1);
+			TestTrue(TEXT("Abort callback payload is preserved"), bAbortPayloadMatches);
+			TestEqual(TEXT("Abort callback order has two entries"), CallbackOrder.Num(), 2);
+			if (CallbackOrder.Num() == 2)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("Interactor observes abort before object listeners"),</span>
+					CallbackOrder[0], FString(TEXT("interactor-aborted")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Object listeners observe abort second"),</span>
+					CallbackOrder[1], FString(TEXT("object-aborted")));
+			}
+
+<span style = "background-color:#dfd">			Interactor-&gt;AbortInteract(Fixture.GetController());
+			TestEqual(TEXT("Repeated abort remains callback-silent for cleared target"),</span>
+				InteractorAbortCount, 1);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Repeated abort does not rebroadcast object abort"), ObjectAbortCount, 1);
+			InteractObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+			TestFalse(TEXT("Aborted object disables ticking after cleanup"),</span>
+				InteractObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Finishes an authority-owned local interaction with one callback per side", [this]()
+		{
+			int32 InteractorStartedCount = 0;
+			int32 ObjectStartedCount = 0;
+			int32 InteractorFinishedCount = 0;
+			int32 ObjectFinishedCount = 0;
+			int32 AbortCount = 0;
+			TArray&lt;FString&gt; StartOrder;
+			TArray&lt;FString&gt; FinishOrder;
+			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Finish test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();
+			const bool bSelected = Fixture.Select(InteractObject);
+			TestTrue(TEXT("Finish target is selected"), bSelected);
+			TestTrue(TEXT("Finish path controller owns authority"), Fixture.GetController()-&gt;HasAuthority());
+			if (!bSelected)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			Interactor-&gt;OnInteractObjectStartedEventNative.AddLambda(</span>
+				[&amp;](AController*, UHorizonInteractObjectComponent*)
+<span style = "background-color:#dfd">				{
+					++InteractorStartedCount;
+					StartOrder.Add(TEXT("interactor-started"));
+				});
+			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#dfd">				{
+					++ObjectStartedCount;
+					StartOrder.Add(TEXT("object-started"));
+				});
+			Interactor-&gt;OnInteractObjectFinishedEventNative.AddLambda(</span>
+				[&amp;](AController*, UHorizonInteractObjectComponent*)
+<span style = "background-color:#dfd">				{
+					++InteractorFinishedCount;
+					FinishOrder.Add(TEXT("interactor-finished"));
+				});
+			InteractObject-&gt;OnInteractFinishedEventNative.AddLambda(</span>
+				[&amp;](AController*)
+<span style = "background-color:#dfd">				{
+					++ObjectFinishedCount;
+					FinishOrder.Add(TEXT("object-finished"));
+				});
+			InteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+
+<span style = "background-color:#dfd">			Interactor-&gt;InteractPressed();</span>
+
+<span style = "background-color:#dfd">			TestTrue(TEXT("Immediate interaction starts on the object"), InteractObject-&gt;IsInteractStarted());
+			TestTrue(TEXT("Immediate interaction starts on the interactor"), Interactor-&gt;IsInteractStarted());
+			TestFalse(TEXT("Started interactor disables selection ticking"),</span>
+				Interactor-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Started object records only the owning controller"),</span>
+				HasOnlyInteractor(InteractObject, Fixture.GetController()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Interactor start callback fires once"), InteractorStartedCount, 1);
+			TestEqual(TEXT("Object start callback fires once"), ObjectStartedCount, 1);
+			TestEqual(TEXT("Start callback order has two entries"), StartOrder.Num(), 2);
+			if (StartOrder.Num() == 2)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("Interactor observes start before object listeners"),</span>
+					StartOrder[0], FString(TEXT("interactor-started")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Object listeners observe start second"),</span>
+					StartOrder[1], FString(TEXT("object-started")));
+			}
+
+<span style = "background-color:#dfd">			Interactor-&gt;FinishInteract(false);
+			Interactor-&gt;FinishInteract(false);</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Finish clears the current target"), Interactor-&gt;GetCurrentInteractObject());
+			TestFalse(TEXT("Finish clears interactor started state"), Interactor-&gt;IsInteractStarted());
+			TestTrue(TEXT("Finish re-enables interactor ticking"), Interactor-&gt;IsComponentTickEnabled());
+			TestFalse(TEXT("Finish clears object pressed state"), InteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Finish clears object started state"), InteractObject-&gt;IsInteractStarted());
+			TestEqual(TEXT("Finish reset clears progress"),</span>
+				InteractObject-&gt;GetInteractStartDelayProgress(), 0.0f);
+<span style = "background-color:#dfd">			TestTrue(TEXT("Finish removes the object's controller"),</span>
+				InteractObject-&gt;GetInteractors().IsEmpty());
+<span style = "background-color:#dfd">			TestEqual(TEXT("Interactor finish callback fires once"), InteractorFinishedCount, 1);
+			TestEqual(TEXT("Object finish callback fires once"), ObjectFinishedCount, 1);
+			TestEqual(TEXT("Finish never broadcasts abort"), AbortCount, 0);
+			TestEqual(TEXT("Finish callback order has two entries"), FinishOrder.Num(), 2);
+			if (FinishOrder.Num() == 2)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("Interactor observes finish before object listeners"),</span>
+					FinishOrder[0], FString(TEXT("interactor-finished")));
+<span style = "background-color:#dfd">				TestEqual(TEXT("Object listeners observe finish second"),</span>
+					FinishOrder[1], FString(TEXT("object-finished")));
+			}
+
+<span style = "background-color:#dfd">			InteractObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+			TestFalse(TEXT("Finished object disables ticking after cleanup"),</span>
+				InteractObject-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Keeps no-target and expired-target authority calls safe and callback-silent", [this]()
+		{</span>
+			int32 StartedCount = 0;
+			int32 FinishedCount = 0;
+			int32 AbortedCount = 0;
+<span style = "background-color:#dfd">			FHorizonInteractLifecycleTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("No-target test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();
+			Interactor-&gt;OnInteractObjectStartedEventNative.AddLambda(</span>
+				[&amp;](AController*, UHorizonInteractObjectComponent*)
+				{
+					++StartedCount;
+				});
+<span style = "background-color:#dfd">			Interactor-&gt;OnInteractObjectFinishedEventNative.AddLambda(</span>
+				[&amp;](AController*, UHorizonInteractObjectComponent*)
+				{
+					++FinishedCount;
+				});
+<span style = "background-color:#dfd">			Interactor-&gt;OnInteractObjectAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason,
+					UHorizonInteractObjectComponent*)
+				{
+					++AbortedCount;
+				});
+
+<span style = "background-color:#dfd">			Interactor-&gt;RegisterInteractObjectComponent(nullptr);
+			Interactor-&gt;UnregisterInteractObjectComponent(nullptr);
+			TArray&lt;AActor*&gt; InvalidActors = { nullptr };
+			Interactor-&gt;RegisterInteractActors(InvalidActors);
+			Interactor-&gt;UnregisterInteractActors(InvalidActors);
+			Interactor-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);
+			Interactor-&gt;InteractPressed();
+			Interactor-&gt;InteractReleased();
+			Interactor-&gt;StartInteract(false);
+			Interactor-&gt;FinishInteract(false);
+			Interactor-&gt;AbortInteract(nullptr);</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("No-target calls retain no current object"), Interactor-&gt;GetCurrentInteractObject());
+			TestNull(TEXT("No-target selector returns no object"), Interactor-&gt;GetInteractObject());
+			TestFalse(TEXT("No-target calls do not start interaction"), Interactor-&gt;IsInteractStarted());
+			TestTrue(TEXT("No-target calls leave selection ticking enabled"),</span>
+				Interactor-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestEqual(TEXT("No-target calls do not broadcast start"), StartedCount, 0);
+			TestEqual(TEXT("No-target calls do not broadcast finish"), FinishedCount, 0);
+			TestEqual(TEXT("No-target calls do not broadcast abort"), AbortedCount, 0);</span>
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* ExpiringObject = Fixture.AddInteractObject();
+			const bool bSelected = Fixture.Select(ExpiringObject);
+			TestTrue(TEXT("Expiring target is selected before destruction"), bSelected);
+			if (!bSelected)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			AActor* ExpiringOwner = ExpiringObject-&gt;GetOwner();
+			TestTrue(TEXT("Expiring target owner is destroyed"),</span>
+				IsValid(ExpiringOwner) &amp;&amp; ExpiringOwner-&gt;Destroy());
+<span style = "background-color:#dfd">			TestNull(TEXT("Destroyed target invalidates the current weak pointer"),</span>
+				Interactor-&gt;GetCurrentInteractObject());
+
+<span style = "background-color:#dfd">			Interactor-&gt;InteractPressed();
+			Interactor-&gt;InteractReleased();
+			Interactor-&gt;StartInteract(false);
+			Interactor-&gt;FinishInteract(false);
+			Interactor-&gt;AbortInteract(nullptr);</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Expired-target calls retain no current object"),</span>
+				Interactor-&gt;GetCurrentInteractObject());
+<span style = "background-color:#dfd">			TestFalse(TEXT("Expired-target calls do not start interaction"),</span>
+				Interactor-&gt;IsInteractStarted());
+<span style = "background-color:#dfd">			TestTrue(TEXT("Expired-target calls leave selection ticking enabled"),</span>
+				Interactor-&gt;IsComponentTickEnabled());
+<span style = "background-color:#dfd">			TestEqual(TEXT("Expired-target calls do not broadcast start"), StartedCount, 0);
+			TestEqual(TEXT("Expired-target calls do not broadcast finish"), FinishedCount, 0);
+			TestEqual(TEXT("Expired-target calls do not broadcast abort"), AbortedCount, 0);
+		});
+	});
+}</span>
+
+#endif //WITH_DEV_AUTOMATION_TESTS</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

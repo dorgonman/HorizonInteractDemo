@@ -1,0 +1,8 @@
+{
+  "automationFilter": "Plugin.HorizonInteract",
+  "contractId": "kano-gauntlet-suite-route-v1",
+  "reason": "HorizonInteract runtime regressions are required.",
+  "state": "required",
+  "suiteKey": "full",
+  "timeoutSeconds": 300
+}

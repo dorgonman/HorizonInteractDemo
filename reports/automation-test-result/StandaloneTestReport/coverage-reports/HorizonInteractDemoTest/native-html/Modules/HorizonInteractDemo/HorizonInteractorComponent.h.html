@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractorComponent.h</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2021/01/09
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "UObject/ObjectKey.h"
+#include "HorizonInteractorComponent.generated.h"
+
+
+
+class UHorizonInteractObjectComponent;
+class UHorizonInteractObjectSelector;
+
+UCLASS( ClassGroup=(Horizon), meta=(BlueprintSpawnableComponent) )
+class HORIZONINTERACT_API UHorizonInteractorComponent : public UActorComponent
+{
+	GENERATED_BODY()
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnInteractObjectChangedEvent, UHorizonInteractObjectComponent*, InPreviousObject, UHorizonInteractObjectComponent*, InCurrentObject);
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnInteractObjectChangedEventNative, UHorizonInteractObjectComponent*, UHorizonInteractObjectComponent*);
+
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInteractObjectRegisteredEvent, UHorizonInteractObjectComponent*, InteractObject);
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnInteractObjectRegisteredEventNative, UHorizonInteractObjectComponent*);
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnInteractObjectEvent, AController*, InInteractorController, UHorizonInteractObjectComponent*, InCurrentObject);
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnInteractObjectEventNative, AController*, UHorizonInteractObjectComponent*);
+
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_FourParams(FOnInteractObjectAbortedEvent, AController*, InInteractorController, AActor*, InAbortedBy, EHorizonInteractObjectAbortReason, InAbortReason, UHorizonInteractObjectComponent*, InCurrentObject);
+	DECLARE_MULTICAST_DELEGATE_FourParams(FOnInteractObjectAbortedEventNative, AController*, AActor*, EHorizonInteractObjectAbortReason, UHorizonInteractObjectComponent*);
+
+	
+	friend class UHorizonInteractObjectComponent;
+public:	
+	// Sets default values for this component's properties
+	UHorizonInteractorComponent();
+	virtual void BeginPlay() override;
+	virtual void TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction);
+public:
+	UFUNCTION(BlueprintCallable, Category="HorizonPlugin|Interact")
+	virtual void InteractPressed();
+
+	UFUNCTION(Reliable, Server, WithValidation)
+	void ServerInteractPressed();
+
+	void ServerInteractPressed_Implementation();
+
+	bool ServerInteractPressed_Validate();
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void InteractReleased();
+
+	UFUNCTION(Reliable, Server, WithValidation)
+	void ServerInteractReleased();
+
+	void ServerInteractReleased_Implementation();
+
+	bool ServerInteractReleased_Validate();
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void StartInteract(bool bSendServerRPC = false);
+
+	UFUNCTION(Reliable, Server, WithValidation)
+	void ServerStartInteract();
+
+	void ServerStartInteract_Implementation();
+
+	bool ServerStartInteract_Validate();
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void FinishInteract(bool bSendServerRPC = false);
+
+
+	UFUNCTION(Reliable, Server, WithValidation)
+	void ServerFinishInteract();
+
+	void ServerFinishInteract_Implementation();
+
+	bool ServerFinishInteract_Validate();
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void Reset();
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void AbortInteract(AActor* InAbortedBy);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void RegisterInteractObjectComponent(UHorizonInteractObjectComponent* InInteractObjectComponent);
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void RegisterInteractActors(const TArray&lt;AActor*&gt;&amp; InActors);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void UnregisterInteractObjectComponent(UHorizonInteractObjectComponent* InInteractObjectComponent);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|Interact")
+	virtual void UnregisterInteractActors(const TArray&lt;AActor*&gt;&amp; InActors);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Interact")
+	virtual UHorizonInteractObjectComponent* GetCurrentInteractObject();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Interact")
+	virtual AController* GetOwningController();
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Interact")
+	virtual UHorizonInteractObjectComponent* GetInteractObject();
+
+
+	virtual void SetComponentTickEnabled(bool bEnabled) override;
+
+
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|Interact")
+<span style = "background-color:#dfd">	virtual bool IsInteractStarted() { return bInteractStarted;};</span>
+protected:
+	virtual void OnInteractStarted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent);
+	virtual void OnInteractFinished(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent);
+	virtual void OnInteractAborted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason);
+
+public:
+	UPROPERTY(EditAnywhere, Category="Interact")
+	TSubclassOf&lt;UHorizonInteractObjectSelector&gt; SelectorClass;
+
+	UPROPERTY(EditAnywhere, Category = "Interact")
+<span style = "background-color:#dfd">	bool bShouldCacheOwningController = false;</span>
+
+	UPROPERTY(EditAnywhere, Category = "Interact")
+	bool bShouldIgnoreSelfActor = true;
+
+
+
+	UPROPERTY(EditAnywhere, Category = "Interact")
+<span style = "background-color:#fdd">	bool bUseNetworkLocalPredition = true;</span>
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectChangedEvent OnInteractObjectChangedEvent;
+	FOnInteractObjectChangedEventNative OnInteractObjectChangedEventNative;
+
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectRegisteredEvent OnInteractObjectRegisteredEvent;
+	FOnInteractObjectRegisteredEventNative OnInteractObjectRegisteredEventNative;
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectRegisteredEvent OnInteractObjectUnregisteredEvent;
+	FOnInteractObjectRegisteredEventNative OnInteractObjectUnregisteredEventNative;
+
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectEvent OnInteractObjectStartedEvent;
+	FOnInteractObjectEventNative OnInteractObjectStartedEventNative;
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectEvent OnInteractObjectFinishedEvent;
+	FOnInteractObjectEventNative OnInteractObjectFinishedEventNative;
+	UPROPERTY(BlueprintAssignable, Category = "HorizonPlugin|Interact")
+	FOnInteractObjectAbortedEvent OnInteractObjectAbortedEvent;
+	FOnInteractObjectAbortedEventNative OnInteractObjectAbortedEventNative;
+private:
+#if WITH_DEV_AUTOMATION_TESTS
+	friend struct FHorizonInteractTestAccessor;
+#endif
+
+	UPROPERTY(VisibleAnywhere, Category="Interact")
+	TArray&lt;UHorizonInteractObjectComponent*&gt; InteractObjectComponents;
+	UPROPERTY(VisibleAnywhere, Category = "Interact")
+	TArray&lt;AActor*&gt; InteractObjectActors;
+
+<span style = "background-color:#dfd">	bool bInteractPressed = false;</span>
+	bool bInteractStarted = false;
+<span style = "background-color:#dfd">	bool bAbortInteractInProgress = false;</span>
+
+
+
+	TWeakObjectPtr&lt;UHorizonInteractObjectComponent&gt; CurrentInteractObjectWeakPtr;
+	TSet&lt;FObjectKey&gt; UnregisteringInteractObjects;
+
+	TWeakObjectPtr&lt;AController&gt; ControllerWeakPtr;
+
+};</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

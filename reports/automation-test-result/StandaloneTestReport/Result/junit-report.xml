@@ -1,4 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="Unreal Automation" tests="1" failures="0" errors="0" skipped="0" time="0.005432">
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.HelloWorld" time="0.005432" />
+<testsuite name="Unreal Automation" tests="18" failures="0" errors="0" skipped="0" time="0.783516">
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range" time="0.052345" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters" time="0.018692" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start" time="0.036572" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again" time="0.015235" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry" time="0.034614" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates" time="0.068585" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated" time="0.047257" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters" time="0.016708" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically" time="0.033159" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking" time="0.032884" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment" time="0.033414" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding" time="0.023670" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration" time="0.075629" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once" time="0.070787" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side" time="0.084831" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent" time="0.052528" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress" time="0.047545" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold" time="0.039060" />
 </testsuite>

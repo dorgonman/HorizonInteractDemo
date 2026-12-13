@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractObject.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2021/01/09
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+#include "HorizonInteractObject.h"
+#include "HorizonInteractPrivate.h"
+#include "Component/HorizonInteractObjectComponent.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonInteractObject)
+
+// Sets default values
+AHorizonInteractObject::AHorizonInteractObject()
+<span style = "background-color:#dfd">{</span>
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+<span style = "background-color:#dfd">	PrimaryActorTick.bCanEverTick = false;
+	RootComponent = CreateDefaultSubobject&lt;USceneComponent&gt;(TEXT("RootComponent"));
+	HintWidgetComponent = CreateDefaultSubobject&lt;UWidgetComponent&gt;(TEXT("HintWidgetComponent"));
+	HintWidgetComponent-&gt;SetupAttachment(RootComponent);</span>
+
+
+<span style = "background-color:#dfd">	InteractObjectComponent = CreateDefaultSubobject&lt;UHorizonInteractObjectComponent&gt;(TEXT("InteractObjectComponent"));</span>
+
+<span style = "background-color:#dfd">}</span>
+
+// Called when the game starts or when spawned
+void AHorizonInteractObject::BeginPlay()
+<span style = "background-color:#dfd">{
+	Super::BeginPlay();</span>
+
+<span style = "background-color:#dfd">	if (InteractObjectComponent)</span>
+	{
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractStartedEventNative.AddWeakLambda(this, [this](AController* InInteractorController)</span>
+<span style = "background-color:#fdd">		{
+				OnInteractStarted(InInteractorController);
+		});</span>
+
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractTickStartedEventNative.AddWeakLambda(this, [this](AController* InInteractorController)</span>
+<span style = "background-color:#fdd">		{
+				OnInteractTickStarted(InInteractorController);
+		});</span>
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractTickEventNative.AddWeakLambda(this, [this](AController* InInteractorController, float InDeltaTime)</span>
+<span style = "background-color:#fdd">		{
+				OnInteractTick(InInteractorController, InDeltaTime);
+		});</span>
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractAbortedEventNative.AddWeakLambda(this, [this](AController* InInteractorController, AActor* InAbortedBy, </span>
+			EHorizonInteractObjectAbortReason InAbortReason)
+<span style = "background-color:#fdd">		{
+				OnInteractAborted(InInteractorController, InAbortedBy, InAbortReason);
+		});</span>
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractFinishedEventNative.AddWeakLambda(this, [this](AController* InInteractorController)</span>
+<span style = "background-color:#fdd">		{
+				OnInteractFinished(InInteractorController);
+		});</span>
+
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;OnInteractHintWidgetVisibilityEventNative.AddWeakLambda(this, [this](AController* InInteractorController, bool bIsVisible)
+		{
+				if (!OnInteractHintWidgetVisibility(InInteractorController, bIsVisible))</span>
+				{
+<span style = "background-color:#fdd">					auto pWidgetComponent = InteractObjectComponent-&gt;GetHintWidgetComponent();
+					if (pWidgetComponent)</span>
+					{
+<span style = "background-color:#fdd">						pWidgetComponent-&gt;SetVisibility(bIsVisible, true);</span>
+					}
+				}
+<span style = "background-color:#dfd">		});</span>
+
+	}
+	
+<span style = "background-color:#dfd">}</span>
+
+
+
+bool AHorizonInteractObject::OnInteractStarted_Implementation(AController* InInteractorController)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+
+
+bool AHorizonInteractObject::OnInteractTickStarted_Implementation(AController* InInteractorController)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+bool AHorizonInteractObject::OnInteractTick_Implementation(AController* InInteractorController, float InDeltaTime)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+bool AHorizonInteractObject::OnInteractFinished_Implementation(AController* InInteractorController)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+bool AHorizonInteractObject::OnInteractAborted_Implementation(AController* InInteractorController, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+
+bool AHorizonInteractObject::OnInteractHintWidgetVisibility_Implementation(AController* InInteractorController, bool bIsVisible)
+<span style = "background-color:#fdd">{
+	return false;
+}</span>
+
+
+#if 1 // AHorizonInteractObject_SphereTrigger
+
+AHorizonInteractObject_SphereTrigger::AHorizonInteractObject_SphereTrigger()
+<span style = "background-color:#fdd">{
+	InteractObjectTriggerComponent = CreateDefaultSubobject&lt;USphereComponent&gt;(TEXT("InteractObjectTriggerComponent"));
+	InteractObjectTriggerComponent-&gt;SetupAttachment(RootComponent);
+	InteractObjectTriggerComponent-&gt;SetCollisionObjectType(ECC_InteractObject);</span>
+
+<span style = "background-color:#fdd">}</span>
+
+void AHorizonInteractObject_SphereTrigger::BeginPlay()
+<span style = "background-color:#dfd">{
+	Super::BeginPlay();
+	if (InteractObjectComponent)</span>
+	{
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;Init(InteractObjectTriggerComponent, HintWidgetComponent);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+#endif // AHorizonInteractObject_SphereTrigger
+
+
+#if 1 // AHorizonInteractObject_BoxTrigger
+AHorizonInteractObject_BoxTrigger::AHorizonInteractObject_BoxTrigger()
+<span style = "background-color:#fdd">{
+	InteractObjectTriggerComponent = CreateDefaultSubobject&lt;UBoxComponent&gt;(TEXT("InteractObjectTriggerComponent"));
+	InteractObjectTriggerComponent-&gt;SetupAttachment(RootComponent);
+	InteractObjectTriggerComponent-&gt;SetCollisionObjectType(ECC_InteractObject);
+}</span>
+
+void AHorizonInteractObject_BoxTrigger::BeginPlay()
+<span style = "background-color:#dfd">{
+	Super::BeginPlay();
+	if (InteractObjectComponent)</span>
+	{
+<span style = "background-color:#dfd">		InteractObjectComponent-&gt;Init(InteractObjectTriggerComponent, HintWidgetComponent);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+#endif // AHorizonInteractObject_BoxTrigger
+
+
+
+#if 1 // AHorizonInteractObject_BoxTrigger
+AHorizonInteractObject_CapsuleTrigger::AHorizonInteractObject_CapsuleTrigger()
+<span style = "background-color:#fdd">{
+	InteractObjectTriggerComponent = CreateDefaultSubobject&lt;UCapsuleComponent&gt;(TEXT("InteractObjectTriggerComponent"));
+	InteractObjectTriggerComponent-&gt;SetupAttachment(RootComponent);
+	InteractObjectTriggerComponent-&gt;SetCollisionObjectType(ECC_InteractObject);
+}</span>
+
+void AHorizonInteractObject_CapsuleTrigger::BeginPlay()
+<span style = "background-color:#fdd">{
+	Super::BeginPlay();
+	if (InteractObjectComponent)</span>
+	{
+<span style = "background-color:#fdd">		InteractObjectComponent-&gt;Init(InteractObjectTriggerComponent, HintWidgetComponent);</span>
+	}
+<span style = "background-color:#fdd">}</span>
+#endif // AHorizonInteractObject_BoxTrigger</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

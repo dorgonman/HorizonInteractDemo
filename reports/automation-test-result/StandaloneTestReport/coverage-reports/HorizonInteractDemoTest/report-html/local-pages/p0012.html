@@ -1,0 +1,3495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HorizonInteractLifecycle.spec.cpp Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>HorizonInteractLifecycle.spec.cpp</h1>
+        <p>Plugins/HorizonInteract/Source/HorizonInteract/Private/Test/HorizonInteractLifecycle.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 97.86%</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizoninteract-source-horizoninteract-945a560a2e6b.html">Plugins/HorizonInteract/Source/HorizonInteract</a><span class="sep">/</span><span>HorizonInteractLifecycle.spec.cpp</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonInteract/Source/HorizonInteract</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">97.86%</div></div>
+    
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInteractPrivate.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// HorizonInteract</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInteractObjectComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInteractorComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Core</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Engine</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/TargetPoint.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameFramework/PlayerController.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Tests/AutomationCommon.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>template &lt;typename ComponentType&gt;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>static ComponentType* AddLifecycleTestComponent(AActor* Owner)</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (!IsValid(Owner))</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	ComponentType* Component = NewObject&lt;ComponentType&gt;(Owner);</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (!IsValid(Component))</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Owner-&gt;AddInstanceComponent(Component);</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Component-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return Component;</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>static void ConfigureStartDelay(</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonInteractObjectComponent* InteractObject,</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bResetOnReleased,</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bResetOnAborted)</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	InteractObject-&gt;EnableInteractStartDelay(true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	InteractObject-&gt;InteractStartDelayDuration = 1.0f;</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	InteractObject-&gt;bResetInteractStateOnReleased = bResetOnReleased;</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	InteractObject-&gt;bResetInteractStateOnAborted = bResetOnAborted;</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>static bool HasOnlyInteractor(</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	const UHorizonInteractObjectComponent* InteractObject,</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	const AController* Controller)</pre></td>
+</tr><tr class="source-covered">
+  <td>49</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>50</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	const TArray&lt;TWeakObjectPtr&lt;AController&gt;&gt; Interactors = InteractObject-&gt;GetInteractors();</pre></td>
+</tr><tr class="source-covered">
+  <td>51</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return Interactors.Num() == 1 &amp;&amp; Interactors[0].Get() == Controller;</pre></td>
+</tr><tr class="source-covered">
+  <td>52</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FHorizonInteractLifecycleTestFixture</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Initialize(FAutomationTestBase* AutomationTest)</pre></td>
+</tr><tr class="source-covered">
+  <td>57</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-covered">
+  <td>58</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!TestWorld.CreateTestWorld(EWorldType::Game) || !TestWorld.BeginPlayInTestWorld())</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>60</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestWorld.ForwardErrorMessages(AutomationTest);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>61</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>64</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FActorSpawnParameters SpawnParameters;</pre></td>
+</tr><tr class="source-covered">
+  <td>65</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SpawnParameters.ObjectFlags |= RF_Transient;</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SpawnParameters.SpawnCollisionHandlingOverride =</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;</pre></td>
+</tr><tr class="source-covered">
+  <td>68</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Controller = TestWorld.GetTestWorld()-&gt;SpawnActor&lt;APlayerController&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FVector::ZeroVector, FRotator::ZeroRotator, SpawnParameters);</pre></td>
+</tr><tr class="source-covered">
+  <td>70</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Interactor = AddLifecycleTestComponent&lt;UHorizonInteractorComponent&gt;(Controller);</pre></td>
+</tr><tr class="source-covered">
+  <td>71</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return IsValid(Controller) &amp;&amp; IsValid(Interactor);</pre></td>
+</tr><tr class="source-covered">
+  <td>72</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonInteractObjectComponent* AddInteractObject()</pre></td>
+</tr><tr class="source-covered">
+  <td>75</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-covered">
+  <td>76</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FActorSpawnParameters SpawnParameters;</pre></td>
+</tr><tr class="source-covered">
+  <td>77</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SpawnParameters.ObjectFlags |= RF_Transient;</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SpawnParameters.SpawnCollisionHandlingOverride =</pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;</pre></td>
+</tr><tr class="source-covered">
+  <td>80</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ATargetPoint* Owner = TestWorld.GetTestWorld()-&gt;SpawnActor&lt;ATargetPoint&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FVector(100.0 * NextObjectIndex++, 0.0, 0.0),</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FRotator::ZeroRotator,</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			SpawnParameters);</pre></td>
+</tr><tr class="source-covered">
+  <td>84</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return AddLifecycleTestComponent&lt;UHorizonInteractObjectComponent&gt;(Owner);</pre></td>
+</tr><tr class="source-covered">
+  <td>85</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Select(UHorizonInteractObjectComponent* InteractObject)</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!IsValid(Interactor) || !IsValid(InteractObject))</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Interactor-&gt;RegisterInteractObjectComponent(InteractObject);</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Interactor-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return Interactor-&gt;GetCurrentInteractObject() == InteractObject;</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	APlayerController* GetController() const</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return Controller;</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonInteractorComponent* GetInteractor() const</pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return Interactor;</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>private:</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FTestWorldWrapper TestWorld;</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	APlayerController* Controller = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonInteractorComponent* Interactor = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 NextObjectIndex = 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if UE_VERSION_OLDER_THAN(5,5,0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>BEGIN_DEFINE_SPEC(FHorizonInteractLifecycleSpec,</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonInteract.Lifecycle&quot;,</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#else</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>BEGIN_DEFINE_SPEC(FHorizonInteractLifecycleSpec,</pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonInteract.Lifecycle&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>123</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>126</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>END_DEFINE_SPEC(FHorizonInteractLifecycleSpec)</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void FHorizonInteractLifecycleSpec::Define()</pre></td>
+</tr><tr class="source-covered">
+  <td>129</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>130</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Describe(&quot;Delay and lifecycle&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>131</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-covered">
+  <td>132</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Ticks a delayed press below its start threshold&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>133</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-covered">
+  <td>134</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 TickStartedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>135</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 TickCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>136</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 StartedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>137</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			float ObservedDeltaTime = 0.0f;</pre></td>
+</tr><tr class="source-covered">
+  <td>138</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;FString&gt; CallbackOrder;</pre></td>
+</tr><tr class="source-covered">
+  <td>139</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>140</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>141</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Delayed-press test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>142</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>147</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>148</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Delayed-press object initializes&quot;), InteractObject);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>149</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!IsValid(InteractObject))</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>154</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConfigureStartDelay(InteractObject, false, true);</pre></td>
+</tr><tr class="source-covered">
+  <td>155</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;SetComponentTickEnabled(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>156</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractTickStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-covered">
+  <td>158</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>159</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++TickStartedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>160</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;tick-started&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>161</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>162</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractTickEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, float DeltaTime)</pre></td>
+</tr><tr class="source-covered">
+  <td>164</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>165</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++TickCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ObservedDeltaTime = DeltaTime;</pre></td>
+</tr><tr class="source-covered">
+  <td>167</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;tick&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>168</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>169</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>171</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>172</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++StartedCount;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>173</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;started&quot;));</pre></td>
+</tr><tr class="source-uncovered">
+  <td>174</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>176</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Delayed object begins with ticking disabled&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>178</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractPressed(Fixture.GetController());</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>180</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Delayed object records its press&quot;), InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>181</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Delayed object has not started on press&quot;), InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>182</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Delayed press enables ticking&quot;), InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>183</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Delayed press records only its controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				HasOnlyInteractor(InteractObject, Fixture.GetController()));</pre></td>
+</tr><tr class="source-covered">
+  <td>185</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Tick-start callback fires once&quot;), TickStartedCount, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>187</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>188</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>189</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Below-threshold tick does not start interaction&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>191</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Below-threshold interaction remains pressed&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>192</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>193</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Below-threshold interaction keeps ticking&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>195</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Below-threshold progress is accumulated&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				FMath::IsNearlyEqual(InteractObject-&gt;GetInteractStartDelayProgress(), 0.25f));</pre></td>
+</tr><tr class="source-covered">
+  <td>197</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Below-threshold tick callback fires once&quot;), TickCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>198</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Tick callback receives the supplied delta&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				FMath::IsNearlyEqual(ObservedDeltaTime, 0.25f));</pre></td>
+</tr><tr class="source-covered">
+  <td>200</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Started callback remains silent&quot;), StartedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>201</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Only tick-start and tick callbacks run&quot;), CallbackOrder.Num(), 2);</pre></td>
+</tr><tr class="source-covered">
+  <td>202</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (CallbackOrder.Num() == 2)</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-covered">
+  <td>204</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Tick-start callback runs first&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[0], FString(TEXT(&quot;tick-started&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>206</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Tick callback runs second&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[1], FString(TEXT(&quot;tick&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-covered">
+  <td>209</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>211</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Starts once when a delayed tick crosses the boundary and clamps progress&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>212</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-covered">
+  <td>213</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 TickCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>214</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 StartedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>215</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;FString&gt; CallbackOrder;</pre></td>
+</tr><tr class="source-covered">
+  <td>216</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>217</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>218</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Boundary test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>219</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>220</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>221</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>223</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>224</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>225</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Boundary object initializes&quot;), InteractObject);</pre></td>
+</tr><tr class="source-covered">
+  <td>226</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!IsValid(InteractObject))</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>228</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>231</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConfigureStartDelay(InteractObject, false, true);</pre></td>
+</tr><tr class="source-covered">
+  <td>232</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractTickStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-covered">
+  <td>234</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>235</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;tick-started&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>236</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>237</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractTickEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, float)</pre></td>
+</tr><tr class="source-covered">
+  <td>239</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>240</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++TickCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>241</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;tick&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>242</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>243</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-covered">
+  <td>245</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>246</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++StartedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>247</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;started&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>248</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>250</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Initial delayed progress is clamped to zero&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetCurrentInteractStartProgress(), 0.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>252</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractPressed(Fixture.GetController());</pre></td>
+</tr><tr class="source-covered">
+  <td>253</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;TickComponent(1.25f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>255</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Crossing the boundary starts interaction&quot;), InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>256</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Started interaction retains its press&quot;), InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>257</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Started interaction disables delay ticking&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>259</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Crossing tick callback fires once&quot;), TickCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>260</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Started callback fires once&quot;), StartedCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>261</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Overshoot progress is clamped to one&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetInteractStartDelayProgress(), 1.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>263</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Current overshoot progress is clamped to one&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetCurrentInteractStartProgress(), 1.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>265</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Started object retains only its controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>266</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				HasOnlyInteractor(InteractObject, Fixture.GetController()));</pre></td>
+</tr><tr class="source-covered">
+  <td>267</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Boundary callback sequence has three entries&quot;), CallbackOrder.Num(), 3);</pre></td>
+</tr><tr class="source-covered">
+  <td>268</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (CallbackOrder.Num() == 3)</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-covered">
+  <td>270</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Boundary sequence begins with tick-start&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[0], FString(TEXT(&quot;tick-started&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>272</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Boundary sequence ticks before start&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>273</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[1], FString(TEXT(&quot;tick&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>274</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Boundary sequence ends with start&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>275</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[2], FString(TEXT(&quot;started&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>276</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-covered">
+  <td>277</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>279</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Aborts release before start and honors reset versus preserve configuration&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>280</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>281</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 ResetAbortCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 PreserveAbortCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bool bResetReasonMatches = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bool bPreserveReasonMatches = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bool bResetAbortOwnerMatches = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bool bPreserveAbortOwnerMatches = false;</pre></td>
+</tr><tr class="source-covered">
+  <td>287</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>288</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>289</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Release test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>290</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>291</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>293</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>295</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* ResetObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>296</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* PreserveObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>297</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bObjectsValid = IsValid(ResetObject) &amp;&amp; IsValid(PreserveObject);</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Release test objects initialize&quot;), bObjectsValid);</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bObjectsValid)</pre></td>
+</tr><tr class="source-neutral">
+  <td>300</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>302</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>303</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>304</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConfigureStartDelay(ResetObject, true, false);</pre></td>
+</tr><tr class="source-covered">
+  <td>305</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConfigureStartDelay(PreserveObject, false, false);</pre></td>
+</tr><tr class="source-covered">
+  <td>306</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ResetObject-&gt;OnInteractAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>307</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, AActor* AbortedBy, EHorizonInteractObjectAbortReason AbortReason)</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>309</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++ResetAbortCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					bResetReasonMatches =</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						AbortReason == EHorizonInteractObjectAbortReason::StartDelayReleaseAborted;</pre></td>
+</tr><tr class="source-neutral">
+  <td>312</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					bResetAbortOwnerMatches = AbortedBy == ResetObject-&gt;GetOwner();</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>314</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PreserveObject-&gt;OnInteractAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, AActor* AbortedBy, EHorizonInteractObjectAbortReason AbortReason)</pre></td>
+</tr><tr class="source-neutral">
+  <td>316</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>317</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++PreserveAbortCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					bPreserveReasonMatches =</pre></td>
+</tr><tr class="source-neutral">
+  <td>319</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						AbortReason == EHorizonInteractObjectAbortReason::StartDelayReleaseAborted;</pre></td>
+</tr><tr class="source-neutral">
+  <td>320</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					bPreserveAbortOwnerMatches = AbortedBy == PreserveObject-&gt;GetOwner();</pre></td>
+</tr><tr class="source-neutral">
+  <td>321</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>322</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>323</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ResetObject-&gt;OnInteractPressed(Fixture.GetController());</pre></td>
+</tr><tr class="source-covered">
+  <td>324</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ResetObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>325</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ResetObject-&gt;OnInteractReleased(Fixture.GetController());</pre></td>
+</tr><tr class="source-neutral">
+  <td>326</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>327</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PreserveObject-&gt;OnInteractPressed(Fixture.GetController());</pre></td>
+</tr><tr class="source-covered">
+  <td>328</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PreserveObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>329</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PreserveObject-&gt;OnInteractReleased(Fixture.GetController());</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>331</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Reset-configured release aborts once&quot;), ResetAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>332</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Preserve-configured release aborts once&quot;), PreserveAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>333</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Reset release uses the delay-release reason&quot;), bResetReasonMatches);</pre></td>
+</tr><tr class="source-covered">
+  <td>334</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Preserve release uses the delay-release reason&quot;), bPreserveReasonMatches);</pre></td>
+</tr><tr class="source-covered">
+  <td>335</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Reset release identifies its owner as aborting actor&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>336</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				bResetAbortOwnerMatches);</pre></td>
+</tr><tr class="source-covered">
+  <td>337</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Preserve release identifies its owner as aborting actor&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				bPreserveAbortOwnerMatches);</pre></td>
+</tr><tr class="source-covered">
+  <td>339</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Release reset clears accumulated progress&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ResetObject-&gt;GetInteractStartDelayProgress(), 0.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>341</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Release preserve retains accumulated progress&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				FMath::IsNearlyEqual(PreserveObject-&gt;GetInteractStartDelayProgress(), 0.25f));</pre></td>
+</tr><tr class="source-covered">
+  <td>343</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Reset object is no longer pressed&quot;), ResetObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>344</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Preserve object is no longer pressed&quot;), PreserveObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>345</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Reset object removes its controller&quot;), ResetObject-&gt;GetInteractors().IsEmpty());</pre></td>
+</tr><tr class="source-covered">
+  <td>346</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Preserve object removes its controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PreserveObject-&gt;GetInteractors().IsEmpty());</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>349</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ResetObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>350</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PreserveObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>351</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Reset object disables ticking after release cleanup&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ResetObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>353</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Preserve object disables ticking after release cleanup&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PreserveObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>355</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>357</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Cleans both sides of an authority-owned local abort exactly once&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>358</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-covered">
+  <td>359</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 InteractorAbortCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>360</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 ObjectAbortCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>361</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bool bAbortPayloadMatches = false;</pre></td>
+</tr><tr class="source-covered">
+  <td>362</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;FString&gt; CallbackOrder;</pre></td>
+</tr><tr class="source-covered">
+  <td>363</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>364</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>365</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Authority abort test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>366</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();</pre></td>
+</tr><tr class="source-covered">
+  <td>372</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>373</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bSelected = Fixture.Select(InteractObject);</pre></td>
+</tr><tr class="source-covered">
+  <td>374</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Authority abort target is selected&quot;), bSelected);</pre></td>
+</tr><tr class="source-covered">
+  <td>375</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Fixture controller owns authority&quot;), Fixture.GetController()-&gt;HasAuthority());</pre></td>
+</tr><tr class="source-covered">
+  <td>376</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bSelected)</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>381</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConfigureStartDelay(InteractObject, false, true);</pre></td>
+</tr><tr class="source-covered">
+  <td>382</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController* Controller, AActor* AbortedBy,</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					EHorizonInteractObjectAbortReason AbortReason,</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					UHorizonInteractObjectComponent* AbortedObject)</pre></td>
+</tr><tr class="source-covered">
+  <td>386</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>387</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++InteractorAbortCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>388</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;interactor-aborted&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>389</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					bAbortPayloadMatches =</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						Controller == Fixture.GetController() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						AbortedBy == Fixture.GetController() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						AbortReason == EHorizonInteractObjectAbortReason::Interactor &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>						AbortedObject == InteractObject;</pre></td>
+</tr><tr class="source-covered">
+  <td>394</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>395</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>396</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason)</pre></td>
+</tr><tr class="source-covered">
+  <td>397</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>398</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++ObjectAbortCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>399</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder.Add(TEXT(&quot;object-aborted&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>400</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>401</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>402</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractPressed();</pre></td>
+</tr><tr class="source-covered">
+  <td>403</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;TickComponent(0.25f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>404</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Authority local press reaches the selected object&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>405</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>406</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Authority local press records its controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>407</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				HasOnlyInteractor(InteractObject, Fixture.GetController()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>408</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>409</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;AbortInteract(Fixture.GetController());</pre></td>
+</tr><tr class="source-neutral">
+  <td>410</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>411</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;Abort clears the current target&quot;), Interactor-&gt;GetCurrentInteractObject());</pre></td>
+</tr><tr class="source-covered">
+  <td>412</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Abort clears interactor started state&quot;), Interactor-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>413</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Abort re-enables interactor ticking&quot;), Interactor-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>414</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Abort clears object pressed state&quot;), InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>415</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Abort clears object started state&quot;), InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>416</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Abort reset clears delayed progress&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>417</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetInteractStartDelayProgress(), 0.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>418</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Abort removes the object&#x27;s controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>419</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetInteractors().IsEmpty());</pre></td>
+</tr><tr class="source-covered">
+  <td>420</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Interactor abort callback fires once&quot;), InteractorAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>421</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Object abort callback fires once&quot;), ObjectAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>422</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Abort callback payload is preserved&quot;), bAbortPayloadMatches);</pre></td>
+</tr><tr class="source-covered">
+  <td>423</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Abort callback order has two entries&quot;), CallbackOrder.Num(), 2);</pre></td>
+</tr><tr class="source-covered">
+  <td>424</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (CallbackOrder.Num() == 2)</pre></td>
+</tr><tr class="source-neutral">
+  <td>425</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-covered">
+  <td>426</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Interactor observes abort before object listeners&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[0], FString(TEXT(&quot;interactor-aborted&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>428</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Object listeners observe abort second&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>429</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					CallbackOrder[1], FString(TEXT(&quot;object-aborted&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>430</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>431</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>432</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;AbortInteract(Fixture.GetController());</pre></td>
+</tr><tr class="source-covered">
+  <td>433</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Repeated abort remains callback-silent for cleared target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>434</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractorAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>435</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Repeated abort does not rebroadcast object abort&quot;), ObjectAbortCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>436</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>437</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Aborted object disables ticking after cleanup&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>438</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>439</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>440</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>441</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Finishes an authority-owned local interaction with one callback per side&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>442</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-covered">
+  <td>443</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 InteractorStartedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>444</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 ObjectStartedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>445</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 InteractorFinishedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>446</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 ObjectFinishedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>447</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 AbortCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>448</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;FString&gt; StartOrder;</pre></td>
+</tr><tr class="source-covered">
+  <td>449</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;FString&gt; FinishOrder;</pre></td>
+</tr><tr class="source-covered">
+  <td>450</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>451</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>452</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Finish test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>453</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>455</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>456</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>457</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>458</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();</pre></td>
+</tr><tr class="source-covered">
+  <td>459</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* InteractObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>460</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bSelected = Fixture.Select(InteractObject);</pre></td>
+</tr><tr class="source-covered">
+  <td>461</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Finish target is selected&quot;), bSelected);</pre></td>
+</tr><tr class="source-covered">
+  <td>462</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Finish path controller owns authority&quot;), Fixture.GetController()-&gt;HasAuthority());</pre></td>
+</tr><tr class="source-covered">
+  <td>463</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bSelected)</pre></td>
+</tr><tr class="source-neutral">
+  <td>464</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>466</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>468</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, UHorizonInteractObjectComponent*)</pre></td>
+</tr><tr class="source-covered">
+  <td>470</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>471</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++InteractorStartedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>472</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					StartOrder.Add(TEXT(&quot;interactor-started&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>473</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>474</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-covered">
+  <td>476</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>477</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++ObjectStartedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>478</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					StartOrder.Add(TEXT(&quot;object-started&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>479</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>480</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectFinishedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>481</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, UHorizonInteractObjectComponent*)</pre></td>
+</tr><tr class="source-covered">
+  <td>482</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>483</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++InteractorFinishedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>484</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					FinishOrder.Add(TEXT(&quot;interactor-finished&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>485</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>486</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractFinishedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>487</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*)</pre></td>
+</tr><tr class="source-covered">
+  <td>488</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-covered">
+  <td>489</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++ObjectFinishedCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>490</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					FinishOrder.Add(TEXT(&quot;object-finished&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>491</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>492</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>493</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason)</pre></td>
+</tr><tr class="source-neutral">
+  <td>494</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>495</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++AbortCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>496</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>497</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>498</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractPressed();</pre></td>
+</tr><tr class="source-neutral">
+  <td>499</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>500</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Immediate interaction starts on the object&quot;), InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>501</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Immediate interaction starts on the interactor&quot;), Interactor-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>502</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Started interactor disables selection ticking&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>503</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>504</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Started object records only the owning controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>505</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				HasOnlyInteractor(InteractObject, Fixture.GetController()));</pre></td>
+</tr><tr class="source-covered">
+  <td>506</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Interactor start callback fires once&quot;), InteractorStartedCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>507</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Object start callback fires once&quot;), ObjectStartedCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>508</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Start callback order has two entries&quot;), StartOrder.Num(), 2);</pre></td>
+</tr><tr class="source-covered">
+  <td>509</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (StartOrder.Num() == 2)</pre></td>
+</tr><tr class="source-neutral">
+  <td>510</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-covered">
+  <td>511</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Interactor observes start before object listeners&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>512</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					StartOrder[0], FString(TEXT(&quot;interactor-started&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>513</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Object listeners observe start second&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>514</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					StartOrder[1], FString(TEXT(&quot;object-started&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>515</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>516</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>517</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;FinishInteract(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>518</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;FinishInteract(false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>519</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>520</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;Finish clears the current target&quot;), Interactor-&gt;GetCurrentInteractObject());</pre></td>
+</tr><tr class="source-covered">
+  <td>521</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Finish clears interactor started state&quot;), Interactor-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>522</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Finish re-enables interactor ticking&quot;), Interactor-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>523</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Finish clears object pressed state&quot;), InteractObject-&gt;IsInteractPressed());</pre></td>
+</tr><tr class="source-covered">
+  <td>524</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Finish clears object started state&quot;), InteractObject-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>525</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Finish reset clears progress&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>526</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetInteractStartDelayProgress(), 0.0f);</pre></td>
+</tr><tr class="source-covered">
+  <td>527</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Finish removes the object&#x27;s controller&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>528</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;GetInteractors().IsEmpty());</pre></td>
+</tr><tr class="source-covered">
+  <td>529</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Interactor finish callback fires once&quot;), InteractorFinishedCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>530</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Object finish callback fires once&quot;), ObjectFinishedCount, 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>531</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Finish never broadcasts abort&quot;), AbortCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>532</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Finish callback order has two entries&quot;), FinishOrder.Num(), 2);</pre></td>
+</tr><tr class="source-covered">
+  <td>533</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (FinishOrder.Num() == 2)</pre></td>
+</tr><tr class="source-neutral">
+  <td>534</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-covered">
+  <td>535</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Interactor observes finish before object listeners&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>536</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					FinishOrder[0], FString(TEXT(&quot;interactor-finished&quot;)));</pre></td>
+</tr><tr class="source-covered">
+  <td>537</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestEqual(TEXT(&quot;Object listeners observe finish second&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>538</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					FinishOrder[1], FString(TEXT(&quot;object-finished&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>539</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>540</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>541</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InteractObject-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>542</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Finished object disables ticking after cleanup&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>543</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InteractObject-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>544</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>545</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>546</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(&quot;Keeps no-target and expired-target authority calls safe and callback-silent&quot;, [this]()</pre></td>
+</tr><tr class="source-covered">
+  <td>547</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>548</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 StartedCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>549</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 FinishedCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>550</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			int32 AbortedCount = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>551</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInteractLifecycleTestFixture Fixture;</pre></td>
+</tr><tr class="source-covered">
+  <td>552</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bInitialized = Fixture.Initialize(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>553</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;No-target test world initializes&quot;), bInitialized);</pre></td>
+</tr><tr class="source-covered">
+  <td>554</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bInitialized)</pre></td>
+</tr><tr class="source-neutral">
+  <td>555</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>556</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>557</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>558</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>559</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractorComponent* Interactor = Fixture.GetInteractor();</pre></td>
+</tr><tr class="source-covered">
+  <td>560</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectStartedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>561</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, UHorizonInteractObjectComponent*)</pre></td>
+</tr><tr class="source-neutral">
+  <td>562</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>563</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++StartedCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>564</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>565</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectFinishedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>566</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, UHorizonInteractObjectComponent*)</pre></td>
+</tr><tr class="source-neutral">
+  <td>567</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>568</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++FinishedCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>569</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-covered">
+  <td>570</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;OnInteractObjectAbortedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>571</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason,</pre></td>
+</tr><tr class="source-neutral">
+  <td>572</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					UHorizonInteractObjectComponent*)</pre></td>
+</tr><tr class="source-neutral">
+  <td>573</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>574</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					++AbortedCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>575</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				});</pre></td>
+</tr><tr class="source-neutral">
+  <td>576</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>577</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;RegisterInteractObjectComponent(nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>578</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;UnregisterInteractObjectComponent(nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>579</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TArray&lt;AActor*&gt; InvalidActors = { nullptr };</pre></td>
+</tr><tr class="source-covered">
+  <td>580</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;RegisterInteractActors(InvalidActors);</pre></td>
+</tr><tr class="source-covered">
+  <td>581</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;UnregisterInteractActors(InvalidActors);</pre></td>
+</tr><tr class="source-covered">
+  <td>582</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;TickComponent(0.0f, LEVELTICK_All, nullptr);</pre></td>
+</tr><tr class="source-covered">
+  <td>583</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractPressed();</pre></td>
+</tr><tr class="source-covered">
+  <td>584</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractReleased();</pre></td>
+</tr><tr class="source-covered">
+  <td>585</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;StartInteract(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>586</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;FinishInteract(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>587</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;AbortInteract(nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>588</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>589</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;No-target calls retain no current object&quot;), Interactor-&gt;GetCurrentInteractObject());</pre></td>
+</tr><tr class="source-covered">
+  <td>590</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;No-target selector returns no object&quot;), Interactor-&gt;GetInteractObject());</pre></td>
+</tr><tr class="source-covered">
+  <td>591</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;No-target calls do not start interaction&quot;), Interactor-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>592</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;No-target calls leave selection ticking enabled&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>593</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>594</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;No-target calls do not broadcast start&quot;), StartedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>595</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;No-target calls do not broadcast finish&quot;), FinishedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>596</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;No-target calls do not broadcast abort&quot;), AbortedCount, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>597</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>598</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInteractObjectComponent* ExpiringObject = Fixture.AddInteractObject();</pre></td>
+</tr><tr class="source-covered">
+  <td>599</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const bool bSelected = Fixture.Select(ExpiringObject);</pre></td>
+</tr><tr class="source-covered">
+  <td>600</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Expiring target is selected before destruction&quot;), bSelected);</pre></td>
+</tr><tr class="source-covered">
+  <td>601</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!bSelected)</pre></td>
+</tr><tr class="source-neutral">
+  <td>602</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>603</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>604</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>605</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>606</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			AActor* ExpiringOwner = ExpiringObject-&gt;GetOwner();</pre></td>
+</tr><tr class="source-covered">
+  <td>607</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Expiring target owner is destroyed&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>608</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				IsValid(ExpiringOwner) &amp;&amp; ExpiringOwner-&gt;Destroy());</pre></td>
+</tr><tr class="source-covered">
+  <td>609</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;Destroyed target invalidates the current weak pointer&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>610</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;GetCurrentInteractObject());</pre></td>
+</tr><tr class="source-neutral">
+  <td>611</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>612</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractPressed();</pre></td>
+</tr><tr class="source-covered">
+  <td>613</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;InteractReleased();</pre></td>
+</tr><tr class="source-covered">
+  <td>614</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;StartInteract(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>615</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;FinishInteract(false);</pre></td>
+</tr><tr class="source-covered">
+  <td>616</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Interactor-&gt;AbortInteract(nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>617</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>618</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNull(TEXT(&quot;Expired-target calls retain no current object&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>619</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;GetCurrentInteractObject());</pre></td>
+</tr><tr class="source-covered">
+  <td>620</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Expired-target calls do not start interaction&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>621</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;IsInteractStarted());</pre></td>
+</tr><tr class="source-covered">
+  <td>622</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Expired-target calls leave selection ticking enabled&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>623</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Interactor-&gt;IsComponentTickEnabled());</pre></td>
+</tr><tr class="source-covered">
+  <td>624</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Expired-target calls do not broadcast start&quot;), StartedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>625</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Expired-target calls do not broadcast finish&quot;), FinishedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>626</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Expired-target calls do not broadcast abort&quot;), AbortedCount, 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>627</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-covered">
+  <td>628</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	});</pre></td>
+</tr><tr class="source-covered">
+  <td>629</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>630</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>631</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif //WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Plugins\HorizonInteract\Source\HorizonInteract\Private\Test\HorizonInteractLifecycle.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Mount\s\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Plugins\HorizonInteract\Source\HorizonInteract\Private\Test\HorizonInteractLifecycle.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Plugins\HorizonInteract\Source\HorizonInteract\Private\Test\HorizonInteractLifecycle.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Source\HorizonInteract\Private\Test\HorizonInteractLifecycle.spec.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizoninteract-source-horizoninteract-945a560a2e6b.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

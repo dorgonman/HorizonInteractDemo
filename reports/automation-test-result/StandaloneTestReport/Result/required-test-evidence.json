@@ -1,0 +1,12 @@
+{
+  "authoritativeSource": "index.json",
+  "automationFilter": "Plugin.HorizonInteract",
+  "contractId": "kano-required-test-evidence-v1",
+  "discoveredTestCount": 18,
+  "executedTestCount": 18,
+  "matchedExecutedTestCount": 18,
+  "message": "Required suite reported 18 executed test case(s) (18 discovered), including 18 selected-filter match(es).",
+  "requiredReason": "HorizonInteract runtime regressions are required.",
+  "status": "passed",
+  "suiteKey": "full"
+}

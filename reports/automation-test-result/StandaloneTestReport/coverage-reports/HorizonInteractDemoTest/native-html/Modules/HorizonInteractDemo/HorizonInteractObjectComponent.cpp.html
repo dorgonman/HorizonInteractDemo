@@ -1,0 +1,402 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteractObjectComponent.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon, All Rights Reserved. 
+// Date of intended publication: 2021/01/09
+// email: dorgonman@hotmail.com
+// blog: dorgon.horizon-studio.net
+
+
+#include "Component/HorizonInteractObjectComponent.h"
+#include "HorizonInteractPrivate.h"
+#include "Component/HorizonInteractorComponent.h"
+#include "HorizonInteractDelegates.h"
+#include "HorizonInteractLibrary.h"
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonInteractObjectComponent)
+
+// Sets default values for this component's properties
+UHorizonInteractObjectComponent::UHorizonInteractObjectComponent()
+<span style = "background-color:#dfd">{</span>
+	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
+	// off to improve performance if you don't need them.
+<span style = "background-color:#dfd">	PrimaryComponentTick.bCanEverTick = true;</span>
+
+	// ...
+<span style = "background-color:#dfd">}</span>
+
+
+
+void UHorizonInteractObjectComponent::BeginPlay()
+<span style = "background-color:#dfd">{
+	Super::BeginPlay();
+	EnableInteractStartDelay(bEnableInteractStartDelay);
+	SetComponentTickEnabled(false);
+	ResetState();
+}</span>
+
+void UHorizonInteractObjectComponent::TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, TickComponent)
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);</span>
+
+
+<span style = "background-color:#dfd">	if (!bInteractStarted &amp;&amp; bEnableInteractStartDelay &amp;&amp; bInteractPressed)</span>
+	{
+<span style = "background-color:#dfd">		bool bIsInteractStarted = false;
+		CurrentInteractStartDelayDuration += DeltaTime;
+		for (auto&amp; controllerWeakPtr : InteractorControllers)</span>
+		{
+<span style = "background-color:#dfd">			if (controllerWeakPtr.IsValid())</span>
+			{
+				
+<span style = "background-color:#dfd">				OnInteractTickEvent.Broadcast(controllerWeakPtr.Get(), DeltaTime);
+				OnInteractTickEventNative.Broadcast(controllerWeakPtr.Get(), DeltaTime);
+				FHorizonInteractDelegates::OnInteractTickEventNative.Broadcast(this, controllerWeakPtr.Get(), DeltaTime);
+				if (CurrentInteractStartDelayDuration &gt;= InteractStartDelayDuration)</span>
+				{
+					bIsInteractStarted = true;
+				}
+			}
+		}
+<span style = "background-color:#dfd">		if (bIsInteractStarted)</span>
+		{
+<span style = "background-color:#dfd">			for (auto&amp; controllerWeakPtr : InteractorControllers)</span>
+			{
+<span style = "background-color:#dfd">				OnInteractStarted(controllerWeakPtr.Get());</span>
+			}
+		}
+	}
+	else
+	{
+<span style = "background-color:#dfd">		SetComponentTickEnabled(false);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::Init(UShapeComponent* InTriggerComponent, UWidgetComponent* InHintWidget)
+<span style = "background-color:#dfd">{
+	ClearTrigger();</span>
+
+<span style = "background-color:#dfd">	TriggerComponentWeakPtr = InTriggerComponent;
+	HintWidgetComponentWeakPtr = InHintWidget;
+	if (InTriggerComponent)</span>
+	{
+<span style = "background-color:#dfd">		InTriggerComponent-&gt;OnComponentBeginOverlap.AddDynamic(this, &amp;ThisClass::OnBeginOverlapTrigger);
+		InTriggerComponent-&gt;OnComponentEndOverlap.AddDynamic(this, &amp;ThisClass::OnEndOverlapTrigger);</span>
+	}
+<span style = "background-color:#dfd">	SetHintWidgetVisibility(nullptr, false);
+}</span>
+
+void UHorizonInteractObjectComponent::ClearTrigger()
+<span style = "background-color:#dfd">{
+	if (TriggerComponentWeakPtr.IsValid())</span>
+	{
+<span style = "background-color:#dfd">		TriggerComponentWeakPtr-&gt;OnComponentBeginOverlap.RemoveDynamic(this, &amp;ThisClass::OnBeginOverlapTrigger);
+		TriggerComponentWeakPtr-&gt;OnComponentEndOverlap.RemoveDynamic(this, &amp;ThisClass::OnEndOverlapTrigger);
+		TriggerComponentWeakPtr.Reset();</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::OnInteractPressed(AController* InInteractorController)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractPressed)</span>
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		bInteractPressed = true;</span>
+
+		//
+		{
+<span style = "background-color:#dfd">			if (bEnableInteractStartDelay)</span>
+			{
+<span style = "background-color:#dfd">				ensure(INDEX_NONE == InteractorControllers.Find(InInteractorController));
+				InteractorControllers.AddUnique(InInteractorController);
+				OnInteractTickStarted(InInteractorController);
+			}</span>
+			else
+			{
+<span style = "background-color:#dfd">				if (bCanInteractWithMultipleController)</span>
+				{
+					OnInteractStarted(InInteractorController);
+				}
+				else
+				{
+<span style = "background-color:#dfd">					if (!bInteractStarted)</span>
+					{
+						OnInteractStarted(InInteractorController);
+					}
+				}
+
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+
+
+void UHorizonInteractObjectComponent::OnInteractReleased(AController* InInteractorController)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractReleased)</span>
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		bInteractPressed = false;</span>
+
+		//if (!bInteractStarted)
+		{
+<span style = "background-color:#dfd">			if (bEnableInteractStartDelay)</span>
+			{
+<span style = "background-color:#dfd">				if (bResetInteractStateOnReleased)</span>
+				{
+<span style = "background-color:#dfd">					ResetState();</span>
+
+				}
+<span style = "background-color:#dfd">				InteractorControllers.Remove(InInteractorController);
+				if (!bInteractStarted)</span>
+				{
+<span style = "background-color:#dfd">					OnInteractAborted(InInteractorController, GetOwner(), EHorizonInteractObjectAbortReason::StartDelayReleaseAborted);</span>
+				}
+			}
+		}
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::OnInteractTickStarted(AController* InInteractorController)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractTickStarted)</span>
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		SetComponentTickEnabled(true);</span>
+
+<span style = "background-color:#dfd">		OnInteractTickStartedEvent.Broadcast(InInteractorController);
+		OnInteractTickStartedEventNative.Broadcast(InInteractorController);
+		FHorizonInteractDelegates::OnInteractTickStartedEventNative.Broadcast(this, InInteractorController);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::OnInteractStarted(AController* InInteractorController)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractStarted)</span>
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		if (!bEnableInteractStartDelay)</span>
+		{
+<span style = "background-color:#dfd">			ensureAlways(INDEX_NONE == InteractorControllers.Find(InInteractorController));
+			InteractorControllers.AddUnique(InInteractorController);</span>
+		}
+
+		bInteractStarted = true;
+
+<span style = "background-color:#dfd">		SetHintWidgetVisibility(InInteractorController, false);
+		SetComponentTickEnabled(false);</span>
+
+<span style = "background-color:#dfd">		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);</span>
+<span style = "background-color:#fdd">		if(pInteractorComponent)</span>
+		{
+<span style = "background-color:#dfd">			pInteractorComponent-&gt;OnInteractStarted(InInteractorController, this);</span>
+		}
+
+<span style = "background-color:#dfd">		OnInteractStartedEvent.Broadcast(InInteractorController);
+		OnInteractStartedEventNative.Broadcast(InInteractorController);
+		FHorizonInteractDelegates::OnInteractStartedEventNative.Broadcast(this, InInteractorController);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+
+float UHorizonInteractObjectComponent::GetInteractStartDelayProgress()
+<span style = "background-color:#dfd">{
+	return FMath::Clamp(CurrentInteractStartDelayDuration / InteractStartDelayDuration, 0.0f, 1.0f);
+}</span>
+
+void UHorizonInteractObjectComponent::OnInteractAborted(AController* InInteractorController, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractAborted)</span>
+	
+	bInteractPressed = false;
+<span style = "background-color:#dfd">	if (bResetInteractStateOnAborted)</span>
+	{
+<span style = "background-color:#dfd">		ResetState();</span>
+	}
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		InteractorControllers.Remove(InInteractorController);
+		if (!bCanInteractWithMultipleController || InteractorControllers.IsEmpty())</span>
+		{
+<span style = "background-color:#dfd">			bInteractStarted = false;</span>
+		}
+<span style = "background-color:#dfd">		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);</span>
+<span style = "background-color:#fdd">		if (pInteractorComponent)</span>
+		{
+<span style = "background-color:#dfd">			pInteractorComponent-&gt;OnInteractAborted(InInteractorController, this, InAbortedBy, InAbortReason);</span>
+		}
+
+<span style = "background-color:#dfd">		OnInteractAbortedEvent.Broadcast(InInteractorController, InAbortedBy, InAbortReason);
+		OnInteractAbortedEventNative.Broadcast(InInteractorController, InAbortedBy, InAbortReason);
+		FHorizonInteractDelegates::OnInteractAbortedEventNative.Broadcast(this, InInteractorController, InAbortedBy, InAbortReason);</span>
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::OnInteractFinished(AController* InInteractorController)
+<span style = "background-color:#dfd">{
+	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractObjectComponent, OnInteractFinished)
+	if (bResetInteractStateOnFinished)</span>
+	{
+<span style = "background-color:#dfd">		ResetState();
+		bInteractStarted = false;</span>
+	}
+	//if (InInteractorController)
+	{
+<span style = "background-color:#dfd">		InteractorControllers.Remove(InInteractorController);
+		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);</span>
+<span style = "background-color:#fdd">		if (pInteractorComponent)</span>
+		{
+<span style = "background-color:#dfd">			pInteractorComponent-&gt;OnInteractFinished(InInteractorController, this);</span>
+		}
+<span style = "background-color:#dfd">		OnInteractFinishedEvent.Broadcast(InInteractorController);
+		OnInteractFinishedEventNative.Broadcast(InInteractorController);
+		FHorizonInteractDelegates::OnInteractFinishedEventNative.Broadcast(this, InInteractorController);</span>
+	}
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::EnableInteractStartDelay(bool b)
+<span style = "background-color:#dfd">{
+	bEnableInteractStartDelay = b;
+}</span>
+
+UWidgetComponent* UHorizonInteractObjectComponent::GetHintWidgetComponent()
+<span style = "background-color:#dfd">{
+	return HintWidgetComponentWeakPtr.Get();</span>
+}
+
+UShapeComponent* UHorizonInteractObjectComponent::GetTriggerComponent()
+<span style = "background-color:#dfd">{
+	 return TriggerComponentWeakPtr.Get();</span>
+}
+
+
+
+
+
+void UHorizonInteractObjectComponent::SetHintWidgetVisibility(AController* InInteractorController, bool bIsVisible)
+<span style = "background-color:#dfd">{</span>
+	
+	if (!OnInteractHintWidgetVisibilityEvent.IsBound() &amp;&amp; 
+<span style = "background-color:#dfd">		!OnInteractHintWidgetVisibilityEventNative.IsBound() &amp;&amp; </span>
+		!FHorizonInteractDelegates::OnInteractHintWidgetVisibilityEventNative.IsBound())
+	{
+<span style = "background-color:#dfd">		auto pHintWidgetComponent = GetHintWidgetComponent();
+		if (pHintWidgetComponent)</span>
+		{
+<span style = "background-color:#dfd">			pHintWidgetComponent-&gt;SetVisibility(bIsVisible, true);</span>
+		}
+<span style = "background-color:#dfd">	}</span>
+	else
+	{
+		
+<span style = "background-color:#dfd">		OnInteractHintWidgetVisibilityEvent.Broadcast(InInteractorController, bIsVisible);
+		OnInteractHintWidgetVisibilityEventNative.Broadcast(InInteractorController, bIsVisible);
+		FHorizonInteractDelegates::OnInteractHintWidgetVisibilityEventNative.Broadcast(this, InInteractorController, bIsVisible);</span>
+	}
+
+<span style = "background-color:#dfd">}</span>
+
+UUserWidget* UHorizonInteractObjectComponent::GetHintWidget()
+<span style = "background-color:#dfd">{</span>
+	UUserWidget* pResult = nullptr;
+<span style = "background-color:#dfd">	auto pHintWidgetComponent = GetHintWidgetComponent();
+	if (pHintWidgetComponent)</span>
+	{
+<span style = "background-color:#dfd">		pResult = pHintWidgetComponent-&gt;GetUserWidgetObject();</span>
+	}
+	return pResult;
+<span style = "background-color:#dfd">}</span>
+
+float UHorizonInteractObjectComponent::GetCurrentInteractStartProgress()
+<span style = "background-color:#dfd">{
+	return FMath::Clamp(CurrentInteractStartDelayDuration / InteractStartDelayDuration, 0.0f, 1.0f);
+}</span>
+
+
+
+const TArray&lt;TWeakObjectPtr&lt;AController&gt;&gt; UHorizonInteractObjectComponent::GetInteractors() const
+<span style = "background-color:#fdd">{
+	return InteractorControllers;
+}</span>
+
+AController* UHorizonInteractObjectComponent::GetInteractor() const
+<span style = "background-color:#fdd">{</span>
+	AController* pResult = nullptr;
+<span style = "background-color:#fdd">	if (InteractorControllers.Num() &gt; 0)</span>
+	{
+<span style = "background-color:#fdd">		pResult = InteractorControllers[0].Get();</span>
+	}
+<span style = "background-color:#fdd">	return pResult;
+}</span>
+
+
+
+void UHorizonInteractObjectComponent::ResetState()
+<span style = "background-color:#dfd">{</span>
+	CurrentInteractStartDelayDuration = 0.0f;
+<span style = "background-color:#dfd">	SetComponentTickEnabled(true);</span>
+	
+}
+
+void UHorizonInteractObjectComponent::OnBeginOverlapTrigger(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
+	const FHitResult&amp; SweepResult)
+<span style = "background-color:#dfd">{</span>
+
+<span style = "background-color:#dfd">	if (GetOwner() != OtherActor)</span>
+	{
+
+		{
+<span style = "background-color:#fdd">			UHorizonInteractorComponent* pInteractor = OtherActor-&gt;FindComponentByClass&lt;UHorizonInteractorComponent&gt;();
+			if (pInteractor)</span>
+			{
+<span style = "background-color:#fdd">				pInteractor-&gt;RegisterInteractObjectComponent(this);</span>
+			}
+		}
+	}
+	
+<span style = "background-color:#dfd">}</span>
+
+void UHorizonInteractObjectComponent::OnEndOverlapTrigger(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
+<span style = "background-color:#fdd">{
+	if (GetOwner() != OtherActor)</span>
+	{
+		{
+<span style = "background-color:#fdd">			UHorizonInteractorComponent* pInteractor = OtherActor-&gt;FindComponentByClass&lt;UHorizonInteractorComponent&gt;();
+			if (pInteractor)</span>
+			{
+<span style = "background-color:#fdd">				pInteractor-&gt;UnregisterInteractObjectComponent(this);</span>
+			}
+		}
+	}
+
+<span style = "background-color:#fdd">}</span>
+</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,831 @@
+﻿<!DOCTYPE html>
+<html xmlns="htt[redacted-path]">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>HorizonInteract.spec.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+// Created by dorgon.chang, All Rights Reserved. 
+// Date of intended publication: 2021/09/01
+// email: dorgonman@hotmail.com
+
+
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "HorizonInteractPrivate.h"
+
+// HorizonInteract
+#include "Component/HorizonInteractObjectComponent.h"
+#include "Component/HorizonInteractorComponent.h"
+#include "Selector/HorizonInteractObjectSelector.h"
+
+// Core
+#include "Misc/AutomationTest.h"
+
+// CoreUObject
+#include "UObject/Package.h"
+#include "UObject/StrongObjectPtr.h"
+
+// Engine
+#include "Components/SphereComponent.h"
+#include "Engine/TargetPoint.h"
+#include "Tests/AutomationCommon.h"
+
+
+
+ 
+static UWorld* GetAnyGameWorld()
+{
+	UWorld* TestWorld = nullptr;
+	const TIndirectArray&lt;FWorldContext&gt;&amp; WorldContexts = GEngine-&gt;GetWorldContexts();
+	for (const FWorldContext&amp; Context : WorldContexts)
+	{
+		if (((Context.WorldType == EWorldType::PIE) || (Context.WorldType == EWorldType::Game)) &amp;&amp; (Context.World() != NULL))
+		{
+			TestWorld = Context.World();
+			break;
+		}
+	}
+
+	return TestWorld;
+}
+
+template &lt;typename ComponentType&gt;
+static ComponentType* AddSelectorTestComponent(AActor* Owner)
+{
+	if (!IsValid(Owner))
+	{
+		return nullptr;
+	}
+
+	ComponentType* Component = NewObject&lt;ComponentType&gt;(Owner);
+	if (!IsValid(Component))
+	{
+		return nullptr;
+	}
+
+	Owner-&gt;AddInstanceComponent(Component);
+	Component-&gt;RegisterComponent();
+	return Component;
+}
+
+struct FHorizonInteractSelectorTestFixture
+{
+	bool Initialize(FAutomationTestBase* AutomationTest)
+<span style = "background-color:#dfd">	{
+		if (!TestWorld.CreateTestWorld(EWorldType::Game) || !TestWorld.BeginPlayInTestWorld())</span>
+		{
+<span style = "background-color:#fdd">			TestWorld.ForwardErrorMessages(AutomationTest);</span>
+			return false;
+		}
+
+<span style = "background-color:#dfd">		ATargetPoint* InteractorActor = SpawnAnchor(FVector::ZeroVector);
+		InteractorComponent = AddSelectorTestComponent&lt;UHorizonInteractorComponent&gt;(InteractorActor);
+		return IsValid(InteractorComponent);
+	}</span>
+
+	UHorizonInteractObjectComponent* AddCandidate(const FVector&amp; Location)
+	{
+		return AddSelectorTestComponent&lt;UHorizonInteractObjectComponent&gt;(SpawnAnchor(Location));
+	}
+
+	UHorizonInteractorComponent* GetInteractorComponent() const
+	{
+		return InteractorComponent;
+	}
+
+private:
+	ATargetPoint* SpawnAnchor(const FVector&amp; Location)
+<span style = "background-color:#dfd">	{
+		FActorSpawnParameters SpawnParameters;
+		SpawnParameters.ObjectFlags |= RF_Transient;</span>
+		SpawnParameters.SpawnCollisionHandlingOverride =
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+<span style = "background-color:#dfd">		return TestWorld.GetTestWorld()-&gt;SpawnActor&lt;ATargetPoint&gt;(</span>
+			Location, FRotator::ZeroRotator, SpawnParameters);
+<span style = "background-color:#dfd">	}</span>
+
+	FTestWorldWrapper TestWorld;
+	UHorizonInteractorComponent* InteractorComponent = nullptr;
+};
+
+struct FHorizonInteractTestAccessor
+{
+	static void SetCurrentInteractObject(
+		UHorizonInteractorComponent* InteractorComponent,
+		UHorizonInteractObjectComponent* InteractObjectComponent)
+	{
+		InteractorComponent-&gt;CurrentInteractObjectWeakPtr = InteractObjectComponent;
+	}
+
+	static void SetInteractionState(
+		UHorizonInteractorComponent* InteractorComponent,
+		bool bPressed,
+		bool bStarted)
+	{
+		InteractorComponent-&gt;bInteractPressed = bPressed;
+		InteractorComponent-&gt;bInteractStarted = bStarted;
+	}
+
+	static bool IsInteractPressed(const UHorizonInteractorComponent* InteractorComponent)
+	{
+		return InteractorComponent-&gt;bInteractPressed;
+	}
+
+	static bool ContainsCandidate(
+		const UHorizonInteractorComponent* InteractorComponent,
+		UHorizonInteractObjectComponent* InteractObjectComponent)
+	{
+		return InteractorComponent-&gt;InteractObjectComponents.Contains(InteractObjectComponent);
+	}
+
+	static int32 GetCandidateCount(const UHorizonInteractorComponent* InteractorComponent)
+	{
+		return InteractorComponent-&gt;InteractObjectComponents.Num();
+	}
+};
+
+
+
+
+#if UE_VERSION_OLDER_THAN(5,5,0)
+BEGIN_DEFINE_SPEC(FHorizonInteractSpec,
+	"Plugin.HorizonInteract",
+	EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)
+#else
+
+<span style = "background-color:#dfd">BEGIN_DEFINE_SPEC(FHorizonInteractSpec,</span>
+	"Plugin.HorizonInteract",
+<span style = "background-color:#dfd">	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</span>
+#endif
+
+<span style = "background-color:#dfd">END_DEFINE_SPEC(FHorizonInteractSpec)</span>
+
+void FHorizonInteractSpec::Define()
+<span style = "background-color:#dfd">{
+	Describe("HorizonInteractTest", [this]()
+	{</span>
+
+
+<span style = "background-color:#dfd">		BeforeEach([this]()</span>
+		{
+
+			
+		});
+
+
+<span style = "background-color:#dfd">		It("Tracks, replaces, and clears its trigger binding", [this]()
+		{
+			const FName BeginOverlapFunctionName(TEXT("OnBeginOverlapTrigger"));
+			const FName EndOverlapFunctionName(TEXT("OnEndOverlapTrigger"));
+			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; InteractComponent(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; OtherInteractComponent(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;USphereComponent&gt; TriggerA(</span>
+				NewObject&lt;USphereComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;USphereComponent&gt; TriggerB(</span>
+				NewObject&lt;USphereComponent&gt;(GetTransientPackage()));
+
+<span style = "background-color:#dfd">			InteractComponent-&gt;Init(TriggerA.Get(), nullptr);
+			OtherInteractComponent-&gt;Init(TriggerA.Get(), nullptr);
+			TestEqual(</span>
+				TEXT("Initial trigger is retained"),
+				InteractComponent-&gt;GetTriggerComponent(),
+				static_cast&lt;UShapeComponent*&gt;(TriggerA.Get()));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Initial begin-overlap handler is bound"),
+				TriggerA-&gt;OnComponentBeginOverlap.Contains(InteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Initial end-overlap handler is bound"),
+				TriggerA-&gt;OnComponentEndOverlap.Contains(InteractComponent.Get(), EndOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Unrelated begin-overlap handler is bound"),
+				TriggerA-&gt;OnComponentBeginOverlap.Contains(OtherInteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Unrelated end-overlap handler is bound"),
+				TriggerA-&gt;OnComponentEndOverlap.Contains(OtherInteractComponent.Get(), EndOverlapFunctionName));
+
+<span style = "background-color:#dfd">			InteractComponent-&gt;Init(TriggerB.Get(), nullptr);
+			TestFalse(</span>
+				TEXT("Previous begin-overlap handler is unbound"),
+				TriggerA-&gt;OnComponentBeginOverlap.Contains(InteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestFalse(</span>
+				TEXT("Previous end-overlap handler is unbound"),
+				TriggerA-&gt;OnComponentEndOverlap.Contains(InteractComponent.Get(), EndOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Unrelated begin-overlap handler is preserved"),
+				TriggerA-&gt;OnComponentBeginOverlap.Contains(OtherInteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Unrelated end-overlap handler is preserved"),
+				TriggerA-&gt;OnComponentEndOverlap.Contains(OtherInteractComponent.Get(), EndOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Replacement begin-overlap handler is bound"),
+				TriggerB-&gt;OnComponentBeginOverlap.Contains(InteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Replacement end-overlap handler is bound"),
+				TriggerB-&gt;OnComponentEndOverlap.Contains(InteractComponent.Get(), EndOverlapFunctionName));
+<span style = "background-color:#dfd">			TestEqual(</span>
+				TEXT("Replacement trigger is retained"),
+				InteractComponent-&gt;GetTriggerComponent(),
+				static_cast&lt;UShapeComponent*&gt;(TriggerB.Get()));
+
+<span style = "background-color:#dfd">			InteractComponent-&gt;Init(nullptr, nullptr);
+			TestFalse(</span>
+				TEXT("Replacement begin-overlap handler is cleared"),
+				TriggerB-&gt;OnComponentBeginOverlap.Contains(InteractComponent.Get(), BeginOverlapFunctionName));
+<span style = "background-color:#dfd">			TestFalse(</span>
+				TEXT("Replacement end-overlap handler is cleared"),
+				TriggerB-&gt;OnComponentEndOverlap.Contains(InteractComponent.Get(), EndOverlapFunctionName));
+<span style = "background-color:#dfd">			TestNull(TEXT("Null initialization clears the trigger"), InteractComponent-&gt;GetTriggerComponent());
+		});</span>
+
+<span style = "background-color:#dfd">		It("Keeps the current interaction when a different candidate unregisters", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractorComponent&gt; InteractorComponent(</span>
+				NewObject&lt;UHorizonInteractorComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; CurrentInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; OtherInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			int32 AbortCount = 0;
+			int32 UnregisterCount = 0;</span>
+
+<span style = "background-color:#dfd">			CurrentInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+<span style = "background-color:#dfd">			OtherInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+<span style = "background-color:#dfd">			InteractorComponent-&gt;OnInteractObjectUnregisteredEventNative.AddLambda(</span>
+				[&amp;UnregisterCount, OtherInteractObjectPtr = OtherInteractObject.Get()](UHorizonInteractObjectComponent* InteractObject)
+				{
+					if (InteractObject == OtherInteractObjectPtr)
+					{
+						++UnregisterCount;
+					}
+				});
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(CurrentInteractObject.Get());
+			InteractorComponent-&gt;RegisterInteractObjectComponent(OtherInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), CurrentInteractObject.Get());
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;UnregisterInteractObjectComponent(OtherInteractObject.Get());
+			InteractorComponent-&gt;UnregisterInteractObjectComponent(OtherInteractObject.Get());</span>
+
+<span style = "background-color:#dfd">			TestEqual(</span>
+				TEXT("Current interaction is preserved"),
+				InteractorComponent-&gt;GetCurrentInteractObject(),
+				CurrentInteractObject.Get());
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Current candidate remains registered"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), CurrentInteractObject.Get()));
+<span style = "background-color:#dfd">			TestFalse(</span>
+				TEXT("Departing candidate is removed"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), OtherInteractObject.Get()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Current interaction is not aborted"), AbortCount, 0);
+			TestEqual(TEXT("Departing candidate unregisters once"), UnregisterCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Aborts the current idle candidate exactly once when it unregisters", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractorComponent&gt; InteractorComponent(</span>
+				NewObject&lt;UHorizonInteractorComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; CurrentInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; OtherInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			int32 AbortCount = 0;
+			int32 UnregisterCount = 0;</span>
+
+<span style = "background-color:#dfd">			CurrentInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason AbortReason)
+				{
+					if (AbortReason == EHorizonInteractObjectAbortReason::Interactor)
+					{
+						++AbortCount;
+					}
+				});
+<span style = "background-color:#dfd">			InteractorComponent-&gt;OnInteractObjectUnregisteredEventNative.AddLambda(</span>
+				[&amp;UnregisterCount, CurrentInteractObjectPtr = CurrentInteractObject.Get()](UHorizonInteractObjectComponent* InteractObject)
+				{
+					if (InteractObject == CurrentInteractObjectPtr)
+					{
+						++UnregisterCount;
+					}
+				});
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(CurrentInteractObject.Get());
+			InteractorComponent-&gt;RegisterInteractObjectComponent(OtherInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), CurrentInteractObject.Get());
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;UnregisterInteractObjectComponent(CurrentInteractObject.Get());
+			InteractorComponent-&gt;UnregisterInteractObjectComponent(CurrentInteractObject.Get());</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Current interaction is cleared"), InteractorComponent-&gt;GetCurrentInteractObject());
+			TestFalse(</span>
+				TEXT("Current candidate is removed"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), CurrentInteractObject.Get()));
+<span style = "background-color:#dfd">			TestTrue(</span>
+				TEXT("Other candidate remains registered"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), OtherInteractObject.Get()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Current candidate aborts once"), AbortCount, 1);
+			TestEqual(TEXT("Current candidate unregisters once"), UnregisterCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Aborts an active current candidate that leaves range", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractorComponent&gt; InteractorComponent(</span>
+				NewObject&lt;UHorizonInteractorComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; CurrentInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+			int32 AbortCount = 0;
+			int32 UnregisterCount = 0;
+			bool bSawInteractorAbortReason = false;
+
+<span style = "background-color:#fdd">			CurrentInteractObject-&gt;bCanInteractWithMultipleController = false;</span>
+<span style = "background-color:#dfd">			CurrentInteractObject-&gt;OnInteractPressed(nullptr);
+			CurrentInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason AbortReason)
+				{
+					++AbortCount;
+					bSawInteractorAbortReason = AbortReason == EHorizonInteractObjectAbortReason::Interactor;
+				});
+<span style = "background-color:#dfd">			InteractorComponent-&gt;OnInteractObjectUnregisteredEventNative.AddLambda(</span>
+				[&amp;](UHorizonInteractObjectComponent* UnregisteredObject)
+				{
+					if (UnregisteredObject == CurrentInteractObject.Get())
+					{
+						++UnregisterCount;
+					}
+				});
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(CurrentInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), CurrentInteractObject.Get());
+<span style = "background-color:#dfd">			FHorizonInteractTestAccessor::SetInteractionState(InteractorComponent.Get(), true, true);</span>
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;UnregisterInteractObjectComponent(CurrentInteractObject.Get());</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Active current interaction is cleared"), InteractorComponent-&gt;GetCurrentInteractObject());
+			TestFalse(TEXT("Interactor pressed state is cleared"),</span>
+				FHorizonInteractTestAccessor::IsInteractPressed(InteractorComponent.Get()));
+<span style = "background-color:#dfd">			TestFalse(TEXT("Interactor started state is cleared"), InteractorComponent-&gt;IsInteractStarted());
+			TestFalse(TEXT("Object pressed state is cleared"), CurrentInteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Object started state is cleared"), CurrentInteractObject-&gt;IsInteractStarted());
+			TestEqual(TEXT("Active current candidate aborts once"), AbortCount, 1);
+			TestTrue(TEXT("Active candidate uses the interactor abort reason"), bSawInteractorAbortReason);
+			TestFalse(</span>
+				TEXT("Active current candidate is removed"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), CurrentInteractObject.Get()));
+<span style = "background-color:#dfd">			TestEqual(TEXT("Active current candidate unregisters once"), UnregisterCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Clears object abort gates so interaction can start again", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; InteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#fdd">			int32 StartedCount = 0;</span>
+
+<span style = "background-color:#dfd">			InteractObject-&gt;bCanInteractWithMultipleController = true;</span>
+			InteractObject-&gt;bResetInteractStateOnAborted = false;
+<span style = "background-color:#dfd">			InteractObject-&gt;OnInteractStartedEventNative.AddLambda(</span>
+				[&amp;StartedCount](AController*)
+				{
+					++StartedCount;
+				});
+
+<span style = "background-color:#dfd">			InteractObject-&gt;OnInteractPressed(nullptr);
+			InteractObject-&gt;OnInteractAborted(</span>
+				nullptr, nullptr, EHorizonInteractObjectAbortReason::Interactor);
+<span style = "background-color:#dfd">			TestFalse(TEXT("Abort clears object pressed state"), InteractObject-&gt;IsInteractPressed());
+			TestFalse(TEXT("Abort clears object started state"), InteractObject-&gt;IsInteractStarted());
+			InteractObject-&gt;OnInteractPressed(nullptr);</span>
+
+<span style = "background-color:#dfd">			TestEqual(TEXT("Interaction starts again after abort"), StartedCount, 2);
+			TestTrue(TEXT("Second interaction is pressed"), InteractObject-&gt;IsInteractPressed());
+			TestTrue(TEXT("Second interaction is started"), InteractObject-&gt;IsInteractStarted());
+		});</span>
+
+<span style = "background-color:#dfd">		It("Clears each interactor reset gate and permits a later start", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractorComponent&gt; InteractorComponent(</span>
+				NewObject&lt;UHorizonInteractorComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; PressedInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; StartedInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; RestartInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			int32 AbortCount = 0;
+			int32 StartedCount = 0;</span>
+
+<span style = "background-color:#dfd">			PressedInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+<span style = "background-color:#dfd">			StartedInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+<span style = "background-color:#dfd">			RestartInteractObject-&gt;OnInteractStartedEventNative.AddLambda(</span>
+				[&amp;StartedCount](AController*)
+				{
+					++StartedCount;
+				});
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(PressedInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), PressedInteractObject.Get());
+<span style = "background-color:#dfd">			FHorizonInteractTestAccessor::SetInteractionState(InteractorComponent.Get(), true, false);</span>
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;Reset();</span>
+
+<span style = "background-color:#dfd">			TestFalse(TEXT("Reset clears pressed-only state"),</span>
+				FHorizonInteractTestAccessor::IsInteractPressed(InteractorComponent.Get()));
+<span style = "background-color:#dfd">			TestFalse(TEXT("Reset keeps started state clear"), InteractorComponent-&gt;IsInteractStarted());</span>
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(StartedInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), StartedInteractObject.Get());
+<span style = "background-color:#dfd">			FHorizonInteractTestAccessor::SetInteractionState(InteractorComponent.Get(), false, true);</span>
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;Reset();</span>
+
+<span style = "background-color:#dfd">			TestNull(TEXT("Reset clears the current interaction"), InteractorComponent-&gt;GetCurrentInteractObject());
+			TestEqual(</span>
+				TEXT("Reset clears registered candidates"),
+				FHorizonInteractTestAccessor::GetCandidateCount(InteractorComponent.Get()),
+				0);
+<span style = "background-color:#dfd">			TestFalse(TEXT("Reset keeps pressed state clear"),</span>
+				FHorizonInteractTestAccessor::IsInteractPressed(InteractorComponent.Get()));
+<span style = "background-color:#dfd">			TestFalse(TEXT("Reset clears started-only state"), InteractorComponent-&gt;IsInteractStarted());
+			TestEqual(TEXT("Reset remains callback-silent"), AbortCount, 0);</span>
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;RegisterInteractObjectComponent(RestartInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), RestartInteractObject.Get());
+<span style = "background-color:#dfd">			InteractorComponent-&gt;StartInteract(false);
+			TestEqual(TEXT("Interaction starts after reset"), StartedCount, 1);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Keeps abort and unregister callbacks exactly once under reentry", [this]()
+		{
+			TStrongObjectPtr&lt;UHorizonInteractorComponent&gt; InteractorComponent(</span>
+				NewObject&lt;UHorizonInteractorComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; InteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; OtherInteractObject(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			int32 AbortCount = 0;
+			int32 CurrentUnregisterCount = 0;
+			int32 OtherUnregisterCount = 0;
+			bool bReentered = false;
+			bool bAlternatedBackToCurrent = false;
+			bool bSawLegacyCallbackState = false;
+			TArray&lt;FString&gt; CallbackOrder;</span>
+
+<span style = "background-color:#dfd">			InteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;](AController*, AActor*, EHorizonInteractObjectAbortReason)
+<span style = "background-color:#dfd">				{
+					++AbortCount;
+					CallbackOrder.Add(TEXT("abort"));
+					bSawLegacyCallbackState =</span>
+						InteractorComponent-&gt;GetCurrentInteractObject() == InteractObject.Get() &amp;&amp;
+						FHorizonInteractTestAccessor::ContainsCandidate(
+							InteractorComponent.Get(), InteractObject.Get());
+<span style = "background-color:#dfd">					if (!bReentered)</span>
+					{
+<span style = "background-color:#dfd">						bReentered = true;
+						InteractorComponent-&gt;UnregisterInteractObjectComponent(OtherInteractObject.Get());
+						InteractorComponent-&gt;AbortInteract(nullptr);</span>
+					}
+<span style = "background-color:#dfd">				});
+			OtherInteractObject-&gt;OnInteractAbortedEventNative.AddLambda(</span>
+				[&amp;AbortCount](AController*, AActor*, EHorizonInteractObjectAbortReason)
+				{
+					++AbortCount;
+				});
+<span style = "background-color:#dfd">			InteractorComponent-&gt;OnInteractObjectUnregisteredEventNative.AddLambda(</span>
+				[&amp;](UHorizonInteractObjectComponent* UnregisteredObject)
+<span style = "background-color:#dfd">				{
+					if (UnregisteredObject == InteractObject.Get())</span>
+					{
+<span style = "background-color:#dfd">						++CurrentUnregisterCount;
+						CallbackOrder.Add(TEXT("unregister-current"));</span>
+					}
+<span style = "background-color:#dfd">					else if (UnregisteredObject == OtherInteractObject.Get())</span>
+					{
+<span style = "background-color:#dfd">						++OtherUnregisterCount;
+						CallbackOrder.Add(TEXT("unregister-other"));
+						if (!bAlternatedBackToCurrent)</span>
+						{
+<span style = "background-color:#dfd">							bAlternatedBackToCurrent = true;
+							InteractorComponent-&gt;UnregisterInteractObjectComponent(InteractObject.Get());</span>
+						}
+					}
+<span style = "background-color:#dfd">				});
+			InteractorComponent-&gt;RegisterInteractObjectComponent(InteractObject.Get());
+			InteractorComponent-&gt;RegisterInteractObjectComponent(OtherInteractObject.Get());
+			FHorizonInteractTestAccessor::SetCurrentInteractObject(</span>
+				InteractorComponent.Get(), InteractObject.Get());
+
+<span style = "background-color:#dfd">			InteractorComponent-&gt;UnregisterInteractObjectComponent(InteractObject.Get());</span>
+
+<span style = "background-color:#dfd">			TestEqual(TEXT("Abort callback fires once"), AbortCount, 1);
+			TestEqual(TEXT("Current unregister callback fires once"), CurrentUnregisterCount, 1);
+			TestEqual(TEXT("Nested unregister callback fires once"), OtherUnregisterCount, 1);
+			TestFalse(</span>
+				TEXT("Current candidate is removed after reentry"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), InteractObject.Get()));
+<span style = "background-color:#dfd">			TestFalse(</span>
+				TEXT("Nested candidate is removed after reentry"),
+				FHorizonInteractTestAccessor::ContainsCandidate(
+					InteractorComponent.Get(), OtherInteractObject.Get()));
+<span style = "background-color:#dfd">			TestTrue(TEXT("Abort callback retains the legacy current candidate view"), bSawLegacyCallbackState);
+			TestEqual(TEXT("Each callback appears exactly once"), CallbackOrder.Num(), 3);
+			if (CallbackOrder.Num() == 3)</span>
+			{
+<span style = "background-color:#dfd">				TestEqual(TEXT("First callback is abort"), CallbackOrder[0], FString(TEXT("abort")));
+				TestEqual(TEXT("Nested candidate unregisters during abort"), CallbackOrder[1], FString(TEXT("unregister-other")));
+				TestEqual(TEXT("Current candidate unregisters after abort"), CallbackOrder[2], FString(TEXT("unregister-current")));</span>
+			}
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Ranks direction before distance and distance within equal alignment", [this]()
+		{
+			FHorizonInteractSelectorTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Selector test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* Forward = Fixture.AddCandidate(FVector(5.0, 0.0, 0.0));</span>
+<span style = "background-color:#fdd">			UHorizonInteractObjectComponent* Angled = Fixture.AddCandidate(FVector(3.0, 4.0, 0.0));
+			UHorizonInteractObjectComponent* Side = Fixture.AddCandidate(FVector(0.0, 5.0, 0.0));
+			UHorizonInteractObjectComponent* NearForward = Fixture.AddCandidate(FVector(2.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* FarForward = Fixture.AddCandidate(FVector(10.0, 0.0, 0.0));</span>
+<span style = "background-color:#dfd">			const bool bCandidatesValid =</span>
+				IsValid(Forward) &amp;&amp; IsValid(Angled) &amp;&amp; IsValid(Side) &amp;&amp;
+				IsValid(NearForward) &amp;&amp; IsValid(FarForward);
+			TestTrue(TEXT("Direction-ranking candidates initialize"), bCandidatesValid);
+			if (!bCandidatesValid)
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt; Selector(</span>
+				NewObject&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; EqualDistanceCandidates = { Side, Angled, Forward };
+			TestEqual(</span>
+				TEXT("Most forward candidate wins at equal distance"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), EqualDistanceCandidates),
+				Forward);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Forward candidate sorts first"), EqualDistanceCandidates[0], Forward);
+			TestEqual(TEXT("Angled candidate sorts second"), EqualDistanceCandidates[1], Angled);
+			TestEqual(TEXT("Side candidate sorts third"), EqualDistanceCandidates[2], Side);</span>
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; EqualAlignmentCandidates = { FarForward, NearForward };
+			TestEqual(</span>
+				TEXT("Nearest candidate wins at equal alignment"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), EqualAlignmentCandidates),
+				NearForward);
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; DirectionPrimaryCandidates = { Angled, FarForward };
+			TestEqual(</span>
+				TEXT("Alignment remains primary over distance"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), DirectionPrimaryCandidates),
+				FarForward);
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Orders front side and behind candidates lexicographically", [this]()
+		{
+			FHorizonInteractSelectorTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Selector test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* Front = Fixture.AddCandidate(FVector(5.0, 0.0, 0.0));</span>
+<span style = "background-color:#fdd">			UHorizonInteractObjectComponent* Side = Fixture.AddCandidate(FVector(0.0, 5.0, 0.0));
+			UHorizonInteractObjectComponent* ShallowBehind = Fixture.AddCandidate(FVector(-3.0, 4.0, 0.0));
+			UHorizonInteractObjectComponent* DirectBehind = Fixture.AddCandidate(FVector(-5.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* NearDirectBehind = Fixture.AddCandidate(FVector(-2.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* FarDirectBehind = Fixture.AddCandidate(FVector(-10.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* FarShallowBehind = Fixture.AddCandidate(FVector(-3.0, 40.0, 0.0));</span>
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* NearDirectBack = Fixture.AddCandidate(FVector(-1.0, 0.0, 0.0));</span>
+<span style = "background-color:#fdd">			const bool bCandidatesValid =</span>
+				IsValid(Front) &amp;&amp; IsValid(Side) &amp;&amp; IsValid(ShallowBehind) &amp;&amp; IsValid(DirectBehind) &amp;&amp;
+				IsValid(NearDirectBehind) &amp;&amp; IsValid(FarDirectBehind) &amp;&amp;
+				IsValid(FarShallowBehind) &amp;&amp; IsValid(NearDirectBack);
+			TestTrue(TEXT("Behind-ranking candidates initialize"), bCandidatesValid);
+			if (!bCandidatesValid)
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt; Selector(</span>
+				NewObject&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt;(GetTransientPackage()));
+			TArray&lt;UHorizonInteractObjectComponent*&gt; DirectionCandidates =
+<span style = "background-color:#dfd">				{ DirectBehind, ShallowBehind, Side, Front };
+			Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), DirectionCandidates);
+			TestEqual(TEXT("Front candidate sorts before side"), DirectionCandidates[0], Front);
+			TestEqual(TEXT("Side candidate sorts before behind"), DirectionCandidates[1], Side);
+			TestEqual(TEXT("Shallow behind candidate sorts before direct behind"), DirectionCandidates[2], ShallowBehind);
+			TestEqual(TEXT("Direct behind candidate sorts last"), DirectionCandidates[3], DirectBehind);</span>
+
+			TArray&lt;UHorizonInteractObjectComponent*&gt; EqualBehindAlignment =
+<span style = "background-color:#dfd">				{ FarDirectBehind, NearDirectBehind };
+			TestEqual(</span>
+				TEXT("Nearest behind candidate wins at equal alignment"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), EqualBehindAlignment),
+				NearDirectBehind);
+
+			TArray&lt;UHorizonInteractObjectComponent*&gt; BehindDirectionPrimary =
+<span style = "background-color:#dfd">				{ NearDirectBack, FarShallowBehind };
+			TestEqual(</span>
+				TEXT("Behind alignment remains primary over distance"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), BehindDirectionPrimary),
+				FarShallowBehind);
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Preserves exact ties and defines zero-offset ranking", [this]()
+		{
+			FHorizonInteractSelectorTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Selector test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* TieA = Fixture.AddCandidate(FVector(3.0, 4.0, 0.0));</span>
+<span style = "background-color:#fdd">			UHorizonInteractObjectComponent* TieB = Fixture.AddCandidate(FVector(3.0, -4.0, 0.0));
+			UHorizonInteractObjectComponent* Forward = Fixture.AddCandidate(FVector(5.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* ZeroOffset = Fixture.AddCandidate(FVector::ZeroVector);
+			UHorizonInteractObjectComponent* Side = Fixture.AddCandidate(FVector(0.0, 5.0, 0.0));</span>
+<span style = "background-color:#dfd">			const bool bCandidatesValid =</span>
+				IsValid(TieA) &amp;&amp; IsValid(TieB) &amp;&amp; IsValid(Forward) &amp;&amp; IsValid(ZeroOffset) &amp;&amp; IsValid(Side);
+			TestTrue(TEXT("Tie-ranking candidates initialize"), bCandidatesValid);
+			if (!bCandidatesValid)
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt; Selector(</span>
+				NewObject&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; TieCandidates = { TieB, TieA };
+			TestEqual(</span>
+				TEXT("Exact tie preserves registration order"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), TieCandidates),
+				TieB);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Stable tie keeps the first candidate first"), TieCandidates[0], TieB);
+			TestEqual(TEXT("Stable tie keeps the second candidate second"), TieCandidates[1], TieA);</span>
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; ZeroOffsetCandidates = { Side, ZeroOffset, Forward };
+			Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), ZeroOffsetCandidates);
+			TestEqual(TEXT("Forward candidate sorts before neutral candidates"), ZeroOffsetCandidates[0], Forward);
+			TestEqual(TEXT("Zero offset is neutral and nearest"), ZeroOffsetCandidates[1], ZeroOffset);
+			TestEqual(TEXT("Side candidate follows zero offset"), ZeroOffsetCandidates[2], Side);
+		});</span>
+
+<span style = "background-color:#dfd">		It("Keeps invalid candidates stable after valid candidates", [this]()
+		{
+			FHorizonInteractSelectorTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Selector test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* ValidCandidate = Fixture.AddCandidate(FVector(5.0, 0.0, 0.0));</span>
+<span style = "background-color:#fdd">			TStrongObjectPtr&lt;UHorizonInteractObjectComponent&gt; OwnerlessCandidate(</span>
+				NewObject&lt;UHorizonInteractObjectComponent&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TestTrue(TEXT("Valid selector candidate initializes"), IsValid(ValidCandidate));</span>
+<span style = "background-color:#fdd">			if (!IsValid(ValidCandidate))</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt; Selector(</span>
+				NewObject&lt;UHorizonInteractObjectSelector_PreferNearestWithSameDirection&gt;(GetTransientPackage()));
+			TArray&lt;UHorizonInteractObjectComponent*&gt; MixedCandidates =
+<span style = "background-color:#dfd">				{ OwnerlessCandidate.Get(), nullptr, ValidCandidate };
+			TestEqual(</span>
+				TEXT("Valid candidate wins over invalid candidates"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), MixedCandidates),
+				ValidCandidate);
+<span style = "background-color:#dfd">			TestEqual(TEXT("Valid candidate sorts first"), MixedCandidates[0], ValidCandidate);
+			TestEqual(TEXT("Ownerless candidate remains before null"), MixedCandidates[1], OwnerlessCandidate.Get());
+			TestNull(TEXT("Null candidate remains last"), MixedCandidates[2]);</span>
+
+			TArray&lt;UHorizonInteractObjectComponent*&gt; AllInvalidCandidates =
+<span style = "background-color:#dfd">				{ nullptr, OwnerlessCandidate.Get() };
+			TestNull(</span>
+				TEXT("All-invalid candidates produce no selection"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), AllInvalidCandidates));
+<span style = "background-color:#dfd">			TestNull(TEXT("All-invalid order keeps null first"), AllInvalidCandidates[0]);
+			TestEqual(</span>
+				TEXT("All-invalid order keeps ownerless second"),
+				AllInvalidCandidates[1],
+				OwnerlessCandidate.Get());
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; EmptyCandidates;
+			TestNull(</span>
+				TEXT("Empty candidates produce no selection"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), EmptyCandidates));
+<span style = "background-color:#dfd">		});</span>
+
+<span style = "background-color:#dfd">		It("Keeps nearest-only same-direction selection isolated", [this]()
+		{
+			FHorizonInteractSelectorTestFixture Fixture;
+			const bool bInitialized = Fixture.Initialize(this);
+			TestTrue(TEXT("Selector test world initializes"), bInitialized);
+			if (!bInitialized)</span>
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			UHorizonInteractObjectComponent* NearFront = Fixture.AddCandidate(FVector(3.0, 4.0, 0.0));</span>
+<span style = "background-color:#fdd">			UHorizonInteractObjectComponent* FarForward = Fixture.AddCandidate(FVector(10.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* NearBehind = Fixture.AddCandidate(FVector(-1.0, 0.0, 0.0));
+			UHorizonInteractObjectComponent* FarBehind = Fixture.AddCandidate(FVector(-5.0, 0.0, 0.0));
+			const bool bCandidatesValid =</span>
+				IsValid(NearFront) &amp;&amp; IsValid(FarForward) &amp;&amp; IsValid(NearBehind) &amp;&amp; IsValid(FarBehind);
+			TestTrue(TEXT("Nearest-front candidates initialize"), bCandidatesValid);
+			if (!bCandidatesValid)
+			{
+				return;
+			}
+
+<span style = "background-color:#dfd">			TStrongObjectPtr&lt;UHorizonInteractObjectSelector_PreferNearestOnlySameDirection&gt; Selector(</span>
+				NewObject&lt;UHorizonInteractObjectSelector_PreferNearestOnlySameDirection&gt;(GetTransientPackage()));
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; FrontCandidates = { FarForward, NearFront };
+			TestEqual(</span>
+				TEXT("Nearest front candidate remains selected"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), FrontCandidates),
+				NearFront);
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; MixedDirectionCandidates = { NearBehind, NearFront };
+			TestEqual(</span>
+				TEXT("Behind candidate is skipped for a farther front candidate"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), MixedDirectionCandidates),
+				NearFront);
+
+<span style = "background-color:#dfd">			TArray&lt;UHorizonInteractObjectComponent*&gt; AllBehindCandidates = { FarBehind, NearBehind };
+			TestNull(</span>
+				TEXT("All-behind candidates remain unselected"),
+				Selector-&gt;GetInteractObject(Fixture.GetInteractorComponent(), AllBehindCandidates));
+<span style = "background-color:#dfd">		});</span>
+
+
+		
+<span style = "background-color:#dfd">		AfterEach([this]()</span>
+		{
+			
+		});
+
+
+<span style = "background-color:#dfd">	});
+}</span>
+
+
+
+#endif //WITH_DEV_AUTOMATION_TESTS</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="http[redacted-path]">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>

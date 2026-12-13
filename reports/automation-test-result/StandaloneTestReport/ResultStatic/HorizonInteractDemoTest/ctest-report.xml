@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Site BuildName="Windows" BuildStamp="0001.01.01-00.00.00" Generator="UE4_Automation_System" CompilerName="" CompilerVersion="" OSName="Windows" Hostname="DESKTOP-576FRHA" OSRelease="11" OSVersion="10.0.26200" OSPlatform="Windows" Is64Bits="1" VendorString="AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD" VendorID="AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD" FamilyID="" ModelID="" ProcessorCacheSize="" NumberOfLogicalCPU="32" NumberOfPhysicalCPU="" TotalVirtualMemory="" TotalPhysicalMemory="" LogicalProcessorsPerPhysical="" ProcessorClockFrequency="">
+<Site BuildName="Windows" BuildStamp="0001.01.01-00.00.00" Generator="UE4_Automation_System" CompilerName="" CompilerVersion="" OSName="Windows" Hostname="PC-TiffanyHo" OSRelease="10" OSVersion="10.0.19045" OSPlatform="Windows" Is64Bits="1" VendorString="Intel64 Family 6 Model 158 Stepping 9, GenuineIntel" VendorID="Intel64 Family 6 Model 158 Stepping 9, GenuineIntel" FamilyID="" ModelID="" ProcessorCacheSize="" NumberOfLogicalCPU="8" NumberOfPhysicalCPU="" TotalVirtualMemory="" TotalPhysicalMemory="" LogicalProcessorsPerPhysical="" ProcessorClockFrequency="">
   <Testing>
     <StartDateTime>0001.01.01-00.00.00</StartDateTime>
     <StartTestTime>0</StartTestTime>
@@ -7,15 +7,32 @@
     <EndTestTime>0</EndTestTime>
     <ElapsedMinutes>0.00</ElapsedMinutes>
     <TestList>
-      <Test>Plugin.HorizonInteract.HorizonInteractTest.HelloWorld</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment</Test>
+      <Test>Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress</Test>
+      <Test>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold</Test>
     </TestList>
     <Test Status="passed">
-      <Name>Plugin.HorizonInteract.HorizonInteractTest.HelloWorld</Name>
-      <Path>HelloWorld</Path>
-      <FullName>Plugin.HorizonInteract.HorizonInteractTest.HelloWorld</FullName>
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range</Name>
+      <Path>Aborts an active current candidate that leaves range</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range</FullName>
       <Results>
         <NamedMeasurement type="numeric/double" name="Execution Time">
-          <Value>0.005431599915027618</Value>
+          <Value>0.0523453988134861</Value>
         </NamedMeasurement>
         <NamedMeasurement type="text/string" name="Completion Status">
           <Value>passed</Value>
@@ -33,10 +50,503 @@
       <Labels />
       <Status>passed</Status>
       <CompletionStatus>passed</CompletionStatus>
-      <ExecutionTime>0.005431599915027618</ExecutionTime>
+      <ExecutionTime>0.0523453988134861</ExecutionTime>
       <Command>Unreal Automation</Command>
-      <StartTime>2026-06-18T00:37:20Z</StartTime>
-      <EndTime>2026-06-18T00:37:20Z</EndTime>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters</Name>
+      <Path>Aborts the current idle candidate exactly once when it unregisters</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018691901117563248</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018691901117563248</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start</Name>
+      <Path>Clears each interactor reset gate and permits a later start</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03657219931483269</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03657219931483269</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again</Name>
+      <Path>Clears object abort gates so interaction can start again</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.015234999358654022</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.015234999358654022</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry</Name>
+      <Path>Keeps abort and unregister callbacks exactly once under reentry</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.034613799303770065</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.034613799303770065</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates</Name>
+      <Path>Keeps invalid candidates stable after valid candidates</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.06858479976654053</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.06858479976654053</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated</Name>
+      <Path>Keeps nearest-only same-direction selection isolated</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.047256700694561005</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.047256700694561005</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters</Name>
+      <Path>Keeps the current interaction when a different candidate unregisters</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.016707900911569595</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.016707900911569595</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically</Name>
+      <Path>Orders front side and behind candidates lexicographically</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0331588014960289</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0331588014960289</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking</Name>
+      <Path>Preserves exact ties and defines zero-offset ranking</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03288419917225838</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03288419917225838</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment</Name>
+      <Path>Ranks direction before distance and distance within equal alignment</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0334136001765728</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0334136001765728</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding</Name>
+      <Path>Tracks, replaces, and clears its trigger binding</Path>
+      <FullName>Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.023670300841331482</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.023670300841331482</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration</Name>
+      <Path>Aborts release before start and honors reset versus preserve configuration</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.07562929391860962</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.07562929391860962</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once</Name>
+      <Path>Cleans both sides of an authority-owned local abort exactly once</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.07078740000724792</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.07078740000724792</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side</Name>
+      <Path>Finishes an authority-owned local interaction with one callback per side</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.08483059704303741</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.08483059704303741</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent</Name>
+      <Path>Keeps no-target and expired-target authority calls safe and callback-silent</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.052528299391269684</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.052528299391269684</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress</Name>
+      <Path>Starts once when a delayed tick crosses the boundary and clamps progress</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.04754500091075897</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.04754500091075897</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold</Name>
+      <Path>Ticks a delayed press below its start threshold</Path>
+      <FullName>Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.039060499519109726</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.039060499519109726</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-11-23T20:02:54Z</StartTime>
+      <EndTime>2026-11-23T20:02:54Z</EndTime>
     </Test>
   </Testing>
 </Site>
