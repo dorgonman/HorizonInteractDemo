@@ -1,3 +1,9 @@
+## Get it on Fab
+
+[Horizon Interact Plugin on Fab](https://www.fab.com/ru/listings/8c704b1f-56f9-4a87-b171-cbb0d33adc97) — USD 24.99 (price checked 2026-12-13; see the Fab page for current pricing and licensing).
+
+Try before you buy: this demo project plus the free NuGet editor build ([nuget.org/packages/HorizonInteractDemo](https://www.nuget.org/packages/HorizonInteractDemo/)) let you run the packaged demo before purchase. See "How to Run Demo Project before purchase" below.
+
 [Marketplace](https://www.unrealengine.com/marketplace/en-US/product/horizon-interact-plugin) 
 
 [![Build Status](https://dev.azure.com/hsgame/UEHorizonPlugin/_apis/build/status/HorizonInteract/HorizonInteractDemo-Shipping-CI?repoName=HorizonInteractDemo&branchName=main)](https://dev.azure.com/hsgame/UEHorizonPlugin/_build/latest?definitionId=51&repoName=HorizonInteractDemo&branchName=main)

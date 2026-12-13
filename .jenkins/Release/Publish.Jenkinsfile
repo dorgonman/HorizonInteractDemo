@@ -1,8 +1,99 @@
 // .jenkins/Release/Publish.Jenkinsfile — release publish entrypoint.
 // Consumes upstream artifacts, syncs public GitHub mirror, publishes NuGet,
 // and builds/publishes the public GitHub Pages site.
+// Non-UI consumers must supply an explicit generic release profile; a CNAME
+// override alone fails closed in the shared library (ReleaseProfileResolver).
 @Library('kano-jenkins-unreal-pipeline-library') _
 
 unrealReleaseDeployPipeline(
-  githubPagesCname: 'ue-horizoninteractplugin.kanohorizonia.com'
+  releaseProfile: [
+    name: 'generic',
+    projectName: 'HorizonInteractDemo',
+    upstreamJob: 'HorizonPlugin/HorizonInteractDemo/Build/Development',
+    ugsBuildJob: 'HorizonPlugin/HorizonInteractDemo/Build/UGSBuild',
+    defaults: [
+      UPSTREAM_JOB_TYPE: 'Development',
+      MARKETPLACE_UPLOAD_ACTION: 'DRY_RUN',
+      GITHUB_RELEASE_ACTION: 'SKIP',
+      bUseSpecificUpstreamBuild: false,
+      UPSTREAM_BUILD_NUMBER: '',
+      NUGET_FEED_URL: 'https://api.nuget.org/v3/index.json',
+      NUGET_CREDENTIAL_ID: 'NUGET_ORG_API_KEY',
+      bDeployNuGetPackage: true,
+      bPublishGitHubPages: true,
+      bSyncToGitHub: true,
+      bCreateGitHubRelease: false,
+      bGitHubReleaseNotesOnly: true,
+      bStageMarketplacePluginPackage: true,
+      bUploadMarketplacePluginPackage: false,
+      bMarketplacePluginUploadDryRun: true,
+      bConfirmMarketplacePluginUpload: false,
+      MARKETPLACE_PLUGIN_NAME: 'HorizonInteract',
+      MARKETPLACE_RCLONE_REMOTE: '',
+      MARKETPLACE_RCLONE_BASE_FOLDER: '',
+      MARKETPLACE_RCLONE_NODE_LABEL: '',
+      RELEASE_VERSION: '',
+      RELEASE_TAG: '',
+      EXPECTED_UNREAL_ENGINE_VERSION: '5.9.0',
+      RELEASE_NOTES_FILE: 'docs/releases/5.9.0.md',
+      GITHUB_RELEASE_REPOSITORY: 'dorgonman/HorizonInteractDemo',
+      GITHUB_RELEASE_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      bReleaseDraft: true,
+      bReleasePrerelease: false,
+      bForceUpdateReleaseTag: false,
+      bReplaceExistingGitHubRelease: false,
+      PUBLIC_RELEASE_ASSET_SUFFIXES: '.tar,.tar.gz,.tgz,.zip,.nupkg,.msi,.pkg,.dmg',
+      GITHUB_SYNC_REPO_URL: 'https://github.com/dorgonman/HorizonInteractDemo.git',
+      GITHUB_SYNC_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      GITHUB_PAGES_REPO_URL: 'https://github.com/dorgonman/HorizonInteractDemo.git',
+      QUARTZ_REPO_URL: 'https://github.com/jackyzha0/quartz.git',
+      QUARTZ_VERSION: 'v4.4.0',
+      GITHUB_PAGES_BRANCH: 'gh-pages',
+      GITHUB_PAGES_CNAME: 'ue-horizoninteractplugin.kanohorizonia.com',
+      GITHUB_PAGES_SITE_DIR: '.',
+      GITHUB_PAGES_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+    ],
+    site: [
+      reportDirName: 'automation-test-result',
+      resultStaticFolder: 'HorizonInteractDemoTest',
+      title: 'HorizonInteractDemo Technical Release',
+      heading: 'HorizonInteractDemo Technical Release',
+      description: 'HorizonInteract is a customizable interaction system for Unreal Engine with trigger shapes, hint widgets, selectors, and network-aware interact RPCs.',
+      packageUrl: 'https://www.nuget.org/packages/HorizonInteractDemo/',
+      repoUrl: 'https://github.com/dorgonman/HorizonInteractDemo',
+      engineVersion: '5.9',
+      featuresColumnHeading: 'What this demo validates',
+      packageLinkDescription: 'Public package feed for the demo release.',
+      features: [
+        [
+          area: 'Trigger shapes',
+          description: 'AHorizonInteractCharacter and AHorizonInteractObject variants for Sphere, Box, and Capsule triggers.',
+        ],
+        [
+          area: 'Interaction callbacks',
+          description: 'OnInteractStarted, OnInteractTickStarted, OnInteractTick, OnInteractFinished, OnInteractAborted, and hint-visibility events.',
+        ],
+        [
+          area: 'Hold-to-interact',
+          description: 'InteractStartDelay supports press-and-hold interactions such as holding for 2 seconds to open a door.',
+        ],
+        [
+          area: 'Target selectors',
+          description: 'PreferNearest, PreferNearestWithSameDirection, PreferNearestOnlySameDirection, and UnderCursor selector implementations.',
+        ],
+        [
+          area: 'Network support',
+          description: 'InteractPressed/InteractReleased server RPCs with local prediction for listen/dedicated server games.',
+        ],
+      ],
+      integrationCode: 'PublicDependencyModuleNames.AddRange(new string[] { "HorizonInteract" });',
+      integrationHint: 'Add HorizonInteractorComponent to your pawn, create interact objects from the Sphere/Box/Capsule trigger classes, and set up collision profiles; see the README quick start.',
+      reportPublicBaseUrl: 'https://ue-horizoninteractplugin.kanohorizonia.com',
+      quartzPageTitle: 'HorizonInteractDemo Release',
+      quartzBaseUrl: 'dorgonman.github.io/HorizonInteractDemo',
+      pagesCommitAuthorName: 'Kano Horizon CI',
+      pagesCommitAuthorEmail: 'ci@horizon-studio.net',
+      pagesCommitMessage: 'docs: publish HorizonInteractDemo release reports',
+    ],
+  ]
 )
