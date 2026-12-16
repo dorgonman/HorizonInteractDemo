@@ -24,7 +24,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
   
 ----------------------------------------------
               HorizonInteract
-                 5.9.0
+                 5.9.1
          http://dorgon.horizon-studio.net
           	dorgonman@hotmail.com
 ----------------------------------------------
@@ -215,6 +215,22 @@ email: dorgonman@hotmail.com
 -----------------------
  Version History
 -----------------------
+
+*5.9.1
+
+  Update to 5.9.1
+
+  Prune collected interaction targets and harden delayed callbacks against abort and reentrancy (HID-BUG-0005/0006/0007).
+
+  Added deterministic boundary regression coverage (HID-TSK-0007).
+
+  See docs/releases/5.9.1.md for details.
+
+*5.9.0
+
+  Update to 5.9.0
+
+  See docs/releases/5.9.0.md for details.
 
 *5.8.0
 
