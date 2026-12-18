@@ -52,29 +52,44 @@ void UHorizonInteractObjectComponent::TickComponent(float DeltaTime, enum ELevel
 <span style = "background-color:#dfd">	if (!bInteractStarted &amp;&amp; bEnableInteractStartDelay &amp;&amp; bInteractPressed)</span>
 	{
 <span style = "background-color:#dfd">		bool bIsInteractStarted = false;
-		CurrentInteractStartDelayDuration += DeltaTime;
-		for (auto&amp; controllerWeakPtr : InteractorControllers)</span>
+		CurrentInteractStartDelayDuration += DeltaTime;</span>
+		// Public callbacks can finish or release and remove pending controllers.
+<span style = "background-color:#dfd">		const auto TickingControllers = InteractorControllers;
+		for (const auto&amp; controllerWeakPtr : TickingControllers)</span>
 		{
-<span style = "background-color:#dfd">			if (controllerWeakPtr.IsValid())</span>
+<span style = "background-color:#dfd">			if (controllerWeakPtr.IsValid() &amp;&amp; InteractorControllers.Contains(controllerWeakPtr))</span>
 			{
 				
 <span style = "background-color:#dfd">				OnInteractTickEvent.Broadcast(controllerWeakPtr.Get(), DeltaTime);
-				OnInteractTickEventNative.Broadcast(controllerWeakPtr.Get(), DeltaTime);
-				FHorizonInteractDelegates::OnInteractTickEventNative.Broadcast(this, controllerWeakPtr.Get(), DeltaTime);
+				if (!controllerWeakPtr.IsValid() || !InteractorControllers.Contains(controllerWeakPtr))</span>
+				{
+					continue;
+				}
+<span style = "background-color:#dfd">				OnInteractTickEventNative.Broadcast(controllerWeakPtr.Get(), DeltaTime);
+				if (!controllerWeakPtr.IsValid() || !InteractorControllers.Contains(controllerWeakPtr))</span>
+				{
+					continue;
+				}
+<span style = "background-color:#dfd">				FHorizonInteractDelegates::OnInteractTickEventNative.Broadcast(this, controllerWeakPtr.Get(), DeltaTime);
 				if (CurrentInteractStartDelayDuration &gt;= InteractStartDelayDuration)</span>
 				{
 					bIsInteractStarted = true;
 				}
 			}
 		}
-<span style = "background-color:#dfd">		if (bIsInteractStarted)</span>
+		if (bIsInteractStarted &amp;&amp; !bInteractStarted &amp;&amp; bEnableInteractStartDelay &amp;&amp; bInteractPressed
+<span style = "background-color:#dfd">			&amp;&amp; CurrentInteractStartDelayDuration &gt;= InteractStartDelayDuration)</span>
 		{
-<span style = "background-color:#dfd">			for (auto&amp; controllerWeakPtr : InteractorControllers)</span>
+<span style = "background-color:#dfd">			const auto StartingControllers = InteractorControllers;
+			for (const auto&amp; controllerWeakPtr : StartingControllers)</span>
 			{
-<span style = "background-color:#dfd">				OnInteractStarted(controllerWeakPtr.Get());</span>
+<span style = "background-color:#dfd">				if (controllerWeakPtr.IsValid() &amp;&amp; InteractorControllers.Contains(controllerWeakPtr))</span>
+				{
+<span style = "background-color:#dfd">					OnInteractStarted(controllerWeakPtr.Get());</span>
+				}
 			}
-		}
-	}
+<span style = "background-color:#dfd">		}
+	}</span>
 	else
 	{
 <span style = "background-color:#dfd">		SetComponentTickEnabled(false);</span>
@@ -158,8 +173,8 @@ void UHorizonInteractObjectComponent::OnInteractReleased(AController* InInteract
 <span style = "background-color:#dfd">					ResetState();</span>
 
 				}
-<span style = "background-color:#dfd">				InteractorControllers.Remove(InInteractorController);
-				if (!bInteractStarted)</span>
+<span style = "background-color:#dfd">				const int32 RemovedControllers = InteractorControllers.Remove(InInteractorController);
+				if (!bInteractStarted &amp;&amp; RemovedControllers &gt; 0)</span>
 				{
 <span style = "background-color:#dfd">					OnInteractAborted(InInteractorController, GetOwner(), EHorizonInteractObjectAbortReason::StartDelayReleaseAborted);</span>
 				}
@@ -197,8 +212,8 @@ void UHorizonInteractObjectComponent::OnInteractStarted(AController* InInteracto
 <span style = "background-color:#dfd">		SetHintWidgetVisibility(InInteractorController, false);
 		SetComponentTickEnabled(false);</span>
 
-<span style = "background-color:#dfd">		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);</span>
-<span style = "background-color:#fdd">		if(pInteractorComponent)</span>
+<span style = "background-color:#dfd">		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);
+		if(pInteractorComponent)</span>
 		{
 <span style = "background-color:#dfd">			pInteractorComponent-&gt;OnInteractStarted(InInteractorController, this);</span>
 		}
@@ -255,8 +270,8 @@ void UHorizonInteractObjectComponent::OnInteractFinished(AController* InInteract
 	//if (InInteractorController)
 	{
 <span style = "background-color:#dfd">		InteractorControllers.Remove(InInteractorController);
-		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);</span>
-<span style = "background-color:#fdd">		if (pInteractorComponent)</span>
+		auto pInteractorComponent = UHorizonInteractLibrary::GetInteractorComponent(InInteractorController);
+		if (pInteractorComponent)</span>
 		{
 <span style = "background-color:#dfd">			pInteractorComponent-&gt;OnInteractFinished(InInteractorController, this);</span>
 		}
@@ -327,7 +342,7 @@ float UHorizonInteractObjectComponent::GetCurrentInteractStartProgress()
 
 
 const TArray&lt;TWeakObjectPtr&lt;AController&gt;&gt; UHorizonInteractObjectComponent::GetInteractors() const
-<span style = "background-color:#fdd">{
+<span style = "background-color:#dfd">{
 	return InteractorControllers;
 }</span>
 

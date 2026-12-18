@@ -406,7 +406,17 @@ UHorizonInteractObjectComponent* UHorizonInteractorComponent::GetCurrentInteract
 
 UHorizonInteractObjectComponent* UHorizonInteractorComponent::GetInteractObject()
 <span style = "background-color:#dfd">{</span>
-	UHorizonInteractObjectComponent* pResult = nullptr;;
+	// Destroyed actors can leave collected entries in the registration arrays.
+<span style = "background-color:#dfd">	InteractObjectComponents.RemoveAll([](const UHorizonInteractObjectComponent* Component)</span>
+	{
+		return !IsValid(Component) || !IsValid(Component-&gt;GetOwner());
+	});
+<span style = "background-color:#dfd">	InteractObjectActors.RemoveAll([](const AActor* Actor)</span>
+	{
+		return !IsValid(Actor);
+	});
+
+<span style = "background-color:#dfd">	UHorizonInteractObjectComponent* pResult = nullptr;</span>
 
 <span style = "background-color:#dfd">	if (SelectorClass)</span>
 	{
@@ -416,7 +426,7 @@ UHorizonInteractObjectComponent* UHorizonInteractorComponent::GetInteractObject(
 <span style = "background-color:#dfd">			pResult = pSelector-&gt;GetInteractObject(this, InteractObjectComponents);</span>
 		}
 	}
-	return pResult;
+<span style = "background-color:#fdd">	return pResult;</span>
 <span style = "background-color:#dfd">}</span>
 
 

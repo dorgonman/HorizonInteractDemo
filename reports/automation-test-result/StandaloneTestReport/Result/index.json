@@ -15,13 +15,13 @@
 			"appInstanceLog": ""
 		}
 	],
-	"reportCreatedOn": "2026.11.23-20.02.42",
-	"succeeded": 18,
+	"reportCreatedOn": "2026.12.17-17.56.12",
+	"succeeded": 26,
 	"succeededWithWarnings": 0,
 	"failed": 0,
 	"notRun": 0,
 	"inProcess": 0,
-	"totalDuration": 0.7835156321525574,
+	"totalDuration": 3.3860416412353516,
 	"comparisonExported": false,
 	"comparisonExportDirectory": "[redacted-path]",
 	"tests": [
@@ -31,10 +31,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.0523453988134861,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.081734798848629,
+			"dateTime": "2026.12.17-17.56.07",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -46,10 +46,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.018691901117563248,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.04260459914803505,
+			"dateTime": "2026.12.17-17.56.08",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -61,10 +61,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.03657219931483269,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.056384600698947906,
+			"dateTime": "2026.12.17-17.56.08",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -76,10 +76,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.015234999358654022,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.026321101933717728,
+			"dateTime": "2026.12.17-17.56.08",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -91,10 +91,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.034613799303770065,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.061784401535987854,
+			"dateTime": "2026.12.17-17.56.08",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -106,10 +106,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.06858479976654053,
-			"dateTime": "2026.11.23-20.02.41",
+			"duration": 0.8629329204559326,
+			"dateTime": "2026.12.17-17.56.08",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -121,10 +121,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.047256700694561005,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.8382381200790405,
+			"dateTime": "2026.12.17-17.56.09",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -136,10 +136,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.016707900911569595,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.04096909984946251,
+			"dateTime": "2026.12.17-17.56.10",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -151,10 +151,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.0331588014960289,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.06024019792675972,
+			"dateTime": "2026.12.17-17.56.10",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -166,10 +166,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.03288419917225838,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.052059199661016464,
+			"dateTime": "2026.12.17-17.56.10",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -181,10 +181,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.0334136001765728,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.04917040094733238,
+			"dateTime": "2026.12.17-17.56.10",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -196,10 +196,100 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.023670300841331482,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.046390701085329056,
+			"dateTime": "2026.12.17-17.56.10",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Prefers a controller-owned interactor over the possessed Pawn",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Prefers a controller-owned interactor over the possessed Pawn",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.052940599620342255,
+			"dateTime": "2026.12.17-17.56.10",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Recovers after a pending delayed target is destroyed and collected",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Recovers after a pending delayed target is destroyed and collected",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.2290433943271637,
+			"dateTime": "2026.12.17-17.56.10",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Removes a selected destroyed target across world tick and GC",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Removes a selected destroyed target across world tick and GC",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.05953269824385643,
+			"dateTime": "2026.12.17-17.56.11",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Resolves a possessed Pawn-owned interactor through public lookup",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Resolves a possessed Pawn-owned interactor through public lookup",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.041132502257823944,
+			"dateTime": "2026.12.17-17.56.11",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Returns no controller or interactor for invalid ownership",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Returns no controller or interactor for invalid ownership",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.03688549995422363,
+			"dateTime": "2026.12.17-17.56.11",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Starts at the exact delay threshold and never starts twice",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Starts at the exact delay threshold and never starts twice",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.060398001223802567,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -211,10 +301,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.07562929391860962,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.06859040260314941,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -226,10 +316,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.07078740000724792,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.07855820655822754,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -241,10 +331,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.08483059704303741,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.0838347002863884,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -256,10 +346,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.052528299391269684,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.07507939636707306,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -271,10 +361,10 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.04754500091075897,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.07102839648723602,
+			"dateTime": "2026.12.17-17.56.11",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,
@@ -286,10 +376,40 @@
 			"tags": [],
 			"state": "Success",
 			"deviceInstance": [
-				"887A0FE2444E57CFE1DCE4A260D8EDC5"
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
 			],
-			"duration": 0.039060499519109726,
-			"dateTime": "2026.11.23-20.02.42",
+			"duration": 0.07630939781665802,
+			"dateTime": "2026.12.17-17.56.12",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Finishes a delayed interaction without a release abort",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions.Finishes a delayed interaction without a release abort",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.08034110069274902,
+			"dateTime": "2026.12.17-17.56.12",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Handles synchronous finish and release during delayed callbacks",
+			"fullTestPath": "Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions.Handles synchronous finish and release during delayed callbacks",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"5E8A21E444DCEC27C6AEEFAD0D12A448"
+			],
+			"duration": 0.15353670716285706,
+			"dateTime": "2026.12.17-17.56.12",
 			"entries": [],
 			"warnings": 0,
 			"errors": 0,

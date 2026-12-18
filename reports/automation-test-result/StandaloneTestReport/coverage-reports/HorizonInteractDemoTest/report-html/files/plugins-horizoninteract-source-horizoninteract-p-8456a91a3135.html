@@ -304,7 +304,7 @@ tbody tr:hover td {
         <h1>HorizonInteractorComponent.cpp</h1>
         <p>Plugins/HorizonInteract/Source/HorizonInteract/Private/Component/HorizonInteractorComponent.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
       </div>
-      <div class="chip-row"><span class="chip">Line: 77.23%</span></div>
+      <div class="chip-row"><span class="chip">Line: 77.18%</span></div>
     </header>
     
 <nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizoninteract-source-horizoninteract-945a560a2e6b.html">Plugins/HorizonInteract/Source/HorizonInteract</a><span class="sep">/</span><span>HorizonInteractorComponent.cpp</span></nav>
@@ -313,7 +313,7 @@ tbody tr:hover td {
   <h2>File overview</h2>
   <div class="card-grid">
     <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonInteract/Source/HorizonInteract</div></div>
-    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">77.23%</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-warn">77.18%</div></div>
     
   </div>
 </section>
@@ -2311,339 +2311,389 @@ tbody tr:hover td {
   <td>398</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	UHorizonInteractObjectComponent* pResult = nullptr;;</pre></td>
-</tr><tr class="source-neutral">
-  <td>399</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	// Destroyed actors can leave collected entries in the registration arrays.</pre></td>
 </tr><tr class="source-covered">
-  <td>400</td>
+  <td>399</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	if (SelectorClass)</pre></td>
+  <td><pre>	InteractObjectComponents.RemoveAll([](const UHorizonInteractObjectComponent* Component)</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
 </tr><tr class="source-neutral">
   <td>401</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-covered">
-  <td>402</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		auto pSelector = SelectorClass-&gt;GetDefaultObject&lt;UHorizonInteractObjectSelector&gt;();</pre></td>
+  <td><pre>		return !IsValid(Component) || !IsValid(Component-&gt;GetOwner());</pre></td>
 </tr><tr class="source-neutral">
-  <td>403</td>
+  <td>402</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		if (pSelector)</pre></td>
+  <td><pre>	});</pre></td>
+</tr><tr class="source-covered">
+  <td>403</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	InteractObjectActors.RemoveAll([](const AActor* Actor)</pre></td>
 </tr><tr class="source-neutral">
   <td>404</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
   <td>405</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>			pResult = pSelector-&gt;GetInteractObject(this, InteractObjectComponents);</pre></td>
+  <td><pre>		return !IsValid(Actor);</pre></td>
 </tr><tr class="source-neutral">
   <td>406</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>		}</pre></td>
+  <td><pre>	});</pre></td>
 </tr><tr class="source-neutral">
   <td>407</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>408</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	return pResult;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-covered">
-  <td>409</td>
+  <td>408</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
+  <td><pre>	UHorizonInteractObjectComponent* pResult = nullptr;</pre></td>
 </tr><tr class="source-neutral">
-  <td>410</td>
+  <td>409</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>410</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (SelectorClass)</pre></td>
 </tr><tr class="source-neutral">
   <td>411</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	{</pre></td>
+</tr><tr class="source-covered">
   <td>412</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>		auto pSelector = SelectorClass-&gt;GetDefaultObject&lt;UHorizonInteractObjectSelector&gt;();</pre></td>
 </tr><tr class="source-neutral">
   <td>413</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonInteractorComponent::SetComponentTickEnabled(bool bEnabled)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>		if (pSelector)</pre></td>
+</tr><tr class="source-neutral">
   <td>414</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
+  <td><pre>		{</pre></td>
 </tr><tr class="source-covered">
   <td>415</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	Super::SetComponentTickEnabled(bEnabled);</pre></td>
+  <td><pre>			pResult = pSelector-&gt;GetInteractObject(this, InteractObjectComponents);</pre></td>
 </tr><tr class="source-neutral">
   <td>416</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
+  <td><pre>		}</pre></td>
 </tr><tr class="source-neutral">
   <td>417</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	}</pre></td>
+</tr><tr class="source-uncovered">
   <td>418</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">0</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonInteractorComponent::OnInteractStarted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)</pre></td>
+  <td><pre>	return pResult;</pre></td>
 </tr><tr class="source-covered">
   <td>419</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
   <td>420</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractStarted)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>421</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	SetComponentTickEnabled(false);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>422</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	bInteractStarted = true;</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>423</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>void UHorizonInteractorComponent::SetComponentTickEnabled(bool bEnabled)</pre></td>
 </tr><tr class="source-covered">
   <td>424</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectStartedEvent.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-covered">
   <td>425</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectStartedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	Super::SetComponentTickEnabled(bEnabled);</pre></td>
+</tr><tr class="source-neutral">
   <td>426</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FHorizonInteractDelegates::OnInteractObjectStartedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);</pre></td>
-</tr><tr class="source-covered">
-  <td>427</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
 </tr><tr class="source-neutral">
   <td>428</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>void UHorizonInteractorComponent::OnInteractStarted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)</pre></td>
+</tr><tr class="source-covered">
   <td>429</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonInteractorComponent::OnInteractFinished(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-covered">
   <td>430</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
+  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractStarted)</pre></td>
 </tr><tr class="source-covered">
   <td>431</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractFinished)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	SetComponentTickEnabled(false);</pre></td>
+</tr><tr class="source-neutral">
   <td>432</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	SetComponentTickEnabled(true);</pre></td>
-</tr><tr class="source-covered">
+  <td><pre>	bInteractStarted = true;</pre></td>
+</tr><tr class="source-neutral">
   <td>433</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectFinishedEvent.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
+  <td><pre></pre></td>
 </tr><tr class="source-covered">
   <td>434</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectFinishedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
+  <td><pre>	OnInteractObjectStartedEvent.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
 </tr><tr class="source-covered">
   <td>435</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	FHorizonInteractDelegates::OnInteractObjectFinishedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);</pre></td>
+  <td><pre>	OnInteractObjectStartedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
 </tr><tr class="source-covered">
   <td>436</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>}</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	FHorizonInteractDelegates::OnInteractObjectStartedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);</pre></td>
+</tr><tr class="source-covered">
   <td>437</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
   <td>438</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>void UHorizonInteractorComponent::OnInteractAborted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason)</pre></td>
-</tr><tr class="source-covered">
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
   <td>439</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>{</pre></td>
+  <td><pre>void UHorizonInteractorComponent::OnInteractFinished(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent)</pre></td>
 </tr><tr class="source-covered">
   <td>440</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractAborted)</pre></td>
+  <td><pre>{</pre></td>
 </tr><tr class="source-covered">
   <td>441</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	bInteractStarted = false;</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractFinished)</pre></td>
+</tr><tr class="source-covered">
   <td>442</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	bInteractPressed = false;</pre></td>
+  <td><pre>	SetComponentTickEnabled(true);</pre></td>
 </tr><tr class="source-covered">
   <td>443</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	SetComponentTickEnabled(true);</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	OnInteractObjectFinishedEvent.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
+</tr><tr class="source-covered">
   <td>444</td>
-  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre></pre></td>
+  <td><pre>	OnInteractObjectFinishedEventNative.Broadcast(InInteractorController, InInteractObjectComponent);</pre></td>
 </tr><tr class="source-covered">
   <td>445</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectAbortedEvent.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
+  <td><pre>	FHorizonInteractDelegates::OnInteractObjectFinishedEventNative.Broadcast(this, InInteractorController, InInteractObjectComponent);</pre></td>
 </tr><tr class="source-covered">
   <td>446</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	OnInteractObjectAbortedEventNative.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
-</tr><tr class="source-covered">
-  <td>447</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	FHorizonInteractDelegates::OnInteractObjectAbortedEventNative.Broadcast(this, InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
-</tr><tr class="source-covered">
-  <td>448</td>
-  <td class="blame-cell no-blame">1</td>
-  <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
-  <td>449</td>
+  <td>447</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>
 </tr><tr class="source-neutral">
-  <td>450</td>
+  <td>448</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>AController* UHorizonInteractorComponent::GetOwningController()</pre></td>
+  <td><pre>void UHorizonInteractorComponent::OnInteractAborted(AController* InInteractorController, UHorizonInteractObjectComponent* InInteractObjectComponent, AActor* InAbortedBy, EHorizonInteractObjectAbortReason InAbortReason)</pre></td>
 </tr><tr class="source-covered">
-  <td>451</td>
+  <td>449</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>{</pre></td>
 </tr><tr class="source-covered">
+  <td>450</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractorComponent, OnInteractAborted)</pre></td>
+</tr><tr class="source-covered">
+  <td>451</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bInteractStarted = false;</pre></td>
+</tr><tr class="source-neutral">
   <td>452</td>
-  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	if (bShouldCacheOwningController)</pre></td>
-</tr><tr class="source-neutral">
+  <td><pre>	bInteractPressed = false;</pre></td>
+</tr><tr class="source-covered">
   <td>453</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>454</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		if (!ControllerWeakPtr.IsValid())</pre></td>
-</tr><tr class="source-neutral">
-  <td>455</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		{</pre></td>
-</tr><tr class="source-uncovered">
-  <td>456</td>
-  <td class="blame-cell no-blame">0</td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>			ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);</pre></td>
-</tr><tr class="source-neutral">
-  <td>457</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		}</pre></td>
-</tr><tr class="source-neutral">
-  <td>458</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-neutral">
-  <td>459</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	else</pre></td>
-</tr><tr class="source-neutral">
-  <td>460</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	{</pre></td>
-</tr><tr class="source-neutral">
-  <td>461</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>		ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);</pre></td>
-</tr><tr class="source-neutral">
-  <td>462</td>
-  <td class="blame-cell no-blame"></td>
-  <td class="blame-cell blame">—</td>
-  <td><pre>	}</pre></td>
-</tr><tr class="source-covered">
-  <td>463</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
-  <td><pre>	return ControllerWeakPtr.Get();</pre></td>
+  <td><pre>	SetComponentTickEnabled(true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
 </tr><tr class="source-covered">
-  <td>464</td>
+  <td>455</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	OnInteractObjectAbortedEvent.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
+</tr><tr class="source-covered">
+  <td>456</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	OnInteractObjectAbortedEventNative.Broadcast(InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
+</tr><tr class="source-covered">
+  <td>457</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FHorizonInteractDelegates::OnInteractObjectAbortedEventNative.Broadcast(this, InInteractorController, InAbortedBy, InAbortReason, InInteractObjectComponent);</pre></td>
+</tr><tr class="source-covered">
+  <td>458</td>
   <td class="blame-cell no-blame">1</td>
   <td class="blame-cell blame">—</td>
   <td><pre>}</pre></td>
 </tr><tr class="source-neutral">
+  <td>459</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>460</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>AController* UHorizonInteractorComponent::GetOwningController()</pre></td>
+</tr><tr class="source-covered">
+  <td>461</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>462</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (bShouldCacheOwningController)</pre></td>
+</tr><tr class="source-neutral">
+  <td>463</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>464</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!ControllerWeakPtr.IsValid())</pre></td>
+</tr><tr class="source-neutral">
   <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>466</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>468</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	else</pre></td>
+</tr><tr class="source-neutral">
+  <td>470</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>471</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ControllerWeakPtr = UHorizonInteractLibrary::GetController(this);</pre></td>
+</tr><tr class="source-neutral">
+  <td>472</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-covered">
+  <td>473</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return ControllerWeakPtr.Get();</pre></td>
+</tr><tr class="source-covered">
+  <td>474</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
   <td class="blame-cell no-blame"></td>
   <td class="blame-cell blame">—</td>
   <td><pre></pre></td>

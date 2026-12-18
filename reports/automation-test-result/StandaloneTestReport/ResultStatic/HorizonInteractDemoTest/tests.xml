@@ -1,21 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuite name="Unreal Automation" tests="18" failures="0" errors="0" skipped="0" time="0.783516">
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range" time="0.052345" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters" time="0.018692" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start" time="0.036572" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again" time="0.015235" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry" time="0.034614" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates" time="0.068585" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated" time="0.047257" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters" time="0.016708" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically" time="0.033159" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking" time="0.032884" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment" time="0.033414" />
-  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding" time="0.023670" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration" time="0.075629" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once" time="0.070787" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side" time="0.084831" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent" time="0.052528" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress" time="0.047545" />
-  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold" time="0.039060" />
+<testsuite name="Unreal Automation" tests="26" failures="0" errors="0" skipped="0" time="3.386041">
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts an active current candidate that leaves range" time="0.081735" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Aborts the current idle candidate exactly once when it unregisters" time="0.042605" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears each interactor reset gate and permits a later start" time="0.056385" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Clears object abort gates so interaction can start again" time="0.026321" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps abort and unregister callbacks exactly once under reentry" time="0.061784" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps invalid candidates stable after valid candidates" time="0.862933" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps nearest-only same-direction selection isolated" time="0.838238" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Keeps the current interaction when a different candidate unregisters" time="0.040969" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Orders front side and behind candidates lexicographically" time="0.060240" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Preserves exact ties and defines zero-offset ranking" time="0.052059" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Ranks direction before distance and distance within equal alignment" time="0.049170" />
+  <testcase classname="Plugin.HorizonInteract.HorizonInteractTest" name="Plugin.HorizonInteract.HorizonInteractTest.Tracks, replaces, and clears its trigger binding" time="0.046391" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Prefers a controller-owned interactor over the possessed Pawn" time="0.052941" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Recovers after a pending delayed target is destroyed and collected" time="0.229043" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Removes a selected destroyed target across world tick and GC" time="0.059533" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Resolves a possessed Pawn-owned interactor through public lookup" time="0.041133" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Returns no controller or interactor for invalid ownership" time="0.036885" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Boundary follow-up" name="Plugin.HorizonInteract.Lifecycle.Boundary follow-up.Starts at the exact delay threshold and never starts twice" time="0.060398" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Aborts release before start and honors reset versus preserve configuration" time="0.068590" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Cleans both sides of an authority-owned local abort exactly once" time="0.078558" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Finishes an authority-owned local interaction with one callback per side" time="0.083835" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Keeps no-target and expired-target authority calls safe and callback-silent" time="0.075079" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Starts once when a delayed tick crosses the boundary and clamps progress" time="0.071028" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle" name="Plugin.HorizonInteract.Lifecycle.Delay and lifecycle.Ticks a delayed press below its start threshold" time="0.076309" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions" name="Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions.Finishes a delayed interaction without a release abort" time="0.080341" />
+  <testcase classname="Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions" name="Plugin.HorizonInteract.Lifecycle.Packaged consumer regressions.Handles synchronous finish and release during delayed callbacks" time="0.153537" />
 </testsuite>

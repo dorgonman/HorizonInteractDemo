@@ -1,13 +1,13 @@
 classes=16
 expected_modules=*HorizonInteract*
 expected_sources=Plugins/HorizonInteract/Source/HorizonInteract
-line_elements=1371
-lines_covered=1098
-lines_valid=1371
+line_elements=1713
+lines_covered=1456
+lines_valid=1713
 methods=0
 missing_modules=
 missing_sources=
 packages=1
-path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Intermediate\JenkinsReports\cov\s-d9a158c06e1f4240\cobertura.xml
+path=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Intermediate\JenkinsReports\cov\s-731602b72e7a4a9d\cobertura.xml
 reason=expected-coverage-present
 status=usable
