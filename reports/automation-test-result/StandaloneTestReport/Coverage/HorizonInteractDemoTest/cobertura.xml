@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<coverage line-rate="0.8500" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1797530179" lines-covered="1456" lines-valid="1713" version="0">
-  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.225\Development\Standalone\HorizonInteractDemo\Binaries\Win64\HorizonInteractDemo.exe" line-rate="0.8500" branch-rate="0.0000" complexity="0" lines-covered="1456" lines-valid="1713" branches-covered="0" branches-valid="0">
+<coverage line-rate="0.8406" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1798048690" lines-covered="1440" lines-valid="1713" version="0">
+  <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.229\Development\Standalone\HorizonInteractDemo\Binaries\Win64\HorizonInteractDemo.exe" line-rate="0.8406" branch-rate="0.0000" complexity="0" lines-covered="1440" lines-valid="1713" branches-covered="0" branches-valid="0">
       <classes><class name="HorizonInteractObjectComponent.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/Component/HorizonInteractObjectComponent.cpp" line-rate="0.9102" branch-rate="0.0000" complexity="0" lines-covered="152" lines-valid="167" branches-covered="0" branches-valid="0">
           <methods />
           <lines>
@@ -491,7 +491,7 @@
             <line number="21" hits="1" />
           </lines>
         </class>
-        <class name="HorizonInteractLibrary.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/HorizonInteractLibrary.cpp" line-rate="0.7561" branch-rate="0.0000" complexity="0" lines-covered="31" lines-valid="41" branches-covered="0" branches-valid="0">
+        <class name="HorizonInteractLibrary.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/HorizonInteractLibrary.cpp" line-rate="0.4146" branch-rate="0.0000" complexity="0" lines-covered="17" lines-valid="41" branches-covered="0" branches-valid="0">
           <methods />
           <lines>
             <line number="14" hits="0" />
@@ -517,24 +517,24 @@
             <line number="61" hits="1" />
             <line number="63" hits="1" />
             <line number="66" hits="1" />
-            <line number="68" hits="1" />
-            <line number="72" hits="1" />
+            <line number="68" hits="0" />
+            <line number="72" hits="0" />
             <line number="74" hits="1" />
             <line number="78" hits="1" />
             <line number="79" hits="1" />
-            <line number="83" hits="1" />
-            <line number="84" hits="1" />
-            <line number="85" hits="1" />
-            <line number="86" hits="1" />
-            <line number="89" hits="1" />
-            <line number="96" hits="1" />
-            <line number="98" hits="1" />
-            <line number="99" hits="1" />
-            <line number="100" hits="1" />
-            <line number="102" hits="1" />
-            <line number="104" hits="1" />
+            <line number="83" hits="0" />
+            <line number="84" hits="0" />
+            <line number="85" hits="0" />
+            <line number="86" hits="0" />
+            <line number="89" hits="0" />
+            <line number="96" hits="0" />
+            <line number="98" hits="0" />
+            <line number="99" hits="0" />
+            <line number="100" hits="0" />
+            <line number="102" hits="0" />
+            <line number="104" hits="0" />
             <line number="108" hits="0" />
-            <line number="109" hits="1" />
+            <line number="109" hits="0" />
           </lines>
         </class>
         <class name="HorizonInteractModule.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/HorizonInteractModule.cpp" line-rate="0.6667" branch-rate="0.0000" complexity="0" lines-covered="4" lines-valid="6" branches-covered="0" branches-valid="0">
@@ -639,7 +639,7 @@
             <line number="167" hits="0" />
           </lines>
         </class>
-        <class name="HorizonInteractObjectSelector.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/Selector/HorizonInteractObjectSelector.cpp" line-rate="0.7600" branch-rate="0.0000" complexity="0" lines-covered="76" lines-valid="100" branches-covered="0" branches-valid="0">
+        <class name="HorizonInteractObjectSelector.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/Selector/HorizonInteractObjectSelector.cpp" line-rate="0.7400" branch-rate="0.0000" complexity="0" lines-covered="74" lines-valid="100" branches-covered="0" branches-valid="0">
           <methods />
           <lines>
             <line number="19" hits="0" />
@@ -725,8 +725,8 @@
             <line number="195" hits="1" />
             <line number="196" hits="1" />
             <line number="197" hits="1" />
-            <line number="199" hits="1" />
-            <line number="200" hits="1" />
+            <line number="199" hits="0" />
+            <line number="200" hits="0" />
             <line number="202" hits="0" />
             <line number="205" hits="0" />
             <line number="208" hits="0" />

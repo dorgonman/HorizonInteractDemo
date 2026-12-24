@@ -76,11 +76,11 @@ bool UHorizonInteractLibrary::GetHitResultUnderCursorForObjects(UHorizonInteract
 			FVector2D MousePosition;
 <span style = "background-color:#dfd">			if (LocalPlayer-&gt;ViewportClient-&gt;GetMousePosition(MousePosition))</span>
 			{
-<span style = "background-color:#dfd">				bHit = UHorizonInteractLibrary::GetHitResultAtScreenPosition(InInteractorComponent, MousePosition, ObjectTypes, bTraceComplex, OutHitResult);</span>
+<span style = "background-color:#fdd">				bHit = UHorizonInteractLibrary::GetHitResultAtScreenPosition(InInteractorComponent, MousePosition, ObjectTypes, bTraceComplex, OutHitResult);</span>
 			}
 		}
 
-<span style = "background-color:#dfd">		if (!bHit)	//If there was no hit we reset the results. This is redundant but helps Blueprint users</span>
+<span style = "background-color:#fdd">		if (!bHit)	//If there was no hit we reset the results. This is redundant but helps Blueprint users</span>
 		{
 <span style = "background-color:#dfd">			OutHitResult = FHitResult();</span>
 		}
@@ -91,33 +91,33 @@ bool UHorizonInteractLibrary::GetHitResultUnderCursorForObjects(UHorizonInteract
 
 bool UHorizonInteractLibrary::GetHitResultAtScreenPosition(UHorizonInteractorComponent* InInteractorComponent, 
 	const FVector2D ScreenPosition, const TArray&lt;TEnumAsByte&lt;EObjectTypeQuery&gt; &gt;&amp; ObjectTypes, bool bTraceComplex, FHitResult&amp; OutHitResult)
-<span style = "background-color:#dfd">{
+<span style = "background-color:#fdd">{
 	DECLARE_HORIZONINTERACT_QUICK_SCOPE_CYCLE_COUNTER(UHorizonInteractLibrary, GetHitResultAtScreenPosition)
 	auto pPlayerCotroller = Cast&lt;APlayerController&gt;(UHorizonInteractLibrary::GetController(InInteractorComponent));
 	if (pPlayerCotroller)</span>
 	{
 		// Early out if we clicked on a HUD hitbox
-<span style = "background-color:#dfd">		if (pPlayerCotroller-&gt;GetHUD() != NULL &amp;&amp; pPlayerCotroller-&gt;GetHUD()-&gt;GetHitBoxAtCoordinates(ScreenPosition, true))</span>
+<span style = "background-color:#fdd">		if (pPlayerCotroller-&gt;GetHUD() != NULL &amp;&amp; pPlayerCotroller-&gt;GetHUD()-&gt;GetHitBoxAtCoordinates(ScreenPosition, true))</span>
 		{
 			return false;
 		}
 
 		FVector WorldOrigin;
 		FVector WorldDirection;
-<span style = "background-color:#dfd">		if (UGameplayStatics::DeprojectScreenToWorld(pPlayerCotroller, ScreenPosition, WorldOrigin, WorldDirection) == true)</span>
+<span style = "background-color:#fdd">		if (UGameplayStatics::DeprojectScreenToWorld(pPlayerCotroller, ScreenPosition, WorldOrigin, WorldDirection) == true)</span>
 		{
-<span style = "background-color:#dfd">			FCollisionObjectQueryParams const ObjParam(ObjectTypes);
+<span style = "background-color:#fdd">			FCollisionObjectQueryParams const ObjParam(ObjectTypes);
 			FCollisionQueryParams CollisionQueryParams(SCENE_QUERY_STAT(ClickableTrace), bTraceComplex);
 			if (InInteractorComponent-&gt;bShouldIgnoreSelfActor)</span>
 			{
-<span style = "background-color:#dfd">				CollisionQueryParams.AddIgnoredActor(InInteractorComponent-&gt;GetOwner());</span>
+<span style = "background-color:#fdd">				CollisionQueryParams.AddIgnoredActor(InInteractorComponent-&gt;GetOwner());</span>
 			}
-<span style = "background-color:#dfd">			return pPlayerCotroller-&gt;GetWorld()-&gt;LineTraceSingleByObjectType(OutHitResult, WorldOrigin,</span>
+<span style = "background-color:#fdd">			return pPlayerCotroller-&gt;GetWorld()-&gt;LineTraceSingleByObjectType(OutHitResult, WorldOrigin,</span>
 				WorldOrigin + WorldDirection * pPlayerCotroller-&gt;HitResultTraceDistance, ObjParam, CollisionQueryParams);
 		}
 	}
-<span style = "background-color:#fdd">	return false;</span>
-<span style = "background-color:#dfd">}</span>
+<span style = "background-color:#fdd">	return false;
+}</span>
 
 </pre>
         <hr />
