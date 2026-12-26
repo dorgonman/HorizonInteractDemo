@@ -24,7 +24,7 @@
     ],
     [
       "Duration (s)",
-      "1.682"
+      "1.104"
     ],
     [
       "Build matrix",
@@ -32,31 +32,31 @@
     ],
     [
       "Selected build root",
-      "H:\\EpicGames\\Installed\\UE_5.9/HorizonInteractDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.1.229/Development/Standalone"
+      "E:\\EpicGames\\Installed\\UE_5.9/HorizonInteractDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/5.9.1.229/Development/Standalone"
     ],
     [
       "Adapter target",
-      "H:\\EpicGames\\Installed\\UE_5.9\\HorizonInteractDemo\\Intermediate\\BuildArtifacts\\BuildPackage\\Win64\\main\\5.9.1.229\\Development\\Standalone"
+      "E:\\EpicGames\\Installed\\UE_5.9\\HorizonInteractDemo\\Intermediate\\BuildArtifacts\\BuildPackage\\Win64\\main\\5.9.1.229\\Development\\Standalone"
     ],
     [
       "Host machine",
-      "dorgon-pc"
+      "PC-TiffanyHo"
     ],
     [
       "Host OS",
-      "Microsoft Windows 11 Pro"
+      "Microsoft Windows 10 �M�~��"
     ],
     [
       "Host CPU",
-      "AMD Ryzen 9 5950X 16-Core Processor"
+      "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz"
     ],
     [
       "Host memory (GiB)",
-      "127.91"
+      "31.96"
     ],
     [
       "Host GPU(s)",
-      "Microsoft Remote Display Adapter | NVIDIA GeForce RTX 3090"
+      "NVIDIA GeForce RTX 3070"
     ]
   ]
 }

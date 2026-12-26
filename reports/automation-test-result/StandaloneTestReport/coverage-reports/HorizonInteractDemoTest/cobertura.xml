@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<coverage line-rate="0.8406" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1798048690" lines-covered="1440" lines-valid="1713" version="0">
+<coverage line-rate="0.8406" branch-rate="0.0000" complexity="0" branches-covered="0" branches-valid="0" timestamp="1798215748" lines-covered="1440" lines-valid="1713" version="0">
   <sources><source>E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package</source></sources><packages><package name="E:\jenkins_ws\HorizonPlugin\HorizonInteractDemo\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.1.229\Development\Standalone\HorizonInteractDemo\Binaries\Win64\HorizonInteractDemo.exe" line-rate="0.8406" branch-rate="0.0000" complexity="0" lines-covered="1440" lines-valid="1713" branches-covered="0" branches-valid="0">
       <classes><class name="HorizonInteractObjectComponent.cpp" filename="Mount/s/jenkins_ws/HorizonPlugin/HorizonInteractDemo/Package/Plugins/HorizonInteract/Source/HorizonInteract/Private/Component/HorizonInteractObjectComponent.cpp" line-rate="0.9102" branch-rate="0.0000" complexity="0" lines-covered="152" lines-valid="167" branches-covered="0" branches-valid="0">
           <methods />

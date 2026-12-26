@@ -14,40 +14,40 @@
     "status":  "completed",
     "exitCode":  0,
     "lastObservedPhase":  "reportCreated",
-    "totalSeconds":  60.556,
+    "totalSeconds":  20.646,
     "observationErrorCount":  0,
     "processTreeAfterReport":  null,
     "processTreeAtTimeout":  null,
-    "uatLogPath":  "C:\\Mount\\s\\jenkins_ws\\HorizonPlugin\\HorizonInteractDemo\\Package\\Intermediate\\JenkinsReports\\cov\\s-a8bbaf86e6854403\\uat-live\\Log.txt",
-    "observedEditorLogPath":  "H:\\EpicGames\\Installed\\UE_5.9\\HorizonInteractDemo\\Intermediate\\BuildGauntletTemp\\HorizonInteractDemoTest_Win64_Development_standalone-client0\\DeviceCache\\Win64\\LocalDevice0\\UserDir\\Saved\\Logs\\HorizonInteractDemo_Client.log",
+    "uatLogPath":  "C:\\Mount\\s\\jenkins_ws\\HorizonPlugin\\HorizonInteractDemo\\Package\\Intermediate\\JenkinsReports\\cov\\s-222613bdb0c94b7b\\uat-live\\Log.txt",
+    "observedEditorLogPath":  "E:\\EpicGames\\Installed\\UE_5.9\\HorizonInteractDemo\\Intermediate\\BuildGauntletTemp\\HorizonInteractDemoTest_Win64_Development_standalone-client0\\DeviceCache\\Win64\\LocalDevice0\\UserDir\\Saved\\Logs\\HorizonInteractDemo_Client.log",
     "milestones":  {
                        "launch":  {
-                                      "timestampUtc":  "2026-12-23T17:57:10.594Z",
+                                      "timestampUtc":  "2026-12-25T16:22:07.649Z",
                                       "elapsedSeconds":  0.004
                                   },
                        "editorProcessLaunched":  {
-                                                     "timestampUtc":  "2026-12-23T17:57:32.109Z",
-                                                     "elapsedSeconds":  21.513
+                                                     "timestampUtc":  "2026-12-25T16:22:11.379Z",
+                                                     "elapsedSeconds":  3.728
                                                  },
                        "firstEditorLog":  {
-                                              "timestampUtc":  "2026-12-23T17:57:35.564Z",
-                                              "elapsedSeconds":  24.968
+                                              "timestampUtc":  "2026-12-25T16:22:12.011Z",
+                                              "elapsedSeconds":  4.359
                                           },
                        "automationReady":  {
-                                               "timestampUtc":  "2026-12-23T17:57:56.547Z",
-                                               "elapsedSeconds":  45.95
+                                               "timestampUtc":  "2026-12-25T16:22:18.469Z",
+                                               "elapsedSeconds":  10.818
                                            },
                        "automationStart":  {
-                                               "timestampUtc":  "2026-12-23T17:58:01.532Z",
-                                               "elapsedSeconds":  50.936
+                                               "timestampUtc":  "2026-12-25T16:22:20.222Z",
+                                               "elapsedSeconds":  12.571
                                            },
                        "reportCreated":  {
-                                             "timestampUtc":  "2026-12-23T17:58:03.714Z",
-                                             "elapsedSeconds":  53.117
+                                             "timestampUtc":  "2026-12-25T16:22:21.496Z",
+                                             "elapsedSeconds":  13.845
                                          },
                        "complete":  {
-                                        "timestampUtc":  "2026-12-23T17:58:11.153Z",
-                                        "elapsedSeconds":  60.556
+                                        "timestampUtc":  "2026-12-25T16:22:28.297Z",
+                                        "elapsedSeconds":  20.646
                                     }
                    }
 }
